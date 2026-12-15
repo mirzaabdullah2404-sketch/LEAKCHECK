@@ -20,6 +20,7 @@ from app.schemas import (
 )
 
 DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen"
+DEFAULT_THINKING_LEVEL = "low"
 OUT_OF_SCOPE_PREFIX = "[OUT_OF_SCOPE]"
 OUT_OF_SCOPE_RE = re.compile(r"^(?:[\*`\"'\s]*)\[OUT_OF_SCOPE\](?:[\*`\"'\s:,-]*)", re.IGNORECASE)
 DEFAULT_REFUSAL_MESSAGE = (
@@ -128,6 +129,7 @@ class CROAuditAgent:
         timeout_seconds: float = 45.0,
     ) -> None:
         self.model = model or os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
+        self._thinking_level = os.getenv("GEMINI_THINKING_LEVEL", DEFAULT_THINKING_LEVEL).strip().lower()
         self._retry_delay_seconds = retry_delay_seconds
         self._timeout_seconds = timeout_seconds
 
@@ -201,11 +203,17 @@ class CROAuditAgent:
                 raise AgentError(f"Failed to decode WebP screenshot: {exc}") from exc
             contents.append(types.Part.from_bytes(data=img_bytes, mime_type="image/webp"))
 
+        thinking_cfg = (
+            types.ThinkingConfig(thinking_level=self._thinking_level)
+            if self._thinking_level
+            else None
+        )
         config = types.GenerateContentConfig(
             system_instruction=_build_audit_system_instruction(nonce),
             response_mime_type="application/json",
             response_schema=AuditReportLLMOutput,
             temperature=0.2,
+            thinking_config=thinking_cfg,
         )
 
         resp = await self._call_model_with_retry(contents=contents, config=config)
@@ -249,10 +257,16 @@ class CROAuditAgent:
             )
         contents.append(types.Content(role="user", parts=[types.Part.from_text(text=user_query)]))
 
+        thinking_cfg = (
+            types.ThinkingConfig(thinking_level=self._thinking_level)
+            if self._thinking_level
+            else None
+        )
         config = types.GenerateContentConfig(
             system_instruction=system_instruction,
             tools=[SIMULATE_ROI_TOOL],
             temperature=0.1,
+            thinking_config=thinking_cfg,
         )
 
         resp = await self._call_model_with_retry(contents=contents, config=config)
@@ -307,6 +321,7 @@ class CROAuditAgent:
             final_config = types.GenerateContentConfig(
                 system_instruction=system_instruction,
                 temperature=0.1,
+                thinking_config=thinking_cfg,
             )
             resp = await self._call_model_with_retry(contents=contents, config=final_config)
 
