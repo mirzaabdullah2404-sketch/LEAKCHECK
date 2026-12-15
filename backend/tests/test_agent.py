@@ -105,7 +105,12 @@ async def test_generate_audit_report_retries_once_on_transient_error():
     fake_resp = SimpleNamespace(text=llm_out.model_dump_json(), parsed=llm_out)
     client = _mock_client_returning([RuntimeError("429 Resource Exhausted"), fake_resp])
 
-    agent = CROAuditAgent(client=client, retry_delay_seconds=0.0)
+    agent = CROAuditAgent(
+        client=client,
+        model="gemini-4-hydrogen",
+        fallback_model="gemini-3.5-flash-lite",
+        retry_delay_seconds=0.0,
+    )
     scraped = ScrapedPayload(
         url="https://example.com",
         final_url="https://example.com",
@@ -119,6 +124,8 @@ async def test_generate_audit_report_retries_once_on_transient_error():
     report = await agent.generate_audit_report(scraped, metrics, IndustryCategory.SAAS)
     assert report.efficiency_score == 52
     assert client.models.generate_content.call_count == 2
+    assert client.models.generate_content.call_args_list[0].kwargs["model"] == "gemini-4-hydrogen"
+    assert client.models.generate_content.call_args_list[1].kwargs["model"] == "gemini-3.5-flash-lite"
 
 
 @pytest.mark.asyncio
