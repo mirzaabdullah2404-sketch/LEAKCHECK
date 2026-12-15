@@ -106,13 +106,13 @@ def create_app() -> FastAPI:
             )
         except (SSRFError, InvalidManualScreenshotError) as exc:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=str(exc),
             ) from exc
         except ScrapeError as exc:
             logger.warning("Scrape failed for %s: %s", payload.url, exc)
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail="Unable to inspect target URL across all scraping tiers.",
             ) from exc
         except AgentError as exc:

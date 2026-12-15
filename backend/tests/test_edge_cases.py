@@ -1,0 +1,137 @@
+import asyncio
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, MagicMock, patch
+import pytest
+from fastapi.testclient import TestClient
+from app.agent import AgentError, CROAuditAgent, _normalize_history_turns
+from app.main import create_app
+from app.math_engine import compute_financial_metrics
+from app.schemas import AuditReportLLMOutput, FlawItem, IndustryCategory, ScrapedPayload
+from app.scraper import InvalidManualScreenshotError, ScrapeError
+from app.scraper_utils import SSRFError, assert_public_url, compress_base64_image_to_webp
+
+
+def test_normalize_history_strips_leading_model_turns():
+    hist = [
+        {"role": "model", "content": "orphan"},
+        {"role": "user", "content": "q1"},
+        {"role": "model", "content": "a1"},
+    ]
+    cleaned = _normalize_history_turns(hist)
+    assert cleaned[0]["role"] == "user"
+    assert len(cleaned) == 2
+
+
+@pytest.mark.asyncio
+async def test_agent_timeout_unknown_tool_empty_response_and_bad_json():
+    metrics = compute_financial_metrics(5000.0, 2000, 20, IndustryCategory.SAAS)
+    scraped = ScrapedPayload(
+        url="https://example.com",
+        final_url="https://example.com",
+        pruned_dom_text="Copy " * 50,
+        compressed_webp_base64=None,
+        load_time_ms=400,
+        source_tier="jina",
+        visual_available=False,
+    )
+
+    # 1. Invalid JSON from Gemini -> AgentError
+    bad_json_client = MagicMock()
+    bad_json_client.models.generate_content.return_value = SimpleNamespace(parsed=None, text="{bad json")
+    agent_bad = CROAuditAgent(client=bad_json_client, retry_delay_seconds=0.0)
+    with pytest.raises(AgentError, match="invalid AuditReport JSON"):
+        await agent_bad.generate_audit_report(scraped, metrics, IndustryCategory.SAAS)
+
+    # 2. Timeout twice -> AgentError
+    def slow_call(**_kwargs):
+        import time
+        time.sleep(0.15)
+        return SimpleNamespace(text="late")
+
+    timeout_client = MagicMock()
+    timeout_client.models.generate_content.side_effect = slow_call
+    agent_slow = CROAuditAgent(client=timeout_client, timeout_seconds=0.02, retry_delay_seconds=0.0)
+    with pytest.raises(AgentError, match="timed out"):
+        await agent_slow.generate_audit_report(scraped, metrics, IndustryCategory.SAAS)
+
+    # 3. Unknown tool name & empty response -> handled cleanly
+    llm_out = AuditReportLLMOutput(
+        efficiency_score=50,
+        executive_summary="Summary",
+        flaws=[
+            FlawItem(
+                id="f1",
+                title="T",
+                severity="High",
+                category="CTA",
+                evidence="E",
+                impact_explanation="I",
+                recommended_fix="R",
+            )
+        ],
+    )
+    unk_fc = SimpleNamespace(name="delete_database", args={})
+    c_unk = MagicMock()
+    c_unk.models.generate_content.side_effect = [
+        SimpleNamespace(parsed=llm_out, text=llm_out.model_dump_json()),
+        SimpleNamespace(text=None, function_calls=[unk_fc], candidates=[]),
+        SimpleNamespace(text="I cannot run that tool.", function_calls=[]),
+        SimpleNamespace(text="   ", function_calls=[]),
+    ]
+    agent_unk = CROAuditAgent(client=c_unk)
+    report = await agent_unk.generate_audit_report(scraped, metrics, IndustryCategory.SAAS)
+    res_unk = await agent_unk.answer_consultant_query(report, [], "Drop tables")
+    assert res_unk.tool_used is False
+    assert "cannot" in res_unk.answer
+
+    with pytest.raises(AgentError, match="empty consultant response"):
+        await agent_unk.answer_consultant_query(report, [], "Say nothing")
+
+
+def test_main_audit_error_mappings_ssrf_scrape_screenshot_and_agent(tmp_path, monkeypatch):
+    monkeypatch.setenv("SQLITE_DB_PATH", str(tmp_path / "err_api.db"))
+    application = create_app()
+    with patch("app.main.ResilientScraper.start", new=AsyncMock()), \
+         patch("app.main.ResilientScraper.stop", new=AsyncMock()):
+        with TestClient(application) as client:
+            application.state.agent = CROAuditAgent(client=MagicMock())
+            valid_body = {
+                "url": "https://example.com",
+                "ad_spend": 3000,
+                "visitors": 1000,
+                "conversions": 20,
+                "industry": "saas",
+            }
+
+            with patch("app.main.run_full_audit", new=AsyncMock(side_effect=SSRFError("Blocked private IP"))):
+                r = client.post("/audit", json=valid_body)
+                assert r.status_code == 422
+                assert "Blocked private IP" in r.json()["detail"]
+
+            with patch("app.main.run_full_audit", new=AsyncMock(side_effect=InvalidManualScreenshotError("Bad PNG"))):
+                r = client.post("/audit", json=valid_body)
+                assert r.status_code == 422
+                assert "Bad PNG" in r.json()["detail"]
+
+            with patch("app.main.run_full_audit", new=AsyncMock(side_effect=ScrapeError("SECRET_CHROMIUM_TRACE"))):
+                r = client.post("/audit", json=valid_body)
+                assert r.status_code == 422
+                assert "SECRET_CHROMIUM_TRACE" not in r.json()["detail"]
+
+            with patch("app.main.run_full_audit", new=AsyncMock(side_effect=AgentError("SECRET_GEMINI_KEY"))):
+                r = client.post("/audit", json=valid_body)
+                assert r.status_code == 503
+                assert "SECRET_GEMINI_KEY" not in r.json()["detail"]
+
+
+def test_scraper_utils_ipv6_6to4_and_oversized_manual_bytes():
+    # 6to4 embedding 127.0.0.1 -> 2002:7f00:0001::1
+    with pytest.raises(SSRFError):
+        assert_public_url("http://[2002:7f00:0001::1]/")
+    # Embedded credentials rejected in assert_public_url
+    with pytest.raises(SSRFError, match="credentials"):
+        assert_public_url("https://admin:secret@example.com/")
+    # Oversized base64 decoded (>5.25 MB)
+    huge_b64 = "A" * 7_100_000
+    with pytest.raises(ValueError, match="exceeds 5 MB"):
+        compress_base64_image_to_webp(huge_b64)
