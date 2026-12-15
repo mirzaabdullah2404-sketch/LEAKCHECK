@@ -316,7 +316,7 @@ class CROAuditAgent:
             else:
                 contents.append(types.Content(role="model", parts=call_parts))
 
-            contents.append(types.Content(role="tool", parts=response_parts))
+            contents.append(types.Content(role="user", parts=response_parts))
 
             final_config = types.GenerateContentConfig(
                 system_instruction=system_instruction,

@@ -243,7 +243,7 @@ async def test_consultant_handles_multiple_tool_calls_markdown_refusal_and_safet
     # Verify 2nd call sent 2 function_response parts in the tool turn
     second_call_contents = client.models.generate_content.call_args_list[2].kwargs["contents"]
     tool_turn = second_call_contents[-1]
-    assert tool_turn.role == "tool"
+    assert tool_turn.role == "user"
     assert len(tool_turn.parts) == 2
 
     ref_resp = await agent.answer_consultant_query(report, [], "Tell me a joke")
