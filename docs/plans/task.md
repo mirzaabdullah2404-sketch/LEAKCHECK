@@ -8,6 +8,6 @@
 | Task 3 | Module 3: Deterministic Financial Engine (`math_engine.py`) | Done |
 | Task 7 | Module 4 & 5: Multimodal Audit Agent & Closed-Book Consultant (`agent.py`) | Done |
 | Task 8 | FastAPI Gateway (`main.py`) & Full Backend EGM Integration | Done |
-| Task 9 | Next.js Frontend Scaffolding & API Client | Pending |
-| Task 10 | Split-Screen Dashboard & Consultant Chat UI | Pending |
+| Task 9 | Next.js Frontend Scaffolding & API Client | Done |
+| Task 10 | Split-Screen Dashboard & Consultant Chat UI | Done |
 | Task 11 | Live Stress Testing, Dockerfile & README | Pending |
