@@ -12,31 +12,42 @@ class SSRFError(ValueError):
     pass
 
 
-BLOCK_SIGNATURES = (
+MAX_MANUAL_IMAGE_BYTES = 5_250_000  # ~5 MiB raw decoded cap
+MAX_IMAGE_PIXELS = 20_000_000       # 20 MP cap to prevent decompression bombs
+MAX_IMAGE_DIMENSION = 10_000
+
+STRONG_BLOCK_SIGNATURES = (
     "just a moment...",
-    "attention required",
     "checking your browser",
     "cf-browser-verification",
-    "access denied",
+    "cf-turnstile",
+    "challenges.cloudflare.com",
     "enable javascript and cookies to continue",
-    "perimeterx",
     "verify you are human",
     "ddos-guard",
+    "warning: target url returned error",
+    "securitycompromiseerror",
+)
+
+WEAK_BLOCK_SIGNATURES = (
+    "attention required",
+    "access denied",
+    "perimeterx",
     "bot protection",
 )
 
 
 def _is_blocked_ip(ip_obj: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool:
-    if isinstance(ip_obj, ipaddress.IPv6Address) and ip_obj.ipv4_mapped is not None:
-        ip_obj = ip_obj.ipv4_mapped
-    return (
-        ip_obj.is_private
-        or ip_obj.is_loopback
-        or ip_obj.is_link_local
-        or ip_obj.is_multicast
-        or ip_obj.is_reserved
-        or ip_obj.is_unspecified
-    )
+    if isinstance(ip_obj, ipaddress.IPv6Address):
+        if ip_obj.ipv4_mapped is not None:
+            ip_obj = ip_obj.ipv4_mapped
+        elif ip_obj.sixtofour is not None:
+            ip_obj = ip_obj.sixtofour
+        elif ip_obj.teredo is not None:
+            # Check both Teredo server and client IPv4 addresses
+            if not ip_obj.teredo[0].is_global or not ip_obj.teredo[1].is_global:
+                return True
+    return not ip_obj.is_global
 
 
 def assert_public_url(url: str) -> None:
@@ -46,10 +57,10 @@ def assert_public_url(url: str) -> None:
     hostname = parsed.hostname
     if not hostname:
         raise SSRFError("URL must contain a valid hostname.")
-    if hostname.lower() in ("localhost", "localhost.localdomain") or hostname.lower().endswith(".local"):
+    lower_host = hostname.lower()
+    if lower_host in ("localhost", "localhost.localdomain") or lower_host.endswith(".local"):
         raise SSRFError("Localhost and local network URLs are not permitted.")
 
-    # Direct IP literal check before DNS lookup
     try:
         literal_ip = ipaddress.ip_address(hostname)
     except ValueError:
@@ -76,12 +87,15 @@ def assert_public_url(url: str) -> None:
 
 
 def detect_bot_block(status_code: int, title: str, text: str) -> bool:
-    if status_code in (401, 403, 429, 503):
+    if status_code >= 400:
         return True
-    combined = f"{title} {text[:1200]}".lower()
-    if any(sig in combined for sig in BLOCK_SIGNATURES):
+    stripped = text.strip()
+    if len(stripped) < 150:
         return True
-    if len(text.strip()) < 150:
+    head_sample = f"{title} {stripped[:1500]}".lower()
+    if any(sig in head_sample for sig in STRONG_BLOCK_SIGNATURES):
+        return True
+    if len(stripped) < 600 and any(sig in head_sample for sig in WEAK_BLOCK_SIGNATURES):
         return True
     return False
 
@@ -92,16 +106,20 @@ def prune_html_to_text(html: str, max_chars: int = 5500) -> str:
     for tag in soup(["script", "style", "svg", "noscript", "iframe", "canvas", "template"]):
         tag.decompose()
 
-    for hidden in soup.select('[style*="display:none"], [style*="display: none"], [hidden], [aria-hidden="true"]'):
+    for hidden in soup.select(
+        '[style*="display:none"], [style*="display: none"], [hidden], [aria-hidden="true"]'
+    ):
         hidden.decompose()
 
     sections: list[str] = []
-    if soup.title and soup.title.string:
-        sections.append(f"PAGE TITLE: {soup.title.string.strip()}")
+    if soup.title:
+        title_text = soup.title.get_text(" ", strip=True)
+        if title_text:
+            sections.append(f"PAGE TITLE: {title_text}")
 
-    meta_desc = soup.find("meta", attrs={"name": "description"})
+    meta_desc = soup.find("meta", attrs={"name": lambda v: isinstance(v, str) and v.lower() == "description"})
     if meta_desc and meta_desc.get("content"):
-        sections.append(f"META DESCRIPTION: {meta_desc['content'].strip()}")
+        sections.append(f"META DESCRIPTION: {str(meta_desc['content']).strip()}")
 
     headings = [
         f"{h.name.upper()}: {h.get_text(' ', strip=True)}"
@@ -122,9 +140,10 @@ def prune_html_to_text(html: str, max_chars: int = 5500) -> str:
 
     form_fields: list[str] = []
     for inp in soup.find_all(["input", "select", "textarea"]):
-        if inp.get("type") == "hidden":
+        inp_type = str(inp.get("type") or "").lower()
+        if inp_type == "hidden":
             continue
-        label = inp.get("placeholder") or inp.get("aria-label") or inp.get("name") or inp.get("type")
+        label = inp.get("placeholder") or inp.get("aria-label") or inp.get("name") or inp_type
         if label:
             form_fields.append(str(label).strip())
     if form_fields:
@@ -135,26 +154,40 @@ def prune_html_to_text(html: str, max_chars: int = 5500) -> str:
     sections.append("VISIBLE COPY:\n" + body_text)
 
     combined = "\n\n".join(sections)
+    suffix = "\n[TRUNCATED]"
     if len(combined) > max_chars:
-        combined = combined[:max_chars] + "\n[TRUNCATED]"
+        cut = max(0, max_chars - len(suffix))
+        combined = combined[:cut] + suffix
     return combined
 
 
 def compress_image_to_webp_base64(
     raw_bytes: bytes, max_width: int = 1280, max_height: int = 2400, quality: int = 80
 ) -> str:
+    if len(raw_bytes) > MAX_MANUAL_IMAGE_BYTES * 2:
+        raise ValueError("Invalid image: payload exceeds maximum allowed byte size.")
     try:
         with Image.open(io.BytesIO(raw_bytes)) as img:
+            width, height = img.size
+            if (
+                width <= 0
+                or height <= 0
+                or width > MAX_IMAGE_DIMENSION
+                or height > MAX_IMAGE_DIMENSION
+                or (width * height) > MAX_IMAGE_PIXELS
+            ):
+                raise ValueError("Invalid image: dimensions exceed safety limits.")
             img = img.convert("RGB")
             if img.width > max_width:
                 ratio = max_width / img.width
-                img = img.resize((max_width, int(img.height * ratio)), Image.Resampling.LANCZOS)
+                new_h = max(1, int(img.height * ratio))
+                img = img.resize((max_width, new_h), Image.Resampling.LANCZOS)
             if img.height > max_height:
                 img = img.crop((0, 0, img.width, max_height))
             out = io.BytesIO()
             img.save(out, format="WEBP", quality=quality, method=4)
             return base64.b64encode(out.getvalue()).decode("ascii")
-    except (UnidentifiedImageError, OSError) as exc:
+    except (UnidentifiedImageError, OSError, Image.DecompressionBombError) as exc:
         raise ValueError("Invalid image data provided.") from exc
 
 
@@ -165,4 +198,6 @@ def compress_base64_image_to_webp(
         raw = base64.b64decode(b64_data, validate=True)
     except (binascii.Error, ValueError) as exc:
         raise ValueError("Invalid image base64 encoding.") from exc
+    if len(raw) > MAX_MANUAL_IMAGE_BYTES:
+        raise ValueError("Invalid image: decoded size exceeds 5 MB limit.")
     return compress_image_to_webp_base64(raw, max_width=max_width, max_height=max_height, quality=quality)
