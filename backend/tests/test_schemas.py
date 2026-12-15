@@ -82,3 +82,25 @@ def test_chat_request_rejects_blank_query_or_session_id():
     valid = ChatRequest(session_id="  sess-1  ", user_query="  What is my CPA?  ")
     assert valid.session_id == "sess-1"
     assert valid.user_query == "What is my CPA?"
+
+
+def test_audit_request_accepts_optional_manual_screenshot_and_strips_data_uri():
+    req = AuditRequest(
+        url="https://creativerealm.vercel.app/portfolio",
+        ad_spend=2000.0,
+        visitors=1000,
+        conversions=15,
+        industry=IndustryCategory.B2B_LEADGEN,
+        manual_screenshot_base64="data:image/png;base64,iVBORw0KGgo=",
+    )
+    assert req.manual_screenshot_base64 == "iVBORw0KGgo="
+
+    req_blank = AuditRequest(
+        url="https://creativerealm.vercel.app/portfolio",
+        ad_spend=2000.0,
+        visitors=1000,
+        conversions=15,
+        industry=IndustryCategory.B2B_LEADGEN,
+        manual_screenshot_base64="   ",
+    )
+    assert req_blank.manual_screenshot_base64 is None

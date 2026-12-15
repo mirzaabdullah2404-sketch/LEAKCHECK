@@ -36,6 +36,23 @@ class AuditRequest(BaseModel):
     )
     industry: IndustryCategory
     force_refresh: bool = False
+    manual_screenshot_base64: Optional[str] = Field(
+        default=None,
+        max_length=7_000_000,
+        description="Optional user-supplied base64 image (PNG/JPEG/WebP, max ~5 MB) to override or supplement scraping",
+    )
+
+    @field_validator("manual_screenshot_base64")
+    @classmethod
+    def clean_manual_screenshot(cls, value: Optional[str]) -> Optional[str]:
+        if value is None:
+            return None
+        cleaned = value.strip()
+        if not cleaned:
+            return None
+        if "," in cleaned and cleaned.lower().startswith("data:image/"):
+            cleaned = cleaned.split(",", 1)[1].strip()
+        return cleaned or None
 
     @field_validator("url", mode="before")
     @classmethod
