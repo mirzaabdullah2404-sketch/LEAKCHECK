@@ -1,8 +1,8 @@
 | Task | Description | Status |
 | :--- | :--- | :--- |
-| Task 1 | Project Scaffolding & Git Initialization | In Progress |
-| Task 2 | Module 1A: Strict Pydantic v2 Data Contracts (`schemas.py`) | Pending |
-| Task 4 | Module 1B: SQLite WAL State Store & Demo Presets (`cache.py`) | Pending |
+| Task 1 | Project Scaffolding & Git Initialization | Done |
+| Task 2 | Module 1A: Strict Pydantic v2 Data Contracts (`schemas.py`) | Done |
+| Task 4 | Module 1B: SQLite WAL State Store & Demo Presets (`cache.py`) | Done |
 | Task 3 | Module 3: Deterministic Financial Engine (`math_engine.py`) | Pending |
 | Task 5 | Module 2A: Scraper Utilities (`scraper_utils.py`) | Pending |
 | Task 6 | Module 2B: Resilient 3-Tier Scraper (`scraper.py`) | Pending |
