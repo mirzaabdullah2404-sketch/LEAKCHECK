@@ -1,34 +1,88 @@
+from contextlib import contextmanager
 import json
 import sqlite3
 import time
+import uuid
 from pathlib import Path
-from typing import Optional
-from urllib.parse import urlparse
+from typing import Iterator, Optional
+from urllib.parse import parse_qsl, urlencode, urlparse
 from app.schemas import AuditReport, PresetSummary, ScrapedPayload
+
+TRACKING_QUERY_PARAMS = frozenset({"gclid", "fbclid", "msclkid", "_gl", "mc_cid", "mc_eid"})
 
 
 def normalize_url(url: str) -> str:
-    parsed = urlparse(url.strip())
+    raw = url.strip()
+    if raw and "://" not in raw:
+        raw = f"https://{raw}"
+    parsed = urlparse(raw)
     scheme = (parsed.scheme or "https").lower()
-    netloc = parsed.netloc.lower()
+
+    hostname = (parsed.hostname or "").strip().lower()
+    if hostname:
+        try:
+            hostname = hostname.encode("idna").decode("ascii")
+        except UnicodeError:
+            pass
+
+    port = parsed.port
+    include_port = port is not None and not (
+        (scheme == "https" and port == 443) or (scheme == "http" and port == 80)
+    )
+    netloc = f"{hostname}:{port}" if include_port else hostname
+
     path = parsed.path.rstrip("/") or ""
-    query = f"?{parsed.query}" if parsed.query else ""
+
+    filtered_params = [
+        (k, v)
+        for k, v in parse_qsl(parsed.query, keep_blank_values=True)
+        if not k.lower().startswith("utm_") and k.lower() not in TRACKING_QUERY_PARAMS
+    ]
+    filtered_params.sort(key=lambda item: (item[0], item[1]))
+    query = f"?{urlencode(filtered_params)}" if filtered_params else ""
     return f"{scheme}://{netloc}{path}{query}"
 
 
 class StateStore:
-    def __init__(self, db_path: str = "auditor_state.db") -> None:
+    def __init__(
+        self,
+        db_path: str = "auditor_state.db",
+        purge_interval_seconds: int = 600,
+        chat_ttl_seconds: int = 86400,
+    ) -> None:
         self.db_path = db_path
+        self._purge_interval_seconds = purge_interval_seconds
+        self._chat_ttl_seconds = chat_ttl_seconds
+        self._last_purge_at: float = 0.0
+        self._preset_templates: dict[str, PresetSummary] = {}
         self._init_db()
 
-    def _connect(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(self.db_path, timeout=10.0)
+    @contextmanager
+    def _connect(self, *, write: bool = False) -> Iterator[sqlite3.Connection]:
+        conn = sqlite3.connect(self.db_path, timeout=10.0, isolation_level=None)
         conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA journal_mode=WAL;")
-        return conn
+        try:
+            conn.execute("PRAGMA busy_timeout=5000;")
+            conn.execute("PRAGMA foreign_keys=ON;")
+            if write:
+                conn.execute("BEGIN IMMEDIATE;")
+            yield conn
+            if write and conn.in_transaction:
+                conn.execute("COMMIT;")
+        except Exception:
+            if conn.in_transaction:
+                conn.execute("ROLLBACK;")
+            raise
+        finally:
+            conn.close()
 
     def _init_db(self) -> None:
-        with self._connect() as conn:
+        conn = sqlite3.connect(self.db_path, timeout=10.0)
+        try:
+            conn.execute("PRAGMA auto_vacuum=INCREMENTAL;")
+            conn.execute("PRAGMA journal_mode=WAL;")
+            conn.execute("PRAGMA synchronous=NORMAL;")
+            conn.execute("PRAGMA foreign_keys=ON;")
             conn.executescript(
                 """
                 CREATE TABLE IF NOT EXISTS scrape_cache (
@@ -36,6 +90,8 @@ class StateStore:
                     payload_json TEXT NOT NULL,
                     expires_at REAL NOT NULL
                 );
+                CREATE INDEX IF NOT EXISTS idx_scrape_expires ON scrape_cache(expires_at);
+
                 CREATE TABLE IF NOT EXISTS sessions (
                     session_id TEXT PRIMARY KEY,
                     report_json TEXT NOT NULL,
@@ -43,46 +99,64 @@ class StateStore:
                     created_at REAL NOT NULL,
                     expires_at REAL NOT NULL
                 );
+                CREATE INDEX IF NOT EXISTS idx_sessions_expires ON sessions(expires_at);
+
                 CREATE TABLE IF NOT EXISTS chat_history (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     session_id TEXT NOT NULL,
-                    role TEXT NOT NULL,
+                    role TEXT NOT NULL CHECK(role IN ('user', 'model')),
                     content TEXT NOT NULL,
                     created_at REAL NOT NULL
                 );
                 CREATE INDEX IF NOT EXISTS idx_chat_session ON chat_history(session_id, id);
+                CREATE INDEX IF NOT EXISTS idx_chat_created ON chat_history(created_at);
                 """
             )
+            conn.commit()
+        finally:
+            conn.close()
 
     def health_check(self) -> bool:
         try:
-            with self._connect() as conn:
+            with self._connect(write=False) as conn:
                 conn.execute("SELECT 1;").fetchone()
             return True
         except Exception:
             return False
 
+    def purge_expired(self, *, force: bool = False) -> int:
+        now = time.time()
+        if not force and (now - self._last_purge_at) < self._purge_interval_seconds:
+            return 0
+        self._last_purge_at = now
+        chat_cutoff = now - self._chat_ttl_seconds
+        with self._connect(write=True) as conn:
+            c1 = conn.execute("DELETE FROM scrape_cache WHERE expires_at <= ?", (now,)).rowcount
+            c2 = conn.execute("DELETE FROM sessions WHERE expires_at <= ?", (now,)).rowcount
+            c3 = conn.execute(
+                "DELETE FROM chat_history WHERE created_at <= ?", (chat_cutoff,)
+            ).rowcount
+            return c1 + c2 + c3
+
     def get_cached_scrape(self, url: str) -> Optional[ScrapedPayload]:
         key = normalize_url(url)
         now = time.time()
-        with self._connect() as conn:
+        with self._connect(write=False) as conn:
             row = conn.execute(
                 "SELECT payload_json, expires_at FROM scrape_cache WHERE normalized_url = ?",
                 (key,),
             ).fetchone()
-            if not row:
-                return None
-            if row["expires_at"] <= now:
-                conn.execute("DELETE FROM scrape_cache WHERE normalized_url = ?", (key,))
+            if not row or row["expires_at"] <= now:
                 return None
             return ScrapedPayload.model_validate_json(row["payload_json"])
 
     def set_cached_scrape(
         self, url: str, payload: ScrapedPayload, ttl_seconds: int = 7200
     ) -> None:
+        self.purge_expired()
         key = normalize_url(url)
         expires_at = time.time() + ttl_seconds
-        with self._connect() as conn:
+        with self._connect(write=True) as conn:
             conn.execute(
                 """
                 INSERT INTO scrape_cache (normalized_url, payload_json, expires_at)
@@ -101,8 +175,9 @@ class StateStore:
         screenshot_base64: Optional[str] = None,
         ttl_seconds: int = 86400,
     ) -> None:
+        self.purge_expired()
         now = time.time()
-        with self._connect() as conn:
+        with self._connect(write=True) as conn:
             conn.execute(
                 """
                 INSERT INTO sessions (session_id, report_json, screenshot_base64, created_at, expires_at)
@@ -110,34 +185,39 @@ class StateStore:
                 ON CONFLICT(session_id) DO UPDATE SET
                     report_json = excluded.report_json,
                     screenshot_base64 = excluded.screenshot_base64,
+                    created_at = excluded.created_at,
                     expires_at = excluded.expires_at
                 """,
                 (session_id, report.model_dump_json(), screenshot_base64, now, now + ttl_seconds),
             )
 
     def get_session(self, session_id: str) -> Optional[tuple[AuditReport, Optional[str]]]:
+        if session_id.startswith("preset:"):
+            parts = session_id.split(":", 2)
+            if len(parts) == 3 and parts[1] in self._preset_templates and parts[2]:
+                preset = self._preset_templates[parts[1]]
+                return preset.report, preset.screenshot_base64
+            return None
+
         now = time.time()
-        with self._connect() as conn:
+        with self._connect(write=False) as conn:
             row = conn.execute(
                 "SELECT report_json, screenshot_base64, expires_at FROM sessions WHERE session_id = ?",
                 (session_id,),
             ).fetchone()
-            if not row:
-                return None
-            if row["expires_at"] <= now:
-                conn.execute("DELETE FROM sessions WHERE session_id = ?", (session_id,))
+            if not row or row["expires_at"] <= now:
                 return None
             return AuditReport.model_validate_json(row["report_json"]), row["screenshot_base64"]
 
     def append_chat_turn(self, session_id: str, role: str, content: str) -> None:
-        with self._connect() as conn:
+        with self._connect(write=True) as conn:
             conn.execute(
                 "INSERT INTO chat_history (session_id, role, content, created_at) VALUES (?, ?, ?, ?)",
                 (session_id, role, content, time.time()),
             )
 
     def get_chat_history(self, session_id: str, limit: int = 10) -> list[dict[str, str]]:
-        with self._connect() as conn:
+        with self._connect(write=False) as conn:
             rows = conn.execute(
                 """
                 SELECT role, content FROM (
@@ -155,11 +235,11 @@ class StateStore:
         path = presets_path or (Path(__file__).parent / "presets_data.json")
         raw = json.loads(path.read_text(encoding="utf-8"))
         presets = [PresetSummary.model_validate(item) for item in raw]
-        for p in presets:
-            self.save_session(
-                p.session_id,
-                p.report,
-                screenshot_base64=p.screenshot_base64,
-                ttl_seconds=30 * 86400,
-            )
-        return presets
+        self._preset_templates = {p.preset_id: p for p in presets}
+        return self.get_presets()
+
+    def get_presets(self) -> list[PresetSummary]:
+        return [
+            preset.model_copy(update={"session_id": f"preset:{preset.preset_id}:{uuid.uuid4().hex[:12]}"})
+            for preset in self._preset_templates.values()
+        ]

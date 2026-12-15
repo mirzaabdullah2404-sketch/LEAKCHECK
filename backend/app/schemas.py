@@ -1,5 +1,5 @@
 from enum import Enum
-from typing import Literal, Optional
+from typing import Any, Literal, Optional
 from pydantic import BaseModel, Field, HttpUrl, field_validator, model_validator
 
 
@@ -15,11 +15,39 @@ class IndustryCategory(str, Enum):
 
 class AuditRequest(BaseModel):
     url: HttpUrl
-    ad_spend: float = Field(..., gt=0, description="Monthly ad spend in USD")
-    visitors: int = Field(..., gt=0, description="Monthly landing page visitors")
-    conversions: int = Field(..., ge=0, description="Total monthly conversions")
+    ad_spend: float = Field(
+        ...,
+        gt=0,
+        le=1_000_000_000,
+        allow_inf_nan=False,
+        description="Monthly ad spend in USD",
+    )
+    visitors: int = Field(
+        ...,
+        gt=0,
+        le=1_000_000_000,
+        description="Monthly landing page visitors",
+    )
+    conversions: int = Field(
+        ...,
+        ge=0,
+        le=1_000_000_000,
+        description="Total monthly conversions",
+    )
     industry: IndustryCategory
     force_refresh: bool = False
+
+    @field_validator("url", mode="before")
+    @classmethod
+    def normalize_schemeless_url(cls, value: Any) -> Any:
+        if isinstance(value, str):
+            cleaned = value.strip()
+            if len(cleaned) > 2048:
+                raise ValueError("url exceeds maximum length of 2048 characters")
+            if cleaned and "://" not in cleaned:
+                cleaned = f"https://{cleaned}"
+            return cleaned
+        return value
 
     @model_validator(mode="after")
     def validate_funnel_logic(self) -> "AuditRequest":
@@ -38,17 +66,27 @@ class ScrapedPayload(BaseModel):
     visual_available: bool
     warnings: list[str] = Field(default_factory=list)
 
+    @model_validator(mode="after")
+    def validate_visual_payload(self) -> "ScrapedPayload":
+        if self.visual_available and not self.compressed_webp_base64:
+            raise ValueError("visual_available=True requires compressed_webp_base64")
+        return self
+
 
 class FinancialMetrics(BaseModel):
-    ad_spend: float
-    visitors: int
-    conversions: int
-    cpc: float
-    cpa: Optional[float] = None
-    conversion_rate: float = Field(..., description="Conversion rate percentage (0-100)")
-    benchmark_rate: float = Field(..., description="Industry benchmark CVR percentage")
-    benchmark_cpa: float
-    estimated_monthly_leak: float = Field(..., ge=0)
+    ad_spend: float = Field(..., gt=0, allow_inf_nan=False)
+    visitors: int = Field(..., gt=0)
+    conversions: int = Field(..., ge=0)
+    cpc: float = Field(..., ge=0, allow_inf_nan=False)
+    cpa: Optional[float] = Field(default=None, ge=0, allow_inf_nan=False)
+    conversion_rate: float = Field(
+        ..., ge=0, le=100, allow_inf_nan=False, description="Conversion rate percentage (0-100)"
+    )
+    benchmark_rate: float = Field(
+        ..., gt=0, le=100, allow_inf_nan=False, description="Industry benchmark CVR percentage"
+    )
+    benchmark_cpa: float = Field(..., ge=0, allow_inf_nan=False)
+    estimated_monthly_leak: float = Field(..., ge=0, allow_inf_nan=False)
     bottleneck_diagnosis: str
 
 
@@ -77,7 +115,7 @@ class AuditReport(BaseModel):
     financial_metrics: FinancialMetrics
     flaws: list[FlawItem]
     scrape_tier: Literal["playwright", "jina", "httpx"]
-    load_time_ms: int
+    load_time_ms: int = Field(..., ge=0)
     warnings: list[str] = Field(default_factory=list)
 
 
@@ -90,16 +128,24 @@ class AuditResponse(BaseModel):
 
 
 class SimulationResult(BaseModel):
-    projected_conversions: float
-    projected_cpa: Optional[float] = None
-    projected_monthly_leak: float
-    monthly_savings_vs_current: float
+    projected_conversions: float = Field(..., ge=0, allow_inf_nan=False)
+    projected_cpa: Optional[float] = Field(default=None, ge=0, allow_inf_nan=False)
+    projected_monthly_leak: float = Field(..., ge=0, allow_inf_nan=False)
+    monthly_savings_vs_current: float = Field(..., allow_inf_nan=False)
     assumptions_summary: str
 
 
 class ChatRequest(BaseModel):
-    session_id: str = Field(..., min_length=1)
+    session_id: str = Field(..., min_length=1, max_length=128)
     user_query: str = Field(..., min_length=1, max_length=1000)
+
+    @field_validator("session_id")
+    @classmethod
+    def strip_session_id(cls, v: str) -> str:
+        cleaned = v.strip()
+        if not cleaned:
+            raise ValueError("session_id cannot be blank")
+        return cleaned
 
     @field_validator("user_query")
     @classmethod

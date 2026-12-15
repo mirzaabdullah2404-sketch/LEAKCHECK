@@ -11,7 +11,7 @@
       "industry": "saas",
       "efficiency_score": 44,
       "executive_summary": "CloudFlow Analytics is losing an estimated $6,857.14/month in ad spend due to a 1.50% conversion rate against the 3.5% SaaS benchmark. Above-the-fold messaging relies on abstract jargon, the primary CTA demands a credit card before showing the product, and social proof is buried below three full scroll screens.",
-      "visual_inspection_performed": true,
+      "visual_inspection_performed": false,
       "financial_metrics": {
         "ad_spend": 12000.0,
         "visitors": 4800,
@@ -79,7 +79,7 @@
       "industry": "ecommerce",
       "efficiency_score": 56,
       "executive_summary": "NordicBrew is leaking $3,740.00/month in paid traffic at a 1.40% CVR versus the 2.5% e-commerce benchmark. Shoppers encounter hidden shipping fees, a low-contrast 'Add to Bag' button, and missing warranty/return guarantees near the buy box.",
-      "visual_inspection_performed": true,
+      "visual_inspection_performed": false,
       "financial_metrics": {
         "ad_spend": 8500.0,
         "visitors": 10000,
@@ -138,7 +138,7 @@
       "industry": "b2b_leadgen",
       "efficiency_score": 41,
       "executive_summary": "Apex Tax Advisory is leaking $3,600.00/month with a 1.60% lead conversion rate against the 4.0% B2B lead-gen benchmark. An intimidating 11-field intake form and generic 'Submit' CTA cause qualified CFOs and founders to abandon before requesting a consultation.",
-      "visual_inspection_performed": true,
+      "visual_inspection_performed": false,
       "financial_metrics": {
         "ad_spend": 6000.0,
         "visitors": 1500,
