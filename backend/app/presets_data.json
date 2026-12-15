@@ -22,7 +22,7 @@
         "benchmark_rate": 3.5,
         "benchmark_cpa": 71.43,
         "estimated_monthly_leak": 6857.14,
-        "bottleneck_diagnosis": "Severe Conversion Bottleneck (>50% Ad Spend Leaked)"
+        "bottleneck_diagnosis": "Severe Conversion Bottleneck (>=50% Ad Spend Leaked)"
       },
       "flaws": [
         {
@@ -149,7 +149,7 @@
         "benchmark_rate": 4.0,
         "benchmark_cpa": 100.0,
         "estimated_monthly_leak": 3600.0,
-        "bottleneck_diagnosis": "Severe Conversion Bottleneck (>50% Ad Spend Leaked)"
+        "bottleneck_diagnosis": "Severe Conversion Bottleneck (>=50% Ad Spend Leaked)"
       },
       "flaws": [
         {

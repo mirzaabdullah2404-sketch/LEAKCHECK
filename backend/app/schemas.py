@@ -17,7 +17,7 @@ class AuditRequest(BaseModel):
     url: HttpUrl
     ad_spend: float = Field(
         ...,
-        gt=0,
+        ge=0.01,
         le=1_000_000_000,
         allow_inf_nan=False,
         description="Monthly ad spend in USD",
@@ -91,7 +91,7 @@ class ScrapedPayload(BaseModel):
 
 
 class FinancialMetrics(BaseModel):
-    ad_spend: float = Field(..., gt=0, allow_inf_nan=False)
+    ad_spend: float = Field(..., ge=0.01, allow_inf_nan=False)
     visitors: int = Field(..., gt=0)
     conversions: int = Field(..., ge=0)
     cpc: float = Field(..., ge=0, allow_inf_nan=False)
