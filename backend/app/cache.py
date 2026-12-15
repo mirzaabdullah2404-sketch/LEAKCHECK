@@ -137,7 +137,11 @@ class StateStore:
             c3 = conn.execute(
                 "DELETE FROM chat_history WHERE created_at <= ?", (chat_cutoff,)
             ).rowcount
-            return c1 + c2 + c3
+            deleted = c1 + c2 + c3
+        if deleted > 0:
+            with self._connect(write=False) as conn:
+                conn.execute("PRAGMA incremental_vacuum(200);")
+        return deleted
 
     def get_cached_scrape(self, url: str) -> Optional[ScrapedPayload]:
         key = normalize_url(url)
@@ -218,6 +222,18 @@ class StateStore:
             conn.execute(
                 "INSERT INTO chat_history (session_id, role, content, created_at) VALUES (?, ?, ?, ?)",
                 (session_id, role, content, time.time()),
+            )
+
+    def append_chat_exchange(self, session_id: str, user_query: str, model_answer: str) -> None:
+        now = time.time()
+        with self._connect(write=True) as conn:
+            conn.execute(
+                "INSERT INTO chat_history (session_id, role, content, created_at) VALUES (?, ?, ?, ?)",
+                (session_id, "user", user_query, now),
+            )
+            conn.execute(
+                "INSERT INTO chat_history (session_id, role, content, created_at) VALUES (?, ?, ?, ?)",
+                (session_id, "model", model_answer, now),
             )
 
     def get_chat_history(self, session_id: str, limit: int = 10) -> list[dict[str, str]]:

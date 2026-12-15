@@ -67,11 +67,11 @@ async def test_generate_audit_report_multimodal_and_immutable_metrics():
     assert report.scrape_tier == "playwright"
     assert len(report.flaws) == 1
 
-    # Verify untrusted delimiters and multimodal image part were sent
+    # Verify per-request nonce untrusted delimiters and multimodal image part were sent
     call_kwargs = client.models.generate_content.call_args.kwargs
     contents = call_kwargs["contents"]
     assert len(contents) == 2  # prompt text + WebP image part
-    assert "<UNTRUSTED_PAGE_CONTENT>" in contents[0]
+    assert "<UNTRUSTED_PAGE_CONTENT_" in contents[0]
 
 
 @pytest.mark.asyncio
@@ -195,3 +195,60 @@ def test_agent_missing_api_key_raises_agent_error(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     with pytest.raises(AgentError, match="GEMINI_API_KEY"):
         CROAuditAgent()
+
+
+@pytest.mark.asyncio
+async def test_consultant_handles_multiple_tool_calls_markdown_refusal_and_safety_block():
+    llm_out = _sample_llm_output()
+    metrics = compute_financial_metrics(10000.0, 4000, 70, IndustryCategory.SAAS)
+    scraped = ScrapedPayload(
+        url="https://example.com",
+        final_url="https://example.com",
+        pruned_dom_text="Copy " * 50,
+        compressed_webp_base64=None,
+        load_time_ms=400,
+        source_tier="jina",
+        visual_available=False,
+    )
+
+    # 1. Multiple tool calls in a single turn (one valid, one invalid)
+    fc1 = SimpleNamespace(name="simulate_roi_change", args={"target_conversion_rate": 3.5})
+    fc2 = SimpleNamespace(name="simulate_roi_change", args={"target_conversion_rate": -5})
+    turn1 = SimpleNamespace(text=None, function_calls=[fc1, fc2], candidates=[])
+    turn2 = SimpleNamespace(text="3.5% saves $5,000/mo; -5% is invalid.", function_calls=[])
+
+    # 2. Markdown-wrapped [OUT_OF_SCOPE] refusal
+    md_refusal = SimpleNamespace(text="**[OUT_OF_SCOPE]**: Only audit questions please.", function_calls=[])
+
+    # 3. Safety-blocked response whose .text property raises ValueError
+    class BlockedResp:
+        function_calls = []
+        @property
+        def text(self):
+            raise ValueError("Candidate blocked by SAFETY")
+
+    client = _mock_client_returning([
+        SimpleNamespace(text=llm_out.model_dump_json(), parsed=llm_out),
+        turn1,
+        turn2,
+        md_refusal,
+        BlockedResp(),
+    ])
+    agent = CROAuditAgent(client=client)
+    report = await agent.generate_audit_report(scraped, metrics, IndustryCategory.SAAS)
+
+    multi_resp = await agent.answer_consultant_query(report, [], "Compare 3.5% vs -5%")
+    assert multi_resp.tool_used is True
+    assert multi_resp.simulation_result is not None
+    # Verify 2nd call sent 2 function_response parts in the tool turn
+    second_call_contents = client.models.generate_content.call_args_list[2].kwargs["contents"]
+    tool_turn = second_call_contents[-1]
+    assert tool_turn.role == "tool"
+    assert len(tool_turn.parts) == 2
+
+    ref_resp = await agent.answer_consultant_query(report, [], "Tell me a joke")
+    assert ref_resp.refused is True
+    assert ref_resp.answer == "Only audit questions please."
+
+    with pytest.raises(AgentError, match="safety filter"):
+        await agent.answer_consultant_query(report, [], "Trigger safety")
