@@ -9,6 +9,7 @@ from app.schemas import ScrapedPayload
 from app.scraper import (
     FALLBACK_CACHE_TTL_SECONDS,
     PLAYWRIGHT_CACHE_TTL_SECONDS,
+    InvalidManualScreenshotError,
     ResilientScraper,
     ScrapeError,
     scrape_with_cache,
@@ -129,7 +130,7 @@ async def test_scrape_with_cache_isolates_manual_screenshot_and_uses_adaptive_tt
 
     # Invalid manual screenshot fails fast BEFORE calling scraper.scrape()
     with patch.object(scraper, "scrape", new=AsyncMock()) as mock_never:
-        with pytest.raises(ScrapeError, match="Invalid manual screenshot"):
+        with pytest.raises(InvalidManualScreenshotError, match="Invalid manual screenshot"):
             await scrape_with_cache(store, scraper, "https://example.com/new", manual_screenshot_base64="bad!!!")
         assert mock_never.await_count == 0
 

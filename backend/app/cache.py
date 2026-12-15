@@ -6,6 +6,7 @@ import uuid
 from pathlib import Path
 from typing import Iterator, Optional
 from urllib.parse import parse_qsl, urlencode, urlparse
+from pydantic import ValidationError
 from app.schemas import AuditReport, PresetSummary, ScrapedPayload
 
 TRACKING_QUERY_PARAMS = frozenset({"gclid", "fbclid", "msclkid", "_gl", "mc_cid", "mc_eid"})
@@ -148,7 +149,10 @@ class StateStore:
             ).fetchone()
             if not row or row["expires_at"] <= now:
                 return None
-            return ScrapedPayload.model_validate_json(row["payload_json"])
+            try:
+                return ScrapedPayload.model_validate_json(row["payload_json"])
+            except ValidationError:
+                return None
 
     def set_cached_scrape(
         self, url: str, payload: ScrapedPayload, ttl_seconds: int = 7200

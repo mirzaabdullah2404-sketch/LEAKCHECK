@@ -68,6 +68,8 @@ class AuditRequest(BaseModel):
 
     @model_validator(mode="after")
     def validate_funnel_logic(self) -> "AuditRequest":
+        if self.url.username or self.url.password:
+            raise ValueError("URLs containing embedded credentials are not permitted")
         if self.conversions > self.visitors:
             raise ValueError("conversions cannot exceed visitors")
         return self

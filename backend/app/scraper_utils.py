@@ -54,6 +54,8 @@ def assert_public_url(url: str) -> None:
     parsed = urlparse(url)
     if parsed.scheme not in ("http", "https"):
         raise SSRFError("Only http and https URLs are permitted.")
+    if parsed.username or parsed.password:
+        raise SSRFError("URLs containing embedded credentials are not permitted.")
     hostname = parsed.hostname
     if not hostname:
         raise SSRFError("URL must contain a valid hostname.")

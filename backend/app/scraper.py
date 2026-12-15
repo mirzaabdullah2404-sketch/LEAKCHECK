@@ -5,7 +5,7 @@ from typing import Optional
 from urllib.parse import urljoin, urlparse
 import httpx
 from playwright.async_api import Browser, Playwright, Route, async_playwright
-from app.cache import StateStore
+from app.cache import StateStore, normalize_url
 from app.schemas import ScrapedPayload
 from app.scraper_utils import (
     SSRFError,
@@ -18,6 +18,10 @@ from app.scraper_utils import (
 
 
 class ScrapeError(RuntimeError):
+    pass
+
+
+class InvalidManualScreenshotError(ValueError):
     pass
 
 
@@ -84,7 +88,7 @@ def apply_manual_screenshot(
     try:
         webp_b64 = compress_base64_image_to_webp(manual_screenshot_base64)
     except ValueError as exc:
-        raise ScrapeError(f"Invalid manual screenshot: {exc}") from exc
+        raise InvalidManualScreenshotError(f"Invalid manual screenshot: {exc}") from exc
 
     warnings = [w for w in payload.warnings if "Visual inspection unavailable" not in w]
     warnings.append("Using user-supplied screenshot for visual inspection.")
@@ -105,6 +109,7 @@ class ResilientScraper:
     ) -> None:
         self._semaphore = asyncio.Semaphore(max_concurrency)
         self._lifecycle_lock = asyncio.Lock()
+        self._inflight_scrapes: dict[str, asyncio.Task[ScrapedPayload]] = {}
         self._playwright: Optional[Playwright] = None
         self._browser: Optional[Browser] = None
         self._http_transport = http_transport
@@ -430,23 +435,36 @@ async def scrape_with_cache(
                 compress_base64_image_to_webp, manual_screenshot_base64
             )
         except ValueError as exc:
-            raise ScrapeError(f"Invalid manual screenshot: {exc}") from exc
+            raise InvalidManualScreenshotError(f"Invalid manual screenshot: {exc}") from exc
 
+    canonical_url = normalize_url(url)
     cached = False
     payload: Optional[ScrapedPayload] = None
     if not force_refresh:
-        payload = await asyncio.to_thread(store.get_cached_scrape, url)
+        payload = await asyncio.to_thread(store.get_cached_scrape, canonical_url)
         if payload is not None:
             cached = True
 
     if payload is None:
-        payload = await scraper.scrape(url)
-        ttl = (
-            PLAYWRIGHT_CACHE_TTL_SECONDS
-            if payload.source_tier == "playwright"
-            else FALLBACK_CACHE_TTL_SECONDS
-        )
-        await asyncio.to_thread(store.set_cached_scrape, url, payload, ttl)
+        if not force_refresh and canonical_url in scraper._inflight_scrapes:
+            payload = await scraper._inflight_scrapes[canonical_url]
+            cached = True
+        else:
+            task = asyncio.create_task(scraper.scrape(canonical_url))
+            if not force_refresh:
+                scraper._inflight_scrapes[canonical_url] = task
+            try:
+                payload = await task
+            finally:
+                if not force_refresh and scraper._inflight_scrapes.get(canonical_url) is task:
+                    scraper._inflight_scrapes.pop(canonical_url, None)
+
+            ttl = (
+                PLAYWRIGHT_CACHE_TTL_SECONDS
+                if payload.source_tier == "playwright"
+                else FALLBACK_CACHE_TTL_SECONDS
+            )
+            await asyncio.to_thread(store.set_cached_scrape, canonical_url, payload, ttl)
 
     if validated_manual_webp is not None:
         warnings = [w for w in payload.warnings if "Visual inspection unavailable" not in w]
