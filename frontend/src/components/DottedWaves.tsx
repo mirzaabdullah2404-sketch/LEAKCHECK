@@ -16,6 +16,7 @@ interface DottedWavesProps {
   splash?: number;
   rippleSpeed?: number;
   interactive?: boolean;
+  theme?: "light" | "dark";
   className?: string;
 }
 
@@ -65,6 +66,7 @@ export function DottedWaves({
   splash = 1.0,
   rippleSpeed = 10.0,
   interactive = true,
+  theme = "light",
   className = "",
 }: DottedWavesProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -131,9 +133,9 @@ export function DottedWaves({
       window.addEventListener("pointerdown", onPointerDown, { passive: true });
     }
 
-    // Theme-matched Back (soft slate border) -> Mid (deep emerald) -> Front crest (vibrant orange)
-    const backRGB = [203, 213, 225]; // #CBD5E1
-    const midRGB = [5, 150, 105];    // #059669 Deep Emerald
+    // Theme-matched Back (slate) -> Mid (emerald) -> Front crest (vibrant orange)
+    const backRGB = theme === "dark" ? [51, 65, 85] : [203, 213, 225];
+    const midRGB = theme === "dark" ? [16, 185, 129] : [5, 150, 105];
     const frontRGB = [249, 115, 22]; // #F97316 Vibrant Orange
 
     const maxRadius = size * 0.5;
@@ -261,6 +263,7 @@ export function DottedWaves({
     spacing,
     speed,
     splash,
+    theme,
     turbulence,
     wake,
   ]);

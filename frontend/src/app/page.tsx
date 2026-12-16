@@ -8,7 +8,9 @@ import {
   ChevronUp,
   Circle,
   Loader2,
+  Moon,
   SlidersHorizontal,
+  Sun,
   Upload,
   X,
 } from "lucide-react";
@@ -58,6 +60,28 @@ export default function HomePage() {
   const [error, setError] = useState<string | null>(null);
   const [activeAudit, setActiveAudit] = useState<AuditResponse | null>(null);
   const [chatOpen, setChatOpen] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("leakcheck-theme");
+    const initial: "light" | "dark" =
+      saved === "dark" || saved === "light"
+        ? saved
+        : window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+    setTheme(initial);
+    document.documentElement.classList.toggle("dark", initial === "dark");
+  }, []);
+
+  function toggleTheme() {
+    setTheme((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      document.documentElement.classList.toggle("dark", next === "dark");
+      window.localStorage.setItem("leakcheck-theme", next);
+      return next;
+    });
+  }
   const abortRef = useRef<AbortController | null>(null);
 
   const loadPresets = useCallback(async () => {
@@ -215,19 +239,39 @@ export default function HomePage() {
   }
 
   return (
-    <div className="relative min-h-screen text-slate-900">
-      <DottedWaves />
+    <div className="relative min-h-screen text-slate-900 dark:text-slate-100">
+      <DottedWaves theme={theme} />
+
+      {/* Floating Theme Toggle */}
+      <button
+        type="button"
+        onClick={toggleTheme}
+        aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+        className="fixed right-4 top-4 z-30 inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/40 bg-white/90 px-3.5 py-1.5 text-xs font-bold text-[#047857] shadow-[0_6px_18px_rgba(15,23,42,0.14)] backdrop-blur-md transition hover:-translate-y-0.5 hover:border-[#F97316] hover:text-[#F97316] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] dark:border-[#10B981]/50 dark:bg-slate-900/90 dark:text-[#34D399] dark:shadow-[0_6px_20px_rgba(0,0,0,0.45)] dark:hover:border-[#F97316] dark:hover:text-[#F97316]"
+      >
+        {theme === "dark" ? (
+          <>
+            <Sun className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
+            Light
+          </>
+        ) : (
+          <>
+            <Moon className="h-3.5 w-3.5 text-[#059669]" aria-hidden="true" />
+            Dark
+          </>
+        )}
+      </button>
 
       {/* Main */}
-      <main className="relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <main className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6">
         {!activeAudit ? (
           /* STATE 1: INPUT & SAMPLE AUDITS */
           <div className="mx-auto max-w-2xl space-y-8">
             <div className="space-y-2.5 text-center">
-              <h1 className="text-3xl font-extrabold uppercase tracking-tight text-[#F97316] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] sm:text-4xl">
+              <h1 className="text-3xl font-extrabold uppercase tracking-tight text-[#F97316] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:drop-shadow-[0_2px_10px_rgba(249,115,22,0.35)] sm:text-4xl">
                 Find where your paid traffic drops off
               </h1>
-              <p className="mx-auto max-w-lg text-sm font-medium text-emerald-900/85 sm:text-base">
+              <p className="mx-auto max-w-lg text-sm font-medium text-emerald-900/85 dark:text-emerald-200/85 sm:text-base">
                 Enter your URL and ad numbers to see how much budget you&apos;re losing—and what to
                 fix first.
               </p>
@@ -236,12 +280,12 @@ export default function HomePage() {
             <div className="relative">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-x-6 -inset-y-4 -z-10 rounded-3xl bg-radial from-[#10B981]/18 via-[#FFF7ED]/35 to-transparent blur-2xl"
+                className="pointer-events-none absolute -inset-x-6 -inset-y-4 -z-10 rounded-3xl bg-radial from-[#10B981]/18 via-[#FFF7ED]/35 to-transparent blur-2xl dark:from-[#10B981]/20 dark:via-[#F97316]/10"
               />
               <form onSubmit={handleAuditSubmit} className="space-y-5">
               <div>
                 <label
-                  className="inline-block rounded-md bg-white/80 px-2 py-0.5 text-sm font-bold tracking-tight text-[#047857] backdrop-blur-xs"
+                  className="inline-block rounded-md bg-white/80 px-2 py-0.5 text-sm font-bold tracking-tight text-[#047857] backdrop-blur-xs dark:bg-slate-900/80 dark:text-[#34D399]"
                   htmlFor="audit-url"
                 >
                   Landing Page URL
@@ -253,14 +297,14 @@ export default function HomePage() {
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
                   placeholder="https://yoursite.com/landing-page"
-                  className="mt-1.5 w-full rounded-lg border border-[#10B981]/35 bg-white/92 px-3.5 py-2.5 font-mono text-base text-slate-900 placeholder-slate-400 shadow-[0_10px_28px_rgba(15,23,42,0.22),0_4px_10px_rgba(5,150,105,0.20)] backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_14px_34px_rgba(15,23,42,0.28),0_6px_14px_rgba(5,150,105,0.26)] focus:border-[#059669] focus:bg-white focus:shadow-[0_0_0_3px_rgba(16,185,129,0.28),0_14px_34px_rgba(15,23,42,0.28)] focus:outline-none sm:text-sm"
+                  className="mt-1.5 w-full rounded-lg border border-[#10B981]/35 bg-white/92 px-3.5 py-2.5 font-mono text-base text-slate-900 placeholder-slate-400 shadow-[0_10px_28px_rgba(15,23,42,0.22),0_4px_10px_rgba(5,150,105,0.20)] backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_14px_34px_rgba(15,23,42,0.28),0_6px_14px_rgba(5,150,105,0.26)] focus:border-[#059669] focus:bg-white focus:shadow-[0_0_0_3px_rgba(16,185,129,0.28),0_14px_34px_rgba(15,23,42,0.28)] focus:outline-none dark:border-[#10B981]/45 dark:bg-slate-900/90 dark:text-slate-100 dark:placeholder-slate-500 dark:shadow-[0_12px_30px_rgba(0,0,0,0.55),0_4px_12px_rgba(16,185,129,0.22)] dark:hover:bg-slate-900 dark:focus:bg-slate-900 sm:text-sm"
                 />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
-                    className="inline-block rounded-md bg-white/80 px-2 py-0.5 text-sm font-bold tracking-tight text-[#047857] backdrop-blur-xs"
+                    className="inline-block rounded-md bg-white/80 px-2 py-0.5 text-sm font-bold tracking-tight text-[#047857] backdrop-blur-xs dark:bg-slate-900/80 dark:text-[#34D399]"
                     htmlFor="ad-spend"
                   >
                     Monthly Ad Spend (USD)
@@ -273,12 +317,12 @@ export default function HomePage() {
                     required
                     value={adSpend}
                     onChange={(e) => setAdSpend(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-[#10B981]/35 bg-white/92 px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 shadow-[0_10px_28px_rgba(15,23,42,0.22),0_4px_10px_rgba(5,150,105,0.20)] backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_14px_34px_rgba(15,23,42,0.28),0_6px_14px_rgba(5,150,105,0.26)] focus:border-[#059669] focus:bg-white focus:shadow-[0_0_0_3px_rgba(16,185,129,0.28),0_14px_34px_rgba(15,23,42,0.28)] focus:outline-none sm:text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#10B981]/35 bg-white/92 px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 shadow-[0_10px_28px_rgba(15,23,42,0.22),0_4px_10px_rgba(5,150,105,0.20)] backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_14px_34px_rgba(15,23,42,0.28),0_6px_14px_rgba(5,150,105,0.26)] focus:border-[#059669] focus:bg-white focus:shadow-[0_0_0_3px_rgba(16,185,129,0.28),0_14px_34px_rgba(15,23,42,0.28)] focus:outline-none dark:border-[#10B981]/45 dark:bg-slate-900/90 dark:text-slate-100 dark:shadow-[0_12px_30px_rgba(0,0,0,0.55),0_4px_12px_rgba(16,185,129,0.22)] dark:hover:bg-slate-900 dark:focus:bg-slate-900 sm:text-sm"
                   />
                 </div>
                 <div>
                   <label
-                    className="inline-block rounded-md bg-white/80 px-2 py-0.5 text-sm font-bold tracking-tight text-[#047857] backdrop-blur-xs"
+                    className="inline-block rounded-md bg-white/80 px-2 py-0.5 text-sm font-bold tracking-tight text-[#047857] backdrop-blur-xs dark:bg-slate-900/80 dark:text-[#34D399]"
                     htmlFor="industry"
                   >
                     Industry
@@ -287,7 +331,7 @@ export default function HomePage() {
                     id="industry"
                     value={industry}
                     onChange={(e) => setIndustry(e.target.value as IndustryCategory)}
-                    className="mt-1.5 w-full rounded-lg border border-[#10B981]/35 bg-white/92 px-3 py-2 text-base text-slate-900 shadow-[0_10px_28px_rgba(15,23,42,0.22),0_4px_10px_rgba(5,150,105,0.20)] backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_14px_34px_rgba(15,23,42,0.28),0_6px_14px_rgba(5,150,105,0.26)] focus:border-[#059669] focus:bg-white focus:shadow-[0_0_0_3px_rgba(16,185,129,0.28),0_14px_34px_rgba(15,23,42,0.28)] focus:outline-none sm:text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#10B981]/35 bg-white/92 px-3 py-2 text-base text-slate-900 shadow-[0_10px_28px_rgba(15,23,42,0.22),0_4px_10px_rgba(5,150,105,0.20)] backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_14px_34px_rgba(15,23,42,0.28),0_6px_14px_rgba(5,150,105,0.26)] focus:border-[#059669] focus:bg-white focus:shadow-[0_0_0_3px_rgba(16,185,129,0.28),0_14px_34px_rgba(15,23,42,0.28)] focus:outline-none dark:border-[#10B981]/45 dark:bg-slate-900/90 dark:text-slate-100 dark:shadow-[0_12px_30px_rgba(0,0,0,0.55),0_4px_12px_rgba(16,185,129,0.22)] dark:hover:bg-slate-900 dark:focus:bg-slate-900 sm:text-sm"
                   >
                     {INDUSTRY_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -298,7 +342,7 @@ export default function HomePage() {
                 </div>
                 <div>
                   <label
-                    className="inline-block rounded-md bg-white/80 px-2 py-0.5 text-sm font-bold tracking-tight text-[#047857] backdrop-blur-xs"
+                    className="inline-block rounded-md bg-white/80 px-2 py-0.5 text-sm font-bold tracking-tight text-[#047857] backdrop-blur-xs dark:bg-slate-900/80 dark:text-[#34D399]"
                     htmlFor="visitors"
                   >
                     Monthly Visitors
@@ -311,12 +355,12 @@ export default function HomePage() {
                     required
                     value={visitors}
                     onChange={(e) => setVisitors(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-[#10B981]/35 bg-white/92 px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 shadow-[0_10px_28px_rgba(15,23,42,0.22),0_4px_10px_rgba(5,150,105,0.20)] backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_14px_34px_rgba(15,23,42,0.28),0_6px_14px_rgba(5,150,105,0.26)] focus:border-[#059669] focus:bg-white focus:shadow-[0_0_0_3px_rgba(16,185,129,0.28),0_14px_34px_rgba(15,23,42,0.28)] focus:outline-none sm:text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#10B981]/35 bg-white/92 px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 shadow-[0_10px_28px_rgba(15,23,42,0.22),0_4px_10px_rgba(5,150,105,0.20)] backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_14px_34px_rgba(15,23,42,0.28),0_6px_14px_rgba(5,150,105,0.26)] focus:border-[#059669] focus:bg-white focus:shadow-[0_0_0_3px_rgba(16,185,129,0.28),0_14px_34px_rgba(15,23,42,0.28)] focus:outline-none dark:border-[#10B981]/45 dark:bg-slate-900/90 dark:text-slate-100 dark:shadow-[0_12px_30px_rgba(0,0,0,0.55),0_4px_12px_rgba(16,185,129,0.22)] dark:hover:bg-slate-900 dark:focus:bg-slate-900 sm:text-sm"
                   />
                 </div>
                 <div>
                   <label
-                    className="inline-block rounded-md bg-white/80 px-2 py-0.5 text-sm font-bold tracking-tight text-[#047857] backdrop-blur-xs"
+                    className="inline-block rounded-md bg-white/80 px-2 py-0.5 text-sm font-bold tracking-tight text-[#047857] backdrop-blur-xs dark:bg-slate-900/80 dark:text-[#34D399]"
                     htmlFor="conversions"
                   >
                     Monthly Conversions
@@ -329,7 +373,7 @@ export default function HomePage() {
                     required
                     value={conversions}
                     onChange={(e) => setConversions(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-[#10B981]/35 bg-white/92 px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 shadow-[0_10px_28px_rgba(15,23,42,0.22),0_4px_10px_rgba(5,150,105,0.20)] backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_14px_34px_rgba(15,23,42,0.28),0_6px_14px_rgba(5,150,105,0.26)] focus:border-[#059669] focus:bg-white focus:shadow-[0_0_0_3px_rgba(16,185,129,0.28),0_14px_34px_rgba(15,23,42,0.28)] focus:outline-none sm:text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#10B981]/35 bg-white/92 px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 shadow-[0_10px_28px_rgba(15,23,42,0.22),0_4px_10px_rgba(5,150,105,0.20)] backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_14px_34px_rgba(15,23,42,0.28),0_6px_14px_rgba(5,150,105,0.26)] focus:border-[#059669] focus:bg-white focus:shadow-[0_0_0_3px_rgba(16,185,129,0.28),0_14px_34px_rgba(15,23,42,0.28)] focus:outline-none dark:border-[#10B981]/45 dark:bg-slate-900/90 dark:text-slate-100 dark:shadow-[0_12px_30px_rgba(0,0,0,0.55),0_4px_12px_rgba(16,185,129,0.22)] dark:hover:bg-slate-900 dark:focus:bg-slate-900 sm:text-sm"
                   />
                 </div>
               </div>
@@ -352,9 +396,9 @@ export default function HomePage() {
                 </button>
 
                 {showAdvanced && (
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-3 text-xs">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-3 text-xs dark:border-slate-800 dark:bg-slate-900/90">
                     <div className="flex items-center gap-2">
-                      <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1.5 font-medium text-slate-800 hover:border-[#059669] hover:text-[#059669]">
+                      <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1.5 font-medium text-slate-800 hover:border-[#059669] hover:text-[#059669] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-[#10B981] dark:hover:text-[#34D399]">
                         <Upload className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>
                           {screenshotName ? screenshotName : "Upload screenshot (optional)"}
@@ -372,7 +416,7 @@ export default function HomePage() {
                           type="button"
                           onClick={clearScreenshot}
                           aria-label="Clear uploaded screenshot"
-                          className="inline-flex items-center gap-1 rounded px-2 py-1 text-[#F97316] hover:bg-[#FFF7ED]"
+                          className="inline-flex items-center gap-1 rounded px-2 py-1 text-[#F97316] hover:bg-[#FFF7ED] dark:hover:bg-[#F97316]/15"
                         >
                           <X className="h-3.5 w-3.5" aria-hidden="true" />
                           Clear
@@ -380,7 +424,7 @@ export default function HomePage() {
                       )}
                     </div>
 
-                    <label className="flex cursor-pointer items-center gap-2 text-slate-700">
+                    <label className="flex cursor-pointer items-center gap-2 text-slate-700 dark:text-slate-300">
                       <input
                         type="checkbox"
                         checked={forceRefresh}
@@ -396,25 +440,25 @@ export default function HomePage() {
               {error && (
                 <div
                   role="alert"
-                  className="rounded-lg border border-[#F97316]/30 bg-[#FFF7ED] px-3.5 py-2.5 text-xs text-orange-900"
+                  className="rounded-lg border border-[#F97316]/30 bg-[#FFF7ED] px-3.5 py-2.5 text-xs text-orange-900 dark:border-[#F97316]/40 dark:bg-[#F97316]/15 dark:text-orange-200"
                 >
                   {error}
                 </div>
               )}
 
               {submitting ? (
-                <div className="space-y-3 rounded-lg border border-[#10B981]/30 bg-[#ECFDF5] p-4">
+                <div className="space-y-3 rounded-lg border border-[#10B981]/30 bg-[#ECFDF5] p-4 dark:border-[#10B981]/40 dark:bg-emerald-950/70">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="inline-flex items-center gap-2 font-semibold text-[#059669]">
+                    <span className="inline-flex items-center gap-2 font-semibold text-[#059669] dark:text-[#34D399]">
                       <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                       Auditing page…
                     </span>
                     <div className="flex items-center gap-3">
-                      <span className="font-mono tabular-nums text-slate-600">{elapsedSec}s</span>
+                      <span className="font-mono tabular-nums text-slate-600 dark:text-slate-300">{elapsedSec}s</span>
                       <button
                         type="button"
                         onClick={handleCancelAudit}
-                        className="rounded border border-[#CBD5E1] bg-white px-2 py-0.5 font-semibold text-slate-700 hover:border-[#F97316] hover:text-[#F97316]"
+                        className="rounded border border-[#CBD5E1] bg-white px-2 py-0.5 font-semibold text-slate-700 hover:border-[#F97316] hover:text-[#F97316] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                       >
                         Cancel
                       </button>
@@ -426,10 +470,10 @@ export default function HomePage() {
                         key={label}
                         className={`flex items-center gap-2 text-xs ${
                           i < stageIdx
-                            ? "text-[#059669]"
+                            ? "text-[#059669] dark:text-[#34D399]"
                             : i === stageIdx
-                              ? "font-semibold text-slate-900"
-                              : "text-slate-400"
+                              ? "font-semibold text-slate-900 dark:text-white"
+                              : "text-slate-400 dark:text-slate-500"
                         }`}
                       >
                         {i < stageIdx ? (

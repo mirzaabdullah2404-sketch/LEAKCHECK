@@ -27,9 +27,9 @@ const SEVERITY_DOT: Record<FlawSeverity, string> = {
 };
 
 const SEVERITY_TAG: Record<FlawSeverity, string> = {
-  High: "bg-[#FFF7ED] text-[#F97316] ring-1 ring-[#F97316]/30",
-  Medium: "bg-amber-50 text-amber-800 ring-1 ring-[#F59E0B]/30",
-  Low: "bg-[#ECFDF5] text-[#059669] ring-1 ring-[#10B981]/30",
+  High: "bg-[#FFF7ED] text-[#F97316] ring-1 ring-[#F97316]/30 dark:bg-[#F97316]/15 dark:text-[#FB923C]",
+  Medium: "bg-amber-50 text-amber-800 ring-1 ring-[#F59E0B]/30 dark:bg-[#F59E0B]/15 dark:text-amber-300",
+  Low: "bg-[#ECFDF5] text-[#059669] ring-1 ring-[#10B981]/30 dark:bg-[#10B981]/15 dark:text-[#34D399]",
 };
 
 function firstSentence(text: string, maxChars = 140): string {
@@ -50,15 +50,15 @@ export function FlawList({ flaws }: FlawListProps) {
   return (
     <section className="space-y-3">
       <div className="flex items-center gap-2">
-        <h2 className="text-sm font-bold tracking-tight text-[#059669]">
+        <h2 className="inline-block rounded-md bg-white/80 px-2 py-0.5 text-sm font-bold tracking-tight text-[#059669] backdrop-blur-xs dark:bg-slate-900/80 dark:text-[#34D399]">
           Issues to Fix ({sorted.length})
         </h2>
-        <span className="text-xs text-[#64748B]">· High to Low</span>
+        <span className="text-xs text-[#64748B] dark:text-slate-400">· High to Low</span>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+      <div className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white/95 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/92 dark:shadow-[0_12px_30px_rgba(0,0,0,0.45)]">
         {sorted.length > 0 ? (
-          <ul className="divide-y divide-[#E2E8F0]">
+          <ul className="divide-y divide-[#E2E8F0] dark:divide-slate-800">
             {sorted.map((flaw, idx) => (
               <li
                 key={flaw.id || idx}
@@ -76,38 +76,38 @@ export function FlawList({ flaws }: FlawListProps) {
                       >
                         {flaw.severity}
                       </span>
-                      <span className="text-sm font-semibold text-emerald-950">{flaw.title}</span>
-                      <span className="rounded bg-[#ECFDF5] px-1.5 py-0.5 text-[11px] font-medium text-[#059669] ring-1 ring-[#10B981]/25">
+                      <span className="text-sm font-semibold text-emerald-950 dark:text-emerald-100">{flaw.title}</span>
+                      <span className="rounded bg-[#ECFDF5] px-1.5 py-0.5 text-[11px] font-medium text-[#059669] ring-1 ring-[#10B981]/25 dark:bg-[#10B981]/15 dark:text-[#34D399]">
                         {flaw.category}
                       </span>
                     </div>
 
                     {!expanded ? (
-                      <p className="text-xs leading-snug text-[#64748B]">
+                      <p className="text-xs leading-snug text-[#64748B] dark:text-slate-400">
                         {firstSentence(flaw.recommended_fix)}
                       </p>
                     ) : (
                       <div className="space-y-2.5 pt-1 text-xs">
                         <div>
-                          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+                          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-slate-400">
                             Direct Page Evidence
                           </div>
-                          <blockquote className="mt-1 border-l-2 border-[#CBD5E1] pl-3 leading-relaxed text-[#0F172A]">
+                          <blockquote className="mt-1 border-l-2 border-[#CBD5E1] pl-3 leading-relaxed text-[#0F172A] dark:border-slate-700 dark:text-slate-200">
                             {flaw.evidence}
                           </blockquote>
                         </div>
 
                         <div>
-                          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+                          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-slate-400">
                             Full Conversion Impact
                           </div>
-                          <p className="mt-1 leading-relaxed text-[#0F172A]">
+                          <p className="mt-1 leading-relaxed text-[#0F172A] dark:text-slate-200">
                             {flaw.impact_explanation}
                           </p>
                         </div>
 
-                        <div className="rounded-md border border-[#10B981]/25 bg-[#ECFDF5] px-3 py-2 text-emerald-950">
-                          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#059669]">
+                        <div className="rounded-md border border-[#10B981]/25 bg-[#ECFDF5] px-3 py-2 text-emerald-950 dark:border-[#10B981]/30 dark:bg-emerald-950/60 dark:text-emerald-100">
+                          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#059669] dark:text-[#34D399]">
                             Recommended Fix
                           </div>
                           <p className="mt-1 leading-relaxed">{flaw.recommended_fix}</p>
@@ -120,18 +120,18 @@ export function FlawList({ flaws }: FlawListProps) {
             ))}
           </ul>
         ) : (
-          <p className="p-6 text-center text-xs text-[#64748B]">No flaws found.</p>
+          <p className="p-6 text-center text-xs text-[#64748B] dark:text-slate-400">No flaws found.</p>
         )}
 
         {sorted.length > 0 && (
-          <div className="border-t border-[#E2E8F0] bg-[#F8FAFC]">
+          <div className="border-t border-[#E2E8F0] bg-[#F8FAFC] dark:border-slate-800 dark:bg-slate-950/70">
             <button
               type="button"
               aria-expanded={expanded}
               onClick={() => setExpanded((prev) => !prev)}
-              className="flex w-full items-center justify-between px-4 py-3 text-xs font-semibold transition hover:bg-[#FFF7ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F97316] sm:px-5"
+              className="flex w-full items-center justify-between px-4 py-3 text-xs font-semibold transition hover:bg-[#FFF7ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F97316] dark:hover:bg-[#F97316]/10 sm:px-5"
             >
-              <span className="text-[#059669]">
+              <span className="text-[#059669] dark:text-[#34D399]">
                 {expanded ? "Showing full details for all points" : "Want to go in depth?"}
               </span>
               <span className="inline-flex items-center gap-1 rounded-md bg-[#F97316] px-2.5 py-1 text-[11px] font-semibold text-white">
