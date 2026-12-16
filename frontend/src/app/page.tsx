@@ -261,7 +261,7 @@ export default function HomePage() {
           /* STATE 1: INPUT & SAMPLE AUDITS */
           <div className="mx-auto max-w-2xl space-y-8">
             <div className="space-y-2.5 text-center">
-              <h1 className="text-3xl font-extrabold tracking-tight text-[#047857] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] sm:text-4xl">
+              <h1 className="text-3xl font-extrabold uppercase tracking-tight text-[#F97316] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] sm:text-4xl">
                 Find where your paid traffic drops off
               </h1>
               <p className="mx-auto max-w-lg text-sm font-medium text-emerald-900/85 sm:text-base">
