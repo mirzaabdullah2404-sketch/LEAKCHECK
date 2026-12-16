@@ -147,7 +147,7 @@ export function MetricsCard({ report, cached, screenshotBase64 }: MetricsCardPro
       {/* Scannable Bullet Takeaways */}
       <div className="border-t border-[#E2E8F0] px-5 py-4">
         <div className="flex items-center justify-between gap-2">
-          <div className="text-xs font-semibold uppercase tracking-wider text-[#059669]">
+          <div className="inline-block rounded-lg border border-[#F97316]/60 bg-[#FFF7ED] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#059669]">
             Key Takeaways
           </div>
           <button

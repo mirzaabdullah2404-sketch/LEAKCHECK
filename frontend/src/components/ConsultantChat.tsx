@@ -84,9 +84,9 @@ export function ConsultantChat({ sessionId, benchmarkRate }: ConsultantChatProps
   return (
     <aside className="flex h-[540px] flex-col rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] lg:sticky lg:top-6 lg:h-[calc(100dvh-6.5rem)]">
       {/* Header */}
-      <div className="border-b border-[#E2E8F0] px-4 py-3.5">
+      <div className="rounded-t-xl border-b border-[#F97316]/40 bg-[#FFF7ED] px-4 py-3.5">
         <h2 className="text-sm font-bold tracking-tight text-[#059669]">Ask About This Report</h2>
-        <p className="mt-0.5 text-xs text-emerald-800/75">
+        <p className="mt-0.5 text-xs text-emerald-800/80">
           Ask about these flaws or test what-if budget and conversion scenarios.
         </p>
       </div>

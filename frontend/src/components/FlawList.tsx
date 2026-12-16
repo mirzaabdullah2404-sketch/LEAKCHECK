@@ -61,7 +61,7 @@ export function FlawList({ flaws }: FlawListProps) {
     <section className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <h2 className="text-sm font-bold tracking-tight text-[#059669]">
+          <h2 className="inline-block rounded-lg border border-[#F97316]/60 bg-[#FFF7ED] px-3 py-1 text-sm font-bold tracking-tight text-[#059669]">
             Issues to Fix ({flaws.length})
           </h2>
           {filtered.length > 0 && (

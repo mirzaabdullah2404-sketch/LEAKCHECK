@@ -17,7 +17,6 @@ import { DemoPresets } from "@/components/DemoPresets";
 import { DottedWaves } from "@/components/DottedWaves";
 import { FlawList } from "@/components/FlawList";
 import { MetricsCard } from "@/components/MetricsCard";
-import { ThreeDLetterSwap } from "@/components/ThreeDLetterSwap";
 import { fetchPresets, runAudit } from "@/lib/api";
 import {
   INDUSTRY_OPTIONS,
@@ -261,14 +260,11 @@ export default function HomePage() {
         {!activeAudit ? (
           /* STATE 1: INPUT & SAMPLE AUDITS */
           <div className="mx-auto max-w-2xl space-y-8">
-            <div className="space-y-2 text-center">
+            <div className="mx-auto max-w-xl rounded-xl border border-[#F97316]/60 bg-[#FFF7ED]/95 px-6 py-4 text-center shadow-[0_4px_16px_rgba(249,115,22,0.10)] backdrop-blur-sm space-y-1.5">
               <h1 className="text-2xl font-bold tracking-tight text-[#059669] sm:text-3xl">
-                <ThreeDLetterSwap
-                  text="Find where your paid traffic drops off"
-                  swapColorClass="text-[#F97316]"
-                />
+                Find where your paid traffic drops off
               </h1>
-              <p className="mx-auto max-w-lg text-sm text-emerald-800/80">
+              <p className="mx-auto max-w-lg text-sm text-emerald-800/85">
                 Enter your URL and ad numbers to see how much budget you&apos;re losing—and what to
                 fix first.
               </p>
