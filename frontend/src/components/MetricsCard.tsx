@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, ChevronUp, ExternalLink, Maximize2, X } from "lucide-react";
+import { ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
 import { formatCurrency, formatIndustryLabel } from "@/lib/format";
 import type { AuditReport } from "@/types/audit";
 
 interface MetricsCardProps {
   report: AuditReport;
   cached: boolean;
-  screenshotBase64: string | null;
 }
 
 function toSummaryBullets(text: string): string[] {
@@ -28,10 +27,8 @@ function toSummaryBullets(text: string): string[] {
   return sentences.slice(0, 4);
 }
 
-export function MetricsCard({ report, cached, screenshotBase64 }: MetricsCardProps) {
-  const [showScreenshot, setShowScreenshot] = useState(false);
+export function MetricsCard({ report, cached }: MetricsCardProps) {
   const [showDetails, setShowDetails] = useState(false);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
   const fm = report.financial_metrics;
   const summaryBullets = toSummaryBullets(report.executive_summary);
 
@@ -147,7 +144,7 @@ export function MetricsCard({ report, cached, screenshotBase64 }: MetricsCardPro
       {/* Scannable Bullet Takeaways */}
       <div className="border-t border-[#E2E8F0] px-5 py-4">
         <div className="flex items-center justify-between gap-2">
-          <div className="inline-block rounded-lg border border-[#F97316]/60 bg-[#FFF7ED] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#059669]">
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#059669]">
             Key Takeaways
           </div>
           <button
@@ -234,85 +231,6 @@ export function MetricsCard({ report, cached, screenshotBase64 }: MetricsCardPro
           </div>
         )}
       </div>
-
-      {/* Collapsible Screenshot */}
-      {screenshotBase64 && (
-        <div className="border-t border-stone-200 bg-stone-50/70">
-          <button
-            type="button"
-            aria-expanded={showScreenshot}
-            onClick={() => setShowScreenshot((prev) => !prev)}
-            className="flex w-full items-center justify-between px-5 py-3 text-xs font-semibold text-zinc-700 transition hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zinc-900"
-          >
-            <span>Page Screenshot</span>
-            <span className="inline-flex items-center gap-1 text-stone-600">
-              {showScreenshot ? (
-                <>
-                  Hide <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-                </>
-              ) : (
-                <>
-                  Show <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-                </>
-              )}
-            </span>
-          </button>
-
-          {showScreenshot && (
-            <div className="border-t border-stone-200 p-4">
-              <div className="relative group">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={`data:image/webp;base64,${screenshotBase64}`}
-                  alt={`Captured desktop view of ${report.url}`}
-                  onClick={() => setLightboxOpen(true)}
-                  className="max-h-[420px] w-full cursor-zoom-in rounded-lg border border-stone-200 bg-white object-contain object-top"
-                />
-                <button
-                  type="button"
-                  onClick={() => setLightboxOpen(true)}
-                  className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-md bg-zinc-900/85 px-2.5 py-1 text-[11px] font-medium text-white shadow hover:bg-zinc-950"
-                >
-                  <Maximize2 className="h-3 w-3" aria-hidden="true" />
-                  Expand
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Screenshot Lightbox Modal */}
-      {lightboxOpen && screenshotBase64 && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Full page screenshot preview"
-          onClick={() => setLightboxOpen(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/75 p-4 backdrop-blur-xs"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] max-w-5xl overflow-auto rounded-xl bg-white p-3 shadow-2xl"
-          >
-            <button
-              type="button"
-              aria-label="Close screenshot preview"
-              onClick={() => setLightboxOpen(false)}
-              className="sticky top-0 float-right inline-flex items-center gap-1 rounded-lg bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-zinc-800"
-            >
-              <X className="h-3.5 w-3.5" aria-hidden="true" />
-              Close
-            </button>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={`data:image/webp;base64,${screenshotBase64}`}
-              alt={`Expanded desktop view of ${report.url}`}
-              className="mt-2 w-full rounded-lg border border-stone-200"
-            />
-          </div>
-        </div>
-      )}
     </section>
   );
 }

@@ -507,7 +507,6 @@ export default function HomePage() {
               <MetricsCard
                 report={activeAudit.report}
                 cached={activeAudit.cached}
-                screenshotBase64={activeAudit.screenshot_base64}
               />
               <FlawList flaws={activeAudit.report.flaws} />
             </div>

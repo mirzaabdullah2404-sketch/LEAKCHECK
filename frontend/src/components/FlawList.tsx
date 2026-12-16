@@ -8,6 +8,12 @@ interface FlawListProps {
   flaws: FlawItem[];
 }
 
+const SEVERITY_ORDER: Record<FlawSeverity, number> = {
+  High: 0,
+  Medium: 1,
+  Low: 2,
+};
+
 const SEVERITY_ACCENT: Record<FlawSeverity, string> = {
   High: "border-l-[#F97316]",
   Medium: "border-l-[#F59E0B]",
@@ -29,20 +35,14 @@ function firstSentence(text: string, maxChars = 135): string {
 }
 
 export function FlawList({ flaws }: FlawListProps) {
-  const [filter, setFilter] = useState<"All" | FlawSeverity>("All");
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
-  const filtered = filter === "All" ? flaws : flaws.filter((f) => f.severity === filter);
-
-  const counts = {
-    All: flaws.length,
-    High: flaws.filter((f) => f.severity === "High").length,
-    Medium: flaws.filter((f) => f.severity === "Medium").length,
-    Low: flaws.filter((f) => f.severity === "Low").length,
-  };
+  const sorted = [...flaws].sort(
+    (a, b) => SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity],
+  );
 
   const allExpanded =
-    filtered.length > 0 && filtered.every((f, idx) => Boolean(expandedIds[f.id || String(idx)]));
+    sorted.length > 0 && sorted.every((f, idx) => Boolean(expandedIds[f.id || String(idx)]));
 
   function toggleOne(key: string) {
     setExpandedIds((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -50,8 +50,8 @@ export function FlawList({ flaws }: FlawListProps) {
 
   function toggleAll() {
     const nextState = !allExpanded;
-    const next: Record<string, boolean> = { ...expandedIds };
-    filtered.forEach((f, idx) => {
+    const next: Record<string, boolean> = {};
+    sorted.forEach((f, idx) => {
       next[f.id || String(idx)] = nextState;
     });
     setExpandedIds(next);
@@ -60,45 +60,26 @@ export function FlawList({ flaws }: FlawListProps) {
   return (
     <section className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <h2 className="inline-block rounded-lg border border-[#F97316]/60 bg-[#FFF7ED] px-3 py-1 text-sm font-bold tracking-tight text-[#059669]">
-            Issues to Fix ({flaws.length})
+        <div className="flex items-center gap-2">
+          <h2 className="text-sm font-bold tracking-tight text-[#059669]">
+            Issues to Fix ({sorted.length})
           </h2>
-          {filtered.length > 0 && (
-            <button
-              type="button"
-              onClick={toggleAll}
-              className="text-xs font-semibold text-[#F97316] underline-offset-2 transition hover:text-[#EA580C] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
-            >
-              {allExpanded ? "Collapse all details" : "Expand all details"}
-            </button>
-          )}
+          <span className="text-xs text-[#64748B]">· High to Low</span>
         </div>
 
-        <div className="flex items-center gap-1.5" role="group" aria-label="Filter by severity">
-          {(["All", "High", "Medium", "Low"] as const).map((level) => {
-            const active = filter === level;
-            return (
-              <button
-                key={level}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setFilter(level)}
-                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
-                  active
-                    ? "bg-[#F97316] text-white"
-                    : "border border-[#E2E8F0] bg-white text-[#64748B] hover:border-[#F97316] hover:text-[#F97316]"
-                }`}
-              >
-                {level} <span className="font-mono opacity-75">({counts[level]})</span>
-              </button>
-            );
-          })}
-        </div>
+        {sorted.length > 0 && (
+          <button
+            type="button"
+            onClick={toggleAll}
+            className="text-xs font-semibold text-[#F97316] underline-offset-2 transition hover:text-[#EA580C] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
+          >
+            {allExpanded ? "Collapse all details" : "Expand all details"}
+          </button>
+        )}
       </div>
 
       <div className="divide-y divide-[#E2E8F0] overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-        {filtered.map((flaw, idx) => {
+        {sorted.map((flaw, idx) => {
           const itemKey = flaw.id || String(idx);
           const isOpen = Boolean(expandedIds[itemKey]);
 
@@ -195,12 +176,8 @@ export function FlawList({ flaws }: FlawListProps) {
           );
         })}
 
-        {filtered.length === 0 && (
-          <p className="p-6 text-center text-xs text-[#64748B]">
-            {filter === "All"
-              ? "No flaws found."
-              : `No ${filter.toLowerCase()}-severity flaws found.`}
-          </p>
+        {sorted.length === 0 && (
+          <p className="p-6 text-center text-xs text-[#64748B]">No flaws found.</p>
         )}
       </div>
     </section>
