@@ -11,10 +11,29 @@ interface MetricsCardProps {
   screenshotBase64: string | null;
 }
 
+function toSummaryBullets(text: string): string[] {
+  const trimmed = text.trim();
+  if (!trimmed) return [];
+  const lines = trimmed
+    .split(/\n+/)
+    .map((line) => line.replace(/^[-*•]\s*/, "").trim())
+    .filter(Boolean);
+  if (lines.length >= 2) return lines.slice(0, 4);
+
+  // Split single-paragraph summaries into crisp sentence bullets
+  const sentences = trimmed
+    .split(/(?<=[.!?])\s+(?=[A-Z0-9$])/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return sentences.slice(0, 4);
+}
+
 export function MetricsCard({ report, cached, screenshotBase64 }: MetricsCardProps) {
   const [showScreenshot, setShowScreenshot] = useState(false);
+  const [showDetails, setShowDetails] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const fm = report.financial_metrics;
+  const summaryBullets = toSummaryBullets(report.executive_summary);
 
   const scoreTone =
     report.efficiency_score >= 75
@@ -125,12 +144,95 @@ export function MetricsCard({ report, cached, screenshotBase64 }: MetricsCardPro
         </div>
       </div>
 
-      {/* Summary */}
+      {/* Scannable Bullet Takeaways */}
       <div className="border-t border-[#E2E8F0] px-5 py-4">
-        <div className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
-          Bottom Line
+        <div className="flex items-center justify-between gap-2">
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+            Key Takeaways
+          </div>
+          <button
+            type="button"
+            aria-expanded={showDetails}
+            onClick={() => setShowDetails((prev) => !prev)}
+            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-[#059669] transition hover:bg-[#ECFDF5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]"
+          >
+            <span>{showDetails ? "Hide in-depth details" : "In-depth details"}</span>
+            {showDetails ? (
+              <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+          </button>
         </div>
-        <p className="mt-1.5 text-sm leading-relaxed text-[#0F172A]">{report.executive_summary}</p>
+
+        <ul className="mt-2.5 space-y-2">
+          {summaryBullets.map((bullet, idx) => (
+            <li key={idx} className="flex items-start gap-2.5 text-sm leading-snug text-[#0F172A]">
+              <span
+                aria-hidden="true"
+                className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#059669]"
+              />
+              <span>{bullet}</span>
+            </li>
+          ))}
+        </ul>
+
+        {/* Expandable In-Depth Breakdown */}
+        {showDetails && (
+          <div className="mt-4 space-y-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-xs text-[#0F172A]">
+            <div className="font-semibold uppercase tracking-wider text-[#64748B]">
+              In-Depth Funnel &amp; Scan Breakdown
+            </div>
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-4">
+              <div>
+                <dt className="text-[#64748B]">Monthly Ad Spend</dt>
+                <dd className="mt-0.5 font-mono font-semibold tabular-nums">
+                  {formatCurrency(fm.ad_spend)}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[#64748B]">Monthly Visitors</dt>
+                <dd className="mt-0.5 font-mono font-semibold tabular-nums">
+                  {fm.visitors.toLocaleString()}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[#64748B]">Conversions</dt>
+                <dd className="mt-0.5 font-mono font-semibold tabular-nums">
+                  {fm.conversions.toLocaleString()}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[#64748B]">Implied CPC</dt>
+                <dd className="mt-0.5 font-mono font-semibold tabular-nums">
+                  {formatCurrency(fm.cpc)}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[#64748B]">Scrape Engine</dt>
+                <dd className="mt-0.5 font-mono font-semibold capitalize">{report.scrape_tier}</dd>
+              </div>
+              <div>
+                <dt className="text-[#64748B]">Visual Audit</dt>
+                <dd className="mt-0.5 font-semibold">
+                  {report.visual_inspection_performed ? "Screenshot + DOM" : "Text-only"}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[#64748B]">Load Time</dt>
+                <dd className="mt-0.5 font-mono font-semibold tabular-nums">
+                  {report.load_time_ms} ms
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[#64748B]">Leak Formula</dt>
+                <dd className="mt-0.5 font-mono text-[11px] text-[#64748B]">
+                  Spend × (1 − CVR/Bench)
+                </dd>
+              </div>
+            </dl>
+          </div>
+        )}
       </div>
 
       {/* Collapsible Screenshot */}

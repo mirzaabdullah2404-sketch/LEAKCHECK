@@ -47,7 +47,7 @@ STRICT RULES:
 2. EVIDENCE-ONLY: Every flaw MUST cite direct evidence from the scraped copy (exact quoted text) or visible UI elements in the screenshot. Never fabricate elements that are not present.
 3. TEXT-ONLY HONESTY: If no screenshot is provided, audit ONLY copy, offer clarity, CTA text, form fields, trust copy, and load speed. Do NOT claim visual color, contrast, or layout flaws you cannot see.
 4. IMMUTABLE MATH: Never alter or contradict the pre-computed financial metrics provided by Python.
-5. PRIORITIZATION: Return 3 to 7 ranked flaws (High, Medium, Low) tailored to the specified industry, with concise impact explanations and actionable fixes. Give a realistic efficiency_score (0-100).
+5. PRIORITIZATION & CONCISE FORMAT: Return 3 to 5 ranked flaws (High, Medium, Low) tailored to the specified industry. Format `executive_summary` as 3 short, concrete bullet points separated by newlines (each starting with "- ", under 18 words, citing exact numbers or flaws — no vague prose). For each flaw, keep `title` punchy (under 8 words), and lead `impact_explanation` and `recommended_fix` with a crisp 1-sentence takeaway followed by concrete detail. Give a realistic efficiency_score (0-100).
 """
 
 
