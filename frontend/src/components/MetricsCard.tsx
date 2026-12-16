@@ -25,6 +25,10 @@ function toSummaryBullets(text: string): string[] {
   return sentences.slice(0, 4);
 }
 
+function safeExternalHref(url: string): string {
+  return /^https?:\/\//i.test(url.trim()) ? url.trim() : "#";
+}
+
 export function MetricsCard({ report }: MetricsCardProps) {
   const fm = report.financial_metrics;
   const summaryBullets = toSummaryBullets(report.executive_summary);
@@ -47,7 +51,7 @@ export function MetricsCard({ report }: MetricsCardProps) {
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] px-5 py-4 dark:border-slate-800">
         <div className="min-w-0 flex-1">
           <a
-            href={report.url}
+            href={safeExternalHref(report.url)}
             target="_blank"
             rel="noopener noreferrer"
             title={report.url}

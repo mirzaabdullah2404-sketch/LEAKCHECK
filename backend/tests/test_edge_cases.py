@@ -248,3 +248,43 @@ async def test_manual_screenshot_mismatch_raises_422_error():
             IndustryCategory.SAAS,
             manual_screenshot_provided=True,
         )
+
+
+def test_security_patches_rate_limit_headers_and_preset_forgery(tmp_path, monkeypatch):
+    monkeypatch.setenv("SQLITE_DB_PATH", str(tmp_path / "sec_patch.db"))
+    monkeypatch.setenv("AUDIT_RATE_LIMIT_PER_MIN", "2")
+    monkeypatch.setenv("CHAT_RATE_LIMIT_PER_MIN", "2")
+    application = create_app()
+    with patch("app.main.ResilientScraper.start", new=AsyncMock()), \
+         patch("app.main.ResilientScraper.stop", new=AsyncMock()):
+        with TestClient(application) as client:
+            # 1. Security headers present
+            h = client.get("/health")
+            assert h.status_code == 200
+            assert h.headers.get("X-Content-Type-Options") == "nosniff"
+            assert h.headers.get("X-Frame-Options") == "DENY"
+            assert h.headers.get("Referrer-Policy") == "strict-origin-when-cross-origin"
+
+            # 2. Forged preset session ID is rejected with 404 (not accepted)
+            forged = client.post(
+                "/chat",
+                json={"session_id": "preset:saas-crm:forged-attacker-id", "user_query": "Hello?"},
+            )
+            assert forged.status_code == 404
+
+            # 3. Rate limiter triggers 429 + Retry-After on 3rd request within window
+            client.post("/chat", json={"session_id": "missing-2", "user_query": "Hi"})
+            limited = client.post("/chat", json={"session_id": "missing-3", "user_query": "Hi"})
+            assert limited.status_code == 429
+            assert "Retry-After" in limited.headers
+
+
+@pytest.mark.asyncio
+async def test_scrape_blocks_redirect_to_non_business_domain():
+    from app.scraper import ResilientScraper
+
+    scraper = ResilientScraper(max_concurrency=1)
+    with patch("app.scraper.assert_public_url"), \
+         patch.object(scraper, "_preflight_check", new=AsyncMock(return_value="https://github.com/foo/bar")):
+        with pytest.raises(NonBusinessPageError, match="non-business platform"):
+            await scraper.scrape("https://short.example.com/go")

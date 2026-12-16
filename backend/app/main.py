@@ -1,10 +1,12 @@
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 import logging
 import os
 import threading
+import time
 from typing import Annotated, Any, AsyncIterator
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, HTTPException, Request, status
+from fastapi import Depends, FastAPI, HTTPException, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from app.agent import AgentError, CROAuditAgent
 from app.cache import StateStore
@@ -18,6 +20,38 @@ logger = logging.getLogger("leakcheck.api")
 
 AUDIT_MAX_BODY_BYTES = 8 * 1024 * 1024  # 8 MiB (supports ~5 MB base64 manual screenshot)
 CHAT_MAX_BODY_BYTES = 64 * 1024         # 64 KiB
+DEFAULT_AUDIT_RATE_LIMIT = 10           # requests per minute per client IP
+DEFAULT_CHAT_RATE_LIMIT = 30            # requests per minute per client IP
+
+
+class _SlidingWindowLimiter:
+    def __init__(self, max_requests: int, window_seconds: float = 60.0) -> None:
+        self.max_requests = max(1, max_requests)
+        self.window_seconds = window_seconds
+        self._lock = threading.Lock()
+        self._hits: dict[str, deque[float]] = defaultdict(deque)
+
+    def check(self, key: str) -> tuple[bool, int]:
+        now = time.monotonic()
+        cutoff = now - self.window_seconds
+        with self._lock:
+            bucket = self._hits[key]
+            while bucket and bucket[0] <= cutoff:
+                bucket.popleft()
+            if len(bucket) >= self.max_requests:
+                retry_after = max(1, int(self.window_seconds - (now - bucket[0])) + 1)
+                return False, retry_after
+            bucket.append(now)
+            return True, 0
+
+
+def _client_ip(request: Request) -> str:
+    forwarded = request.headers.get("x-forwarded-for", "").strip()
+    if forwarded:
+        first_ip = forwarded.split(",", 1)[0].strip()
+        if first_ip:
+            return first_ip
+    return request.client.host if request.client else "unknown"
 
 
 def _parse_allowed_origins() -> list[str]:
@@ -62,6 +96,21 @@ def create_app() -> FastAPI:
         allow_headers=["Content-Type", "Authorization"],
     )
 
+    audit_limiter = _SlidingWindowLimiter(
+        max_requests=int(os.getenv("AUDIT_RATE_LIMIT_PER_MIN", str(DEFAULT_AUDIT_RATE_LIMIT))),
+    )
+    chat_limiter = _SlidingWindowLimiter(
+        max_requests=int(os.getenv("CHAT_RATE_LIMIT_PER_MIN", str(DEFAULT_CHAT_RATE_LIMIT))),
+    )
+
+    @application.middleware("http")
+    async def add_security_headers(request: Request, call_next: Any) -> Response:
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        return response
+
     def get_store(request: Request) -> StateStore:
         return request.app.state.store
 
@@ -96,6 +145,13 @@ def create_app() -> FastAPI:
         store: StoreDep,
         scraper: ScraperDep,
     ) -> AuditResponse:
+        allowed, retry_after = audit_limiter.check(_client_ip(request))
+        if not allowed:
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail="Rate limit exceeded for audits. Please wait before trying again.",
+                headers={"Retry-After": str(retry_after)},
+            )
         try:
             agent = _get_or_init_agent(request)
             return await run_full_audit(
@@ -128,6 +184,13 @@ def create_app() -> FastAPI:
         request: Request,
         store: StoreDep,
     ) -> ChatResponse:
+        allowed, retry_after = chat_limiter.check(_client_ip(request))
+        if not allowed:
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail="Rate limit exceeded for consultant chat. Please wait before trying again.",
+                headers={"Retry-After": str(retry_after)},
+            )
         try:
             # Verify session exists before initializing/calling AI so missing sessions always return 404
             session = store.get_session(payload.session_id)

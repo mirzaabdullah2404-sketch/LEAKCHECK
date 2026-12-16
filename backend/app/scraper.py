@@ -8,7 +8,9 @@ from playwright.async_api import Browser, Playwright, Route, async_playwright
 from app.cache import StateStore, normalize_url
 from app.schemas import ScrapedPayload
 from app.scraper_utils import (
+    NonBusinessPageError,
     SSRFError,
+    assert_business_url,
     assert_public_url,
     compress_base64_image_to_webp,
     compress_image_to_webp_base64,
@@ -31,6 +33,7 @@ DEFAULT_USER_AGENT = (
 )
 
 MAX_REDIRECT_HOPS = 5
+MAX_SUBREQUESTS_PER_PAGE = 80
 MAX_TIER2_BYTES = 2 * 1024 * 1024  # 2 MiB
 MAX_TIER3_BYTES = 5 * 1024 * 1024  # 5 MiB
 
@@ -202,6 +205,7 @@ class ResilientScraper:
 
         t0 = time.perf_counter()
         validated_hosts: dict[str, bool] = {}
+        subrequest_count = 0
 
         async with self._semaphore:
             context = None
@@ -218,8 +222,13 @@ class ResilientScraper:
                 page = await context.new_page()
 
                 async def _intercept(route: Route) -> None:
+                    nonlocal subrequest_count
                     req = route.request
                     if req.resource_type in ("media", "websocket", "eventsource"):
+                        await route.abort()
+                        return
+                    subrequest_count += 1
+                    if subrequest_count > MAX_SUBREQUESTS_PER_PAGE:
                         await route.abort()
                         return
                     req_url = req.url
@@ -397,6 +406,7 @@ class ResilientScraper:
         normalized_url = _normalize_input_url(url)
         await asyncio.to_thread(assert_public_url, normalized_url)
         validated_url = await self._preflight_check(normalized_url)
+        await asyncio.to_thread(assert_business_url, validated_url)
 
         errors: list[str] = []
         for tier_name, tier_fn in (
@@ -405,8 +415,10 @@ class ResilientScraper:
             ("Tier 3 (HTTPX)", self._tier3_httpx),
         ):
             try:
-                return await tier_fn(validated_url)
-            except SSRFError:
+                result = await tier_fn(validated_url)
+                await asyncio.to_thread(assert_business_url, result.final_url)
+                return result
+            except (SSRFError, NonBusinessPageError):
                 raise
             except ScrapeError as exc:
                 errors.append(f"{tier_name}: {exc}")

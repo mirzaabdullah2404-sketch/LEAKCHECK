@@ -200,13 +200,6 @@ class StateStore:
             )
 
     def get_session(self, session_id: str) -> Optional[tuple[AuditReport, Optional[str]]]:
-        if session_id.startswith("preset:"):
-            parts = session_id.split(":", 2)
-            if len(parts) == 3 and parts[1] in self._preset_templates and parts[2]:
-                preset = self._preset_templates[parts[1]]
-                return preset.report, preset.screenshot_base64
-            return None
-
         now = time.time()
         with self._connect(write=False) as conn:
             row = conn.execute(
@@ -224,7 +217,13 @@ class StateStore:
                 (session_id, role, content, time.time()),
             )
 
-    def append_chat_exchange(self, session_id: str, user_query: str, model_answer: str) -> None:
+    def append_chat_exchange(
+        self,
+        session_id: str,
+        user_query: str,
+        model_answer: str,
+        max_rows_per_session: int = 100,
+    ) -> None:
         now = time.time()
         with self._connect(write=True) as conn:
             conn.execute(
@@ -234,6 +233,18 @@ class StateStore:
             conn.execute(
                 "INSERT INTO chat_history (session_id, role, content, created_at) VALUES (?, ?, ?, ?)",
                 (session_id, "model", model_answer, now),
+            )
+            conn.execute(
+                """
+                DELETE FROM chat_history
+                WHERE session_id = ? AND id NOT IN (
+                    SELECT id FROM chat_history
+                    WHERE session_id = ?
+                    ORDER BY id DESC
+                    LIMIT ?
+                )
+                """,
+                (session_id, session_id, max_rows_per_session),
             )
 
     def get_chat_history(self, session_id: str, limit: int = 10) -> list[dict[str, str]]:
@@ -259,7 +270,9 @@ class StateStore:
         return self.get_presets()
 
     def get_presets(self) -> list[PresetSummary]:
-        return [
-            preset.model_copy(update={"session_id": f"preset:{preset.preset_id}:{uuid.uuid4().hex[:12]}"})
-            for preset in self._preset_templates.values()
-        ]
+        minted: list[PresetSummary] = []
+        for preset in self._preset_templates.values():
+            session_id = f"preset:{preset.preset_id}:{uuid.uuid4().hex}"
+            self.save_session(session_id, preset.report, preset.screenshot_base64)
+            minted.append(preset.model_copy(update={"session_id": session_id}))
+        return minted
