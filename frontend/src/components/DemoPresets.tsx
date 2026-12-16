@@ -63,7 +63,7 @@ export function DemoPresets({
 
   return (
     <section className="space-y-3">
-      <h2 className="inline-block rounded-md bg-[#059669] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-white shadow-xs">
+      <h2 className="inline-block rounded-md bg-white/80 px-2.5 py-1 text-sm font-bold uppercase tracking-wider text-[#047857] backdrop-blur-xs">
         Try a sample audit
       </h2>
       <div className="grid gap-3 sm:grid-cols-3">
