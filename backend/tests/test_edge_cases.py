@@ -8,7 +8,13 @@ from app.main import create_app
 from app.math_engine import compute_financial_metrics
 from app.schemas import AuditReportLLMOutput, FlawItem, IndustryCategory, ScrapedPayload
 from app.scraper import InvalidManualScreenshotError, ScrapeError
-from app.scraper_utils import SSRFError, assert_public_url, compress_base64_image_to_webp
+from app.scraper_utils import (
+    NonBusinessPageError,
+    SSRFError,
+    assert_business_url,
+    assert_public_url,
+    compress_base64_image_to_webp,
+)
 
 
 def test_normalize_history_strips_leading_model_turns():
@@ -135,3 +141,70 @@ def test_scraper_utils_ipv6_6to4_and_oversized_manual_bytes():
     huge_b64 = "A" * 7_100_000
     with pytest.raises(ValueError, match="exceeds 5 MB"):
         compress_base64_image_to_webp(huge_b64)
+
+
+def test_business_url_blocklist_layer1_and_api_rejection(tmp_path, monkeypatch):
+    for blocked_url in (
+        "https://github.com/mirzaabdullah2404-sketch/LEAKCHECK",
+        "https://chatgpt.com/c/12345",
+        "https://en.wikipedia.org/wiki/Conversion_rate_optimization",
+    ):
+        with pytest.raises(NonBusinessPageError, match="non-business platform"):
+            assert_business_url(blocked_url)
+
+    # Commercial / agency sites pass Layer 1
+    assert_business_url("https://creativerealm.vercel.app/portfolio")
+    assert_business_url("https://www.shopify.com")
+
+    monkeypatch.setenv("SQLITE_DB_PATH", str(tmp_path / "biz_gate.db"))
+    application = create_app()
+    with patch("app.main.ResilientScraper.start", new=AsyncMock()), \
+         patch("app.main.ResilientScraper.stop", new=AsyncMock()), \
+         patch("app.pipeline.scrape_with_cache", new=AsyncMock()) as mock_scrape:
+        with TestClient(application) as client:
+            application.state.agent = CROAuditAgent(client=MagicMock())
+            r = client.post(
+                "/audit",
+                json={
+                    "url": "https://github.com/openai/openai-python",
+                    "ad_spend": 3000,
+                    "visitors": 1000,
+                    "conversions": 20,
+                    "industry": "saas",
+                },
+            )
+            assert r.status_code == 422
+            assert "non-business platform" in r.json()["detail"]
+            mock_scrape.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_ai_page_type_gate_layer2_rejects_non_business_custom_domain():
+    from app.math_engine import compute_financial_metrics
+    from app.schemas import AuditReportLLMOutput, IndustryCategory, ScrapedPayload
+
+    fake_client = MagicMock()
+    fake_resp = MagicMock()
+    fake_resp.parsed = AuditReportLLMOutput(
+        is_business_landing_page=False,
+        rejection_reason="This is a developer API reference documentation page.",
+        efficiency_score=0,
+        executive_summary="",
+        flaws=[],
+    )
+    fake_client.models.generate_content = MagicMock(return_value=fake_resp)
+
+    scraped = ScrapedPayload(
+        url="https://docs.example.com/api",
+        final_url="https://docs.example.com/api",
+        source_tier="playwright",
+        load_time_ms=900,
+        pruned_dom_text="API Reference v2 GET /v2/users",
+        visual_available=False,
+    )
+    metrics = compute_financial_metrics(
+        ad_spend=3000, visitors=1000, conversions=20, industry=IndustryCategory.SAAS
+    )
+    agent = CROAuditAgent(client=fake_client)
+    with pytest.raises(NonBusinessPageError, match="developer API reference documentation"):
+        await agent.generate_audit_report(scraped, metrics, IndustryCategory.SAAS)

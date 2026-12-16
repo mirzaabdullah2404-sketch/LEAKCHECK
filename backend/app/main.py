@@ -11,7 +11,7 @@ from app.cache import StateStore
 from app.pipeline import SessionNotFoundError, run_consultant_turn, run_full_audit
 from app.schemas import AuditRequest, AuditResponse, ChatRequest, ChatResponse, PresetSummary
 from app.scraper import InvalidManualScreenshotError, ResilientScraper, ScrapeError
-from app.scraper_utils import SSRFError
+from app.scraper_utils import NonBusinessPageError, SSRFError
 
 load_dotenv()
 logger = logging.getLogger("leakcheck.api")
@@ -104,7 +104,7 @@ def create_app() -> FastAPI:
                 agent=agent,
                 request=payload,
             )
-        except (SSRFError, InvalidManualScreenshotError) as exc:
+        except (SSRFError, InvalidManualScreenshotError, NonBusinessPageError) as exc:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=str(exc),

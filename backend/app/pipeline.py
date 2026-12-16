@@ -13,6 +13,7 @@ from app.schemas import (
     ScrapedPayload,
 )
 from app.scraper import ResilientScraper, scrape_with_cache
+from app.scraper_utils import assert_business_url
 
 
 class SessionNotFoundError(LookupError):
@@ -33,6 +34,7 @@ async def prepare_audit_context(
     request: AuditRequest,
 ) -> PreparedAuditContext:
     """HTTP-agnostic integration of Modules 1 (contracts/cache), 2 (scraper), and 3 (math)."""
+    assert_business_url(str(request.url))
     metrics = compute_financial_metrics(
         ad_spend=request.ad_spend,
         visitors=request.visitors,

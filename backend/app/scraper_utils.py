@@ -12,6 +12,76 @@ class SSRFError(ValueError):
     pass
 
 
+class NonBusinessPageError(ValueError):
+    pass
+
+
+NON_BUSINESS_DOMAINS: tuple[str, ...] = (
+    # Code hosting & developer Q&A / package registries
+    "github.com",
+    "gitlab.com",
+    "bitbucket.org",
+    "stackoverflow.com",
+    "stackexchange.com",
+    "npmjs.com",
+    "pypi.org",
+    "codepen.io",
+    "jsfiddle.net",
+    "replit.com",
+    # AI chat & consumer web apps
+    "chatgpt.com",
+    "chat.openai.com",
+    "claude.ai",
+    "gemini.google.com",
+    "perplexity.ai",
+    "poe.com",
+    "character.ai",
+    "grok.com",
+    # Social, video, messaging & forums
+    "youtube.com",
+    "youtu.be",
+    "reddit.com",
+    "x.com",
+    "twitter.com",
+    "instagram.com",
+    "facebook.com",
+    "tiktok.com",
+    "linkedin.com",
+    "discord.com",
+    "whatsapp.com",
+    "telegram.org",
+    "pinterest.com",
+    "twitch.tv",
+    "snapchat.com",
+    "threads.net",
+    # Search, wikis, webmail, personal docs & general publishing
+    "google.com",
+    "bing.com",
+    "duckduckgo.com",
+    "yahoo.com",
+    "wikipedia.org",
+    "wikimedia.org",
+    "docs.google.com",
+    "drive.google.com",
+    "mail.google.com",
+    "quora.com",
+    "medium.com",
+)
+
+
+def assert_business_url(url: str) -> None:
+    parsed = urlparse(url)
+    hostname = (parsed.hostname or "").lower().rstrip(".")
+    if not hostname:
+        return
+    for blocked in NON_BUSINESS_DOMAINS:
+        if hostname == blocked or hostname.endswith(f".{blocked}"):
+            raise NonBusinessPageError(
+                f"'{hostname}' is a non-business platform (chat, code repo, social feed, or utility). "
+                "LeakCheck only audits commercial business, SaaS, e-commerce, agency, or lead-gen landing pages."
+            )
+
+
 MAX_MANUAL_IMAGE_BYTES = 5_250_000  # ~5 MiB raw decoded cap
 MAX_IMAGE_PIXELS = 20_000_000       # 20 MP cap to prevent decompression bombs
 MAX_IMAGE_DIMENSION = 10_000
