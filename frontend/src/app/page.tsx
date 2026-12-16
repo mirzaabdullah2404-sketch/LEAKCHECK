@@ -57,6 +57,7 @@ export default function HomePage() {
   const [elapsedSec, setElapsedSec] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [activeAudit, setActiveAudit] = useState<AuditResponse | null>(null);
+  const [chatOpen, setChatOpen] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
 
   const loadPresets = useCallback(async () => {
@@ -195,6 +196,7 @@ export default function HomePage() {
 
   function handleSelectPreset(preset: PresetSummary) {
     setError(null);
+    setChatOpen(false);
     setActiveAudit({
       session_id: preset.session_id,
       report: preset.report,
@@ -207,6 +209,7 @@ export default function HomePage() {
 
   function handleReset() {
     setActiveAudit(null);
+    setChatOpen(false);
     setError(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -461,8 +464,8 @@ export default function HomePage() {
             />
           </div>
         ) : (
-          /* STATE 2: SPLIT-SCREEN REPORT + AUDIT ASSISTANT */
-          <div className="space-y-4">
+          /* STATE 2: REPORT + COLLAPSIBLE AUDIT ASSISTANT */
+          <div className={`space-y-4 ${chatOpen ? "" : "mx-auto max-w-4xl"}`}>
             <div className="flex justify-end">
               <button
                 type="button"
@@ -473,17 +476,19 @@ export default function HomePage() {
                 New Audit
               </button>
             </div>
-            <div className="grid gap-6 lg:grid-cols-12">
-              <div className="space-y-6 lg:col-span-7 xl:col-span-8">
+            <div className={chatOpen ? "grid gap-6 lg:grid-cols-12" : "space-y-6"}>
+              <div className={chatOpen ? "space-y-6 lg:col-span-7 xl:col-span-8" : "space-y-6"}>
                 <MetricsCard report={activeAudit.report} />
                 <FlawList flaws={activeAudit.report.flaws} />
               </div>
 
-              <div className="lg:col-span-5 xl:col-span-4">
+              <div className={chatOpen ? "lg:col-span-5 xl:col-span-4" : ""}>
                 <ConsultantChat
                   key={activeAudit.session_id}
                   sessionId={activeAudit.session_id}
                   benchmarkRate={activeAudit.report.financial_metrics.benchmark_rate}
+                  isOpen={chatOpen}
+                  onToggle={() => setChatOpen((prev) => !prev)}
                 />
               </div>
             </div>
