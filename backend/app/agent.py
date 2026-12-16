@@ -20,7 +20,7 @@ from app.schemas import (
 )
 
 DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen"
-DEFAULT_FALLBACK_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_FALLBACK_MODELS = "gemini-3.5-flash-lite,gemini-3.1-flash-lite"
 DEFAULT_THINKING_LEVEL = "low"
 OUT_OF_SCOPE_PREFIX = "[OUT_OF_SCOPE]"
 OUT_OF_SCOPE_RE = re.compile(r"^(?:[\*`\"'\s]*)\[OUT_OF_SCOPE\](?:[\*`\"'\s:,-]*)", re.IGNORECASE)
@@ -134,12 +134,14 @@ class CROAuditAgent:
         raw_fallback = (
             fallback_model
             if fallback_model is not None
-            else os.getenv("GEMINI_FALLBACK_MODEL", DEFAULT_FALLBACK_MODEL)
+            else os.getenv("GEMINI_FALLBACK_MODEL", DEFAULT_FALLBACK_MODELS)
         )
-        cleaned_fallback = raw_fallback.strip()
-        self.fallback_model: Optional[str] = (
-            cleaned_fallback if cleaned_fallback and cleaned_fallback != self.model else None
-        )
+        self.fallback_models: list[str] = [
+            m.strip()
+            for m in raw_fallback.split(",")
+            if m.strip() and m.strip() != self.model
+        ]
+        self.fallback_model: Optional[str] = self.fallback_models[0] if self.fallback_models else None
         self._thinking_level = os.getenv("GEMINI_THINKING_LEVEL", DEFAULT_THINKING_LEVEL).strip().lower()
         self._retry_delay_seconds = retry_delay_seconds
         self._timeout_seconds = timeout_seconds
@@ -154,14 +156,16 @@ class CROAuditAgent:
 
     async def _call_model_with_retry(self, *, contents: Any, config: types.GenerateContentConfig) -> Any:
         attempts: list[tuple[str, types.GenerateContentConfig]] = [(self.model, config)]
-        if self.fallback_model:
+        if self.fallback_models:
             fallback_config = config.model_copy(update={"thinking_config": None})
-            attempts.append((self.fallback_model, fallback_config))
+            for fb in self.fallback_models:
+                attempts.append((fb, fallback_config))
         else:
             attempts.append((self.model, config))
 
         last_exc: Optional[Exception] = None
         for idx, (target_model, target_config) in enumerate(attempts):
+            is_last = idx == len(attempts) - 1
             try:
                 return await asyncio.wait_for(
                     asyncio.to_thread(
@@ -174,17 +178,17 @@ class CROAuditAgent:
                 )
             except asyncio.TimeoutError as exc:
                 last_exc = exc
-                if idx == 0:
+                if not is_last:
                     continue
                 raise AgentError("Gemini API request timed out.") from exc
             except Exception as exc:
                 last_exc = exc
-                if idx == 0 and _is_transient_error(exc):
-                    if target_model == attempts[1][0] and self._retry_delay_seconds > 0:
+                if not is_last and _is_transient_error(exc):
+                    if self._retry_delay_seconds > 0:
                         await asyncio.sleep(self._retry_delay_seconds)
                     continue
                 raise AgentError(f"Gemini API call failed: {exc}") from exc
-        raise AgentError(f"Gemini API call failed after retry: {last_exc}")
+        raise AgentError(f"Gemini API call failed after retries: {last_exc}")
 
     async def generate_audit_report(
         self,
