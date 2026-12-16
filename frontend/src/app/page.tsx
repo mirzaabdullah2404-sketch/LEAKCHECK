@@ -475,10 +475,7 @@ export default function HomePage() {
             </div>
             <div className="grid gap-6 lg:grid-cols-12">
               <div className="space-y-6 lg:col-span-7 xl:col-span-8">
-                <MetricsCard
-                  report={activeAudit.report}
-                  cached={activeAudit.cached}
-                />
+                <MetricsCard report={activeAudit.report} />
                 <FlawList flaws={activeAudit.report.flaws} />
               </div>
 

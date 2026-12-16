@@ -1,12 +1,11 @@
 "use client";
 
 import { ExternalLink } from "lucide-react";
-import { formatCurrency, formatIndustryLabel } from "@/lib/format";
+import { formatCurrency } from "@/lib/format";
 import type { AuditReport } from "@/types/audit";
 
 interface MetricsCardProps {
   report: AuditReport;
-  cached: boolean;
 }
 
 function toSummaryBullets(text: string): string[] {
@@ -26,7 +25,7 @@ function toSummaryBullets(text: string): string[] {
   return sentences.slice(0, 4);
 }
 
-export function MetricsCard({ report, cached }: MetricsCardProps) {
+export function MetricsCard({ report }: MetricsCardProps) {
   const fm = report.financial_metrics;
   const summaryBullets = toSummaryBullets(report.executive_summary);
 
@@ -45,40 +44,17 @@ export function MetricsCard({ report, cached }: MetricsCardProps) {
   return (
     <section className="overflow-hidden rounded-xl border border-stone-200 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
       {/* Top Bar */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E2E8F0] px-5 py-4">
-        <div className="min-w-0 flex-1 space-y-1">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
-            <span className="font-semibold text-[#059669]">
-              {formatIndustryLabel(report.industry)}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span className="font-mono tabular-nums">
-              {(report.load_time_ms / 1000).toFixed(2)}s load
-            </span>
-            {!report.visual_inspection_performed && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="rounded bg-[#FFF7ED] px-1.5 py-0.5 text-[11px] font-medium text-amber-900">
-                  Text-only scan
-                </span>
-              </>
-            )}
-            {cached && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="text-[#64748B]">Cached</span>
-              </>
-            )}
-          </div>
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] px-5 py-4">
+        <div className="min-w-0 flex-1">
           <a
             href={report.url}
             target="_blank"
             rel="noopener noreferrer"
             title={report.url}
-            className="inline-flex max-w-full items-center gap-1.5 font-mono text-xs text-[#64748B] hover:text-[#0F172A] hover:underline"
+            className="inline-flex max-w-full items-center gap-1.5 font-mono text-sm font-semibold text-[#059669] hover:text-[#047857] hover:underline"
           >
             <span className="truncate">{report.url}</span>
-            <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+            <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </a>
         </div>
 
