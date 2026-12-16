@@ -260,11 +260,11 @@ export default function HomePage() {
         {!activeAudit ? (
           /* STATE 1: INPUT & SAMPLE AUDITS */
           <div className="mx-auto max-w-2xl space-y-8">
-            <div className="rounded-2xl bg-[#059669] px-6 py-6 text-center shadow-[0_10px_28px_rgba(5,150,105,0.22)] sm:px-8 sm:py-7">
+            <div className="rounded-2xl bg-[#059669] px-6 py-5 text-center shadow-[0_10px_28px_rgba(5,150,105,0.22)] ring-1 ring-[#10B981]/30">
               <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
                 Find where your paid traffic drops off
               </h1>
-              <p className="mx-auto mt-2 max-w-lg text-sm text-[#ECFDF5]">
+              <p className="mx-auto mt-2 max-w-lg text-sm text-[#ECFDF5]/95">
                 Enter your URL and ad numbers to see how much budget you&apos;re losing—and what to
                 fix first.
               </p>
