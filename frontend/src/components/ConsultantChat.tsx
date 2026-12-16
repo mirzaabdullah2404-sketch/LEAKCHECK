@@ -82,11 +82,11 @@ export function ConsultantChat({ sessionId, benchmarkRate }: ConsultantChatProps
   }
 
   return (
-    <aside className="flex h-[540px] flex-col rounded-xl border border-stone-200 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)] lg:sticky lg:top-6 lg:h-[calc(100dvh-6.5rem)]">
+    <aside className="flex h-[540px] flex-col rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] lg:sticky lg:top-6 lg:h-[calc(100dvh-6.5rem)]">
       {/* Header */}
-      <div className="border-b border-stone-200 px-4 py-3.5">
-        <h2 className="text-sm font-bold tracking-tight text-zinc-900">Ask About This Report</h2>
-        <p className="mt-0.5 text-xs text-stone-500">
+      <div className="border-b border-[#E2E8F0] px-4 py-3.5">
+        <h2 className="text-sm font-bold tracking-tight text-slate-900">Ask About This Report</h2>
+        <p className="mt-0.5 text-xs text-slate-500">
           Ask about these flaws or test what-if budget and conversion scenarios.
         </p>
       </div>
@@ -102,7 +102,7 @@ export function ConsultantChat({ sessionId, benchmarkRate }: ConsultantChatProps
                   key={chip}
                   type="button"
                   onClick={() => void submitQuery(chip)}
-                  className="rounded-lg border border-stone-200 bg-stone-50 px-3 py-2 text-left text-xs font-medium text-zinc-800 transition hover:border-zinc-400 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"
+                  className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-left text-xs font-medium text-slate-800 transition hover:border-[#059669] hover:bg-[#ECFDF5] hover:text-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]"
                 >
                   {chip}
                 </button>
@@ -119,10 +119,10 @@ export function ConsultantChat({ sessionId, benchmarkRate }: ConsultantChatProps
             <div
               className={`max-w-[92%] rounded-xl px-3.5 py-2.5 ${
                 msg.role === "user"
-                  ? "bg-zinc-900 text-[13px] text-white"
+                  ? "bg-[#059669] text-[13px] text-white"
                   : msg.refused
-                    ? "border border-amber-200 bg-amber-50 text-amber-950"
-                    : "border border-stone-200 bg-stone-50/70 text-zinc-800"
+                    ? "border border-[#F59E0B]/40 bg-[#FFF7ED] text-amber-950"
+                    : "border border-[#E2E8F0] bg-[#F8FAFC] text-slate-800"
               }`}
             >
               {msg.refused && (
@@ -139,43 +139,43 @@ export function ConsultantChat({ sessionId, benchmarkRate }: ConsultantChatProps
               )}
 
               {msg.toolUsed && msg.simulation && (
-                <div className="mt-3 rounded-lg border border-teal-200 bg-white p-3">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-teal-800">
+                <div className="mt-3 rounded-lg border border-[#10B981]/30 bg-[#ECFDF5]/60 p-3">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#059669]">
                     What-If Projection
                   </div>
                   <div className="mt-2 grid grid-cols-2 gap-2.5 text-xs">
                     <div>
-                      <span className="text-stone-500">Conversions</span>
-                      <div className="font-mono font-semibold tabular-nums text-zinc-950">
+                      <span className="text-slate-500">Conversions</span>
+                      <div className="font-mono font-semibold tabular-nums text-slate-900">
                         {msg.simulation.projected_conversions}
                       </div>
                     </div>
                     <div>
-                      <span className="text-stone-500">CPA</span>
-                      <div className="font-mono font-semibold tabular-nums text-zinc-950">
+                      <span className="text-slate-500">CPA</span>
+                      <div className="font-mono font-semibold tabular-nums text-slate-900">
                         {formatCurrency(msg.simulation.projected_cpa)}
                       </div>
                     </div>
                     <div>
-                      <span className="text-stone-500">Monthly Leak</span>
-                      <div className="font-mono font-semibold tabular-nums text-zinc-950">
+                      <span className="text-slate-500">Monthly Leak</span>
+                      <div className="font-mono font-semibold tabular-nums text-slate-900">
                         {formatCurrency(msg.simulation.projected_monthly_leak)}
                       </div>
                     </div>
                     <div>
-                      <span className="text-stone-500">Monthly Savings</span>
+                      <span className="text-slate-500">Monthly Savings</span>
                       <div
                         className={`font-mono font-semibold tabular-nums ${
                           msg.simulation.monthly_savings_vs_current >= 0
-                            ? "text-teal-700"
-                            : "text-orange-700"
+                            ? "text-[#059669]"
+                            : "text-[#F97316]"
                         }`}
                       >
                         {formatCurrency(msg.simulation.monthly_savings_vs_current, { signed: true })}
                       </div>
                     </div>
                   </div>
-                  <div className="mt-2 border-t border-stone-100 pt-1.5 font-mono text-[10px] text-stone-500">
+                  <div className="mt-2 border-t border-[#E2E8F0] pt-1.5 font-mono text-[10px] text-slate-500">
                     {msg.simulation.assumptions_summary}
                   </div>
                 </div>
@@ -214,7 +214,7 @@ export function ConsultantChat({ sessionId, benchmarkRate }: ConsultantChatProps
       </div>
 
       {/* Input Bar */}
-      <form onSubmit={handleSubmit} className="border-t border-stone-200 p-3">
+      <form onSubmit={handleSubmit} className="border-t border-[#E2E8F0] p-3">
         <div className="flex gap-2">
           <input
             type="text"
@@ -223,13 +223,13 @@ export function ConsultantChat({ sessionId, benchmarkRate }: ConsultantChatProps
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask about a flaw or test a what-if scenario…"
             maxLength={1000}
-            className="flex-1 rounded-lg border border-stone-300 bg-white px-3 py-2 text-base text-zinc-900 placeholder-stone-400 focus:border-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 sm:text-xs"
+            className="flex-1 rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-base text-slate-900 placeholder-slate-400 focus:border-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-xs"
           />
           <button
             type="submit"
             aria-label="Send question"
             disabled={sending || !input.trim()}
-            className="inline-flex items-center justify-center rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"
+            className="inline-flex items-center justify-center rounded-lg bg-[#059669] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#10B981] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2"
           >
             <ArrowUp className="h-4 w-4" aria-hidden="true" />
           </button>

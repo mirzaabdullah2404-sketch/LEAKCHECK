@@ -63,7 +63,7 @@ export function DemoPresets({
 
   return (
     <section className="space-y-3">
-      <h2 className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+      <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
         Try a sample audit
       </h2>
       <div className="grid gap-3 sm:grid-cols-3">
@@ -74,28 +74,28 @@ export function DemoPresets({
               key={preset.preset_id}
               type="button"
               onClick={() => onSelect(preset)}
-              className="group flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-4 text-left shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition hover:border-zinc-400 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"
+              className="group flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white p-4 text-left shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition hover:border-[#059669] hover:bg-[#ECFDF5]/40 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2"
             >
               <div className="space-y-1">
                 <div className="flex items-start justify-between gap-2">
-                  <span className="text-sm font-semibold text-zinc-900 group-hover:text-zinc-950">
+                  <span className="text-sm font-semibold text-slate-900 group-hover:text-[#059669]">
                     {preset.name.split(" (")[0]}
                   </span>
-                  <span className="shrink-0 font-mono text-xs font-semibold tabular-nums text-orange-700">
+                  <span className="shrink-0 rounded bg-[#FFF7ED] px-1.5 py-0.5 font-mono text-xs font-semibold tabular-nums text-[#F97316]">
                     -{formatCurrency(fm.estimated_monthly_leak, { wholeWhenLarge: true })}/mo
                   </span>
                 </div>
-                <p className="text-xs text-stone-500">
+                <p className="text-xs text-slate-500">
                   {formatIndustryLabel(preset.industry)} · {fm.conversion_rate}% vs{" "}
                   {fm.benchmark_rate}% target
                 </p>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-stone-100 pt-2.5 text-xs">
-                <span className="font-mono tabular-nums text-stone-500">
+              <div className="mt-4 flex items-center justify-between border-t border-[#E2E8F0] pt-2.5 text-xs">
+                <span className="font-mono tabular-nums text-slate-500">
                   Score {preset.report.efficiency_score}/100
                 </span>
-                <span className="inline-flex items-center gap-1 font-semibold text-zinc-900">
+                <span className="inline-flex items-center gap-1 font-semibold text-[#059669]">
                   View
                   <ArrowRight
                     className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"

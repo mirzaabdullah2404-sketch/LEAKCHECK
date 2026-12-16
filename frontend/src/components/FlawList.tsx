@@ -8,15 +8,15 @@ interface FlawListProps {
 }
 
 const SEVERITY_ACCENT: Record<FlawSeverity, string> = {
-  High: "border-l-orange-600",
-  Medium: "border-l-amber-500",
-  Low: "border-l-sky-500",
+  High: "border-l-[#F97316]",
+  Medium: "border-l-[#F59E0B]",
+  Low: "border-l-[#10B981]",
 };
 
 const SEVERITY_TAG: Record<FlawSeverity, string> = {
-  High: "bg-orange-100 text-orange-900",
-  Medium: "bg-amber-100 text-amber-900",
-  Low: "bg-sky-100 text-sky-900",
+  High: "bg-[#FFF7ED] text-[#F97316] ring-1 ring-[#F97316]/30",
+  Medium: "bg-amber-50 text-amber-800 ring-1 ring-[#F59E0B]/30",
+  Low: "bg-[#ECFDF5] text-[#059669] ring-1 ring-[#10B981]/30",
 };
 
 export function FlawList({ flaws }: FlawListProps) {
@@ -46,10 +46,10 @@ export function FlawList({ flaws }: FlawListProps) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(level)}
-                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 ${
+                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] ${
                   active
-                    ? "bg-zinc-900 text-white"
-                    : "border border-stone-200 bg-white text-stone-600 hover:border-stone-400 hover:text-zinc-900"
+                    ? "bg-[#059669] text-white"
+                    : "border border-[#E2E8F0] bg-white text-slate-600 hover:border-[#059669] hover:text-[#059669]"
                 }`}
               >
                 {level} <span className="font-mono opacity-75">({counts[level]})</span>
@@ -85,8 +85,8 @@ export function FlawList({ flaws }: FlawListProps) {
               {flaw.impact_explanation}
             </p>
 
-            <div className="rounded-lg bg-teal-50 px-3.5 py-2.5 text-xs leading-relaxed text-teal-950">
-              <span className="font-semibold text-teal-800">Fix: </span>
+            <div className="rounded-lg border border-[#10B981]/25 bg-[#ECFDF5] px-3.5 py-2.5 text-xs leading-relaxed text-emerald-950">
+              <span className="font-semibold text-[#059669]">Fix: </span>
               {flaw.recommended_fix}
             </div>
           </article>

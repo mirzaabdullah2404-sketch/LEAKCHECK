@@ -52,10 +52,10 @@ function lerp(a: number, b: number, t: number): number {
 }
 
 export function DottedWaves({
-  spacing = 28,
-  size = 22,
+  spacing = 20,
+  size = 5.5,
   jump = 3.0,
-  speed = 0.30,
+  speed = 0.25,
   frequency = 0.08,
   turbulence = 0.25,
   drift = 0.06,
@@ -131,10 +131,10 @@ export function DottedWaves({
       window.addEventListener("pointerdown", onPointerDown, { passive: true });
     }
 
-    // Theme-matched Back (warm stone) -> Front (ink + orange crest) RGB channels
-    const backRGB = [168, 162, 158]; // stone-400
-    const midRGB = [39, 39, 42];     // zinc-800
-    const frontRGB = [234, 88, 12];  // orange-600
+    // Theme-matched Back (soft slate border) -> Mid (deep emerald) -> Front crest (vibrant orange)
+    const backRGB = [203, 213, 225]; // #CBD5E1
+    const midRGB = [5, 150, 105];    // #059669 Deep Emerald
+    const frontRGB = [249, 115, 22]; // #F97316 Vibrant Orange
 
     const maxRadius = size * 0.5;
     const baseAmplitude = jump * spacing * 0.42;

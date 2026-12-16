@@ -44,9 +44,9 @@ function BrandMark() {
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect width="28" height="28" rx="7" fill="#18181B" />
-      <path d="M7 8.5H21L16 14.5V19.5L12 17.5V14.5L7 8.5Z" fill="#F8F7F4" />
-      <circle cx="19.5" cy="19.5" r="2.25" fill="#EA580C" />
+      <rect width="28" height="28" rx="7" fill="#059669" />
+      <path d="M7 8.5H21L16 14.5V19.5L12 17.5V14.5L7 8.5Z" fill="#FFFFFF" />
+      <circle cx="19.5" cy="19.5" r="2.25" fill="#F97316" />
     </svg>
   );
 }
@@ -229,16 +229,16 @@ export default function HomePage() {
   }
 
   return (
-    <div className="relative min-h-screen text-zinc-900">
+    <div className="relative min-h-screen text-slate-900">
       {!activeAudit && <DottedWaves />}
 
       {/* Header */}
-      <header className="relative z-10 border-b border-stone-200 bg-white/90 backdrop-blur">
+      <header className="relative z-10 border-b border-[#E2E8F0] bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
             <BrandMark />
-            <span className="text-sm font-bold tracking-tight text-zinc-950">
-              LeakCheck <span className="font-normal text-stone-400">· Ad-Spend Auditor</span>
+            <span className="text-sm font-bold tracking-tight text-slate-900">
+              LeakCheck <span className="font-normal text-slate-400">· Ad-Spend Auditor</span>
             </span>
           </div>
 
@@ -246,7 +246,7 @@ export default function HomePage() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-800 transition hover:border-zinc-900 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 transition hover:border-[#059669] hover:bg-[#ECFDF5] hover:text-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               New Audit
@@ -261,10 +261,10 @@ export default function HomePage() {
           /* STATE 1: INPUT & SAMPLE AUDITS */
           <div className="mx-auto max-w-2xl space-y-8">
             <div className="space-y-2">
-              <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
+              <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                 Find where your paid traffic drops off
               </h1>
-              <p className="text-sm text-stone-600">
+              <p className="text-sm text-slate-600">
                 Enter your URL and ad numbers to see how much budget you&apos;re losing—and what to
                 fix first.
               </p>
@@ -272,10 +272,10 @@ export default function HomePage() {
 
             <form
               onSubmit={handleAuditSubmit}
-              className="space-y-5 rounded-xl border border-stone-200 bg-white p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:p-6"
+              className="space-y-5 rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-[0_2px_8px_rgba(15,23,42,0.04)] sm:p-6"
             >
               <div>
-                <label className="block text-xs font-semibold text-zinc-800" htmlFor="audit-url">
+                <label className="block text-xs font-semibold text-slate-800" htmlFor="audit-url">
                   Landing Page URL
                 </label>
                 <input
@@ -285,13 +285,13 @@ export default function HomePage() {
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
                   placeholder="https://yoursite.com/landing-page"
-                  className="mt-1.5 w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 font-mono text-base text-zinc-950 placeholder-stone-400 focus:border-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 sm:text-sm"
+                  className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 font-mono text-base text-slate-900 placeholder-slate-400 focus:border-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
                 />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-800" htmlFor="ad-spend">
+                  <label className="block text-xs font-semibold text-slate-800" htmlFor="ad-spend">
                     Monthly Ad Spend (USD)
                   </label>
                   <input
@@ -302,18 +302,18 @@ export default function HomePage() {
                     required
                     value={adSpend}
                     onChange={(e) => setAdSpend(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2 font-mono text-base tabular-nums text-zinc-950 focus:border-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 sm:text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 focus:border-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-800" htmlFor="industry">
+                  <label className="block text-xs font-semibold text-slate-800" htmlFor="industry">
                     Industry
                   </label>
                   <select
                     id="industry"
                     value={industry}
                     onChange={(e) => setIndustry(e.target.value as IndustryCategory)}
-                    className="mt-1.5 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base text-zinc-950 focus:border-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 sm:text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-base text-slate-900 focus:border-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
                   >
                     {INDUSTRY_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -323,7 +323,7 @@ export default function HomePage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-800" htmlFor="visitors">
+                  <label className="block text-xs font-semibold text-slate-800" htmlFor="visitors">
                     Monthly Visitors
                   </label>
                   <input
@@ -334,11 +334,11 @@ export default function HomePage() {
                     required
                     value={visitors}
                     onChange={(e) => setVisitors(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2 font-mono text-base tabular-nums text-zinc-950 focus:border-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 sm:text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 focus:border-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-800" htmlFor="conversions">
+                  <label className="block text-xs font-semibold text-slate-800" htmlFor="conversions">
                     Monthly Conversions
                   </label>
                   <input
@@ -349,18 +349,18 @@ export default function HomePage() {
                     required
                     value={conversions}
                     onChange={(e) => setConversions(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2 font-mono text-base tabular-nums text-zinc-950 focus:border-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 sm:text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 focus:border-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
                   />
                 </div>
               </div>
 
               {/* Collapsible Advanced Options */}
-              <div className="border-t border-stone-100 pt-3">
+              <div className="border-t border-[#E2E8F0] pt-3">
                 <button
                   type="button"
                   aria-expanded={showAdvanced}
                   onClick={() => setShowAdvanced((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]"
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
                   Advanced options
@@ -372,9 +372,9 @@ export default function HomePage() {
                 </button>
 
                 {showAdvanced && (
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-stone-200 bg-stone-50 px-3.5 py-3 text-xs">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-3 text-xs">
                     <div className="flex items-center gap-2">
-                      <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-stone-300 bg-white px-2.5 py-1.5 font-medium text-zinc-800 hover:border-zinc-500">
+                      <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1.5 font-medium text-slate-800 hover:border-[#059669] hover:text-[#059669]">
                         <Upload className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>
                           {screenshotName ? screenshotName : "Upload screenshot (optional)"}
@@ -392,7 +392,7 @@ export default function HomePage() {
                           type="button"
                           onClick={clearScreenshot}
                           aria-label="Clear uploaded screenshot"
-                          className="inline-flex items-center gap-1 rounded px-2 py-1 text-orange-700 hover:bg-orange-50"
+                          className="inline-flex items-center gap-1 rounded px-2 py-1 text-[#F97316] hover:bg-[#FFF7ED]"
                         >
                           <X className="h-3.5 w-3.5" aria-hidden="true" />
                           Clear
@@ -400,12 +400,12 @@ export default function HomePage() {
                       )}
                     </div>
 
-                    <label className="flex cursor-pointer items-center gap-2 text-stone-700">
+                    <label className="flex cursor-pointer items-center gap-2 text-slate-700">
                       <input
                         type="checkbox"
                         checked={forceRefresh}
                         onChange={(e) => setForceRefresh(e.target.checked)}
-                        className="h-3.5 w-3.5 accent-zinc-900"
+                        className="h-3.5 w-3.5 accent-[#059669]"
                       />
                       Force fresh scan
                     </label>
@@ -416,25 +416,25 @@ export default function HomePage() {
               {error && (
                 <div
                   role="alert"
-                  className="rounded-lg border border-orange-200 bg-orange-50 px-3.5 py-2.5 text-xs text-orange-900"
+                  className="rounded-lg border border-[#F97316]/30 bg-[#FFF7ED] px-3.5 py-2.5 text-xs text-orange-900"
                 >
                   {error}
                 </div>
               )}
 
               {submitting ? (
-                <div className="space-y-3 rounded-lg border border-stone-200 bg-stone-50 p-4">
+                <div className="space-y-3 rounded-lg border border-[#10B981]/30 bg-[#ECFDF5] p-4">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="inline-flex items-center gap-2 font-semibold text-zinc-900">
+                    <span className="inline-flex items-center gap-2 font-semibold text-[#059669]">
                       <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                       Auditing page…
                     </span>
                     <div className="flex items-center gap-3">
-                      <span className="font-mono tabular-nums text-stone-500">{elapsedSec}s</span>
+                      <span className="font-mono tabular-nums text-slate-600">{elapsedSec}s</span>
                       <button
                         type="button"
                         onClick={handleCancelAudit}
-                        className="rounded border border-stone-300 bg-white px-2 py-0.5 font-semibold text-stone-700 hover:border-zinc-900 hover:text-zinc-950"
+                        className="rounded border border-[#CBD5E1] bg-white px-2 py-0.5 font-semibold text-slate-700 hover:border-[#F97316] hover:text-[#F97316]"
                       >
                         Cancel
                       </button>
@@ -446,16 +446,16 @@ export default function HomePage() {
                         key={label}
                         className={`flex items-center gap-2 text-xs ${
                           i < stageIdx
-                            ? "text-teal-700"
+                            ? "text-[#059669]"
                             : i === stageIdx
-                              ? "font-semibold text-zinc-950"
-                              : "text-stone-400"
+                              ? "font-semibold text-slate-900"
+                              : "text-slate-400"
                         }`}
                       >
                         {i < stageIdx ? (
                           <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         ) : i === stageIdx ? (
-                          <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" aria-hidden="true" />
+                          <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#059669]" aria-hidden="true" />
                         ) : (
                           <Circle className="h-3 w-3 shrink-0" aria-hidden="true" />
                         )}
@@ -467,7 +467,7 @@ export default function HomePage() {
               ) : (
                 <button
                   type="submit"
-                  className="w-full rounded-lg bg-zinc-900 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"
+                  className="w-full rounded-lg bg-[#059669] py-3 text-sm font-semibold text-white transition hover:bg-[#10B981] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2"
                 >
                   Audit Page
                 </button>

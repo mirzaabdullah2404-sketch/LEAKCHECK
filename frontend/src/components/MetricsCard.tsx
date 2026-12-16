@@ -18,10 +18,10 @@ export function MetricsCard({ report, cached, screenshotBase64 }: MetricsCardPro
 
   const scoreTone =
     report.efficiency_score >= 75
-      ? "text-teal-700 bg-teal-50 border-teal-200"
+      ? "text-[#059669] bg-[#ECFDF5] border-[#10B981]/40"
       : report.efficiency_score >= 50
-        ? "text-amber-800 bg-amber-50 border-amber-200"
-        : "text-orange-800 bg-orange-50 border-orange-200";
+        ? "text-amber-800 bg-[#FFF7ED] border-[#F59E0B]/40"
+        : "text-[#F97316] bg-[#FFF7ED] border-[#F97316]/40";
 
   const cvrRatioPct =
     fm.benchmark_rate > 0
@@ -85,29 +85,29 @@ export function MetricsCard({ report, cached, screenshotBase64 }: MetricsCardPro
       )}
 
       {/* Primary KPI Strip */}
-      <div className="grid divide-y divide-stone-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        <div className="bg-orange-50/40 p-5">
-          <div className="text-xs font-medium text-stone-500">Monthly Ad Leak</div>
-          <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-orange-700">
+      <div className="grid divide-y divide-[#E2E8F0] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="bg-[#FFF7ED] p-5">
+          <div className="text-xs font-medium text-slate-600">Monthly Ad Leak</div>
+          <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#F97316]">
             {formatCurrency(fm.estimated_monthly_leak, { wholeWhenLarge: true })}
           </div>
-          <div className="mt-1 text-xs text-stone-600">{fm.bottleneck_diagnosis}</div>
+          <div className="mt-1 text-xs text-slate-600">{fm.bottleneck_diagnosis}</div>
         </div>
 
         <div className="p-5">
-          <div className="text-xs font-medium text-stone-500">Conversion Rate</div>
+          <div className="text-xs font-medium text-slate-500">Conversion Rate</div>
           <div className="mt-1 flex items-baseline gap-2">
-            <span className="font-mono text-2xl font-bold tabular-nums text-zinc-950">
+            <span className="font-mono text-2xl font-bold tabular-nums text-slate-900">
               {fm.conversion_rate}%
             </span>
-            <span className="font-mono text-xs tabular-nums text-stone-500">
+            <span className="font-mono text-xs tabular-nums text-slate-500">
               Target: {fm.benchmark_rate}%
             </span>
           </div>
-          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-stone-200">
+          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
             <div
               className={`h-full rounded-full transition-all ${
-                fm.conversion_rate >= fm.benchmark_rate ? "bg-teal-600" : "bg-orange-600"
+                fm.conversion_rate >= fm.benchmark_rate ? "bg-[#10B981]" : "bg-[#F97316]"
               }`}
               style={{ width: `${cvrRatioPct}%` }}
             />
@@ -115,11 +115,11 @@ export function MetricsCard({ report, cached, screenshotBase64 }: MetricsCardPro
         </div>
 
         <div className="p-5">
-          <div className="text-xs font-medium text-stone-500">Actual CPA</div>
-          <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-zinc-950">
+          <div className="text-xs font-medium text-slate-500">Actual CPA</div>
+          <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-slate-900">
             {formatCurrency(fm.cpa)}
           </div>
-          <div className="mt-1 font-mono text-xs tabular-nums text-stone-500">
+          <div className="mt-1 font-mono text-xs tabular-nums text-slate-500">
             Target {formatCurrency(fm.benchmark_cpa)} · CPC {formatCurrency(fm.cpc)}
           </div>
         </div>
