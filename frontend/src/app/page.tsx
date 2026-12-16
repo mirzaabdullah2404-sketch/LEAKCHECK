@@ -216,7 +216,7 @@ export default function HomePage() {
 
   return (
     <div className="relative min-h-screen text-slate-900">
-      {!activeAudit && <DottedWaves />}
+      <DottedWaves />
 
       {/* Main */}
       <main className="relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-6">
