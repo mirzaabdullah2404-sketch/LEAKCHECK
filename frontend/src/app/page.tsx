@@ -229,7 +229,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="relative min-h-screen bg-[#f8f7f4] text-zinc-900">
+    <div className="relative min-h-screen text-zinc-900">
       {!activeAudit && <DottedWaves />}
 
       {/* Header */}

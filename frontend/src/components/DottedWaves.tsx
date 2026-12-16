@@ -12,11 +12,11 @@ interface DottedWavesProps {
 }
 
 export function DottedWaves({
-  dotColor = "rgba(120, 113, 108, 0.34)",
-  accentColor = "rgba(234, 88, 12, 0.35)",
-  spacing = 28,
-  waveSpeed = 0.0014,
-  waveAmplitude = 14,
+  dotColor = "rgba(24, 24, 27, 0.26)",
+  accentColor = "rgba(234, 88, 12, 0.58)",
+  spacing = 26,
+  waveSpeed = 0.0018,
+  waveAmplitude = 18,
   className = "",
 }: DottedWavesProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -62,11 +62,11 @@ export function DottedWaves({
 
           const y = baseY + wave;
           const normalized = (wave / (waveAmplitude * 1.4) + 1) * 0.5;
-          const radius = 1.1 + normalized * 1.35;
+          const radius = 1.5 + normalized * 1.9;
 
           ctx.beginPath();
           ctx.arc(baseX, y, radius, 0, Math.PI * 2);
-          ctx.fillStyle = normalized > 0.82 ? accentColor : dotColor;
+          ctx.fillStyle = normalized > 0.72 ? accentColor : dotColor;
           ctx.fill();
         }
       }
@@ -94,7 +94,7 @@ export function DottedWaves({
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 75% 65% at 50% 35%, rgba(248, 247, 244, 0.15) 0%, rgba(248, 247, 244, 0.88) 85%, #f8f7f4 100%)",
+            "radial-gradient(ellipse 65% 55% at 50% 42%, rgba(248, 247, 244, 0.45) 0%, rgba(248, 247, 244, 0.05) 65%, rgba(248, 247, 244, 0.25) 100%)",
         }}
       />
     </div>
