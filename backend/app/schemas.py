@@ -121,6 +121,7 @@ class FlawItem(BaseModel):
 
 class AuditReportLLMOutput(BaseModel):
     is_business_landing_page: bool = True
+    screenshot_matches_url: bool = True
     rejection_reason: Optional[str] = None
     efficiency_score: int = Field(..., ge=0, le=100)
     executive_summary: str
@@ -128,7 +129,7 @@ class AuditReportLLMOutput(BaseModel):
 
     @model_validator(mode="after")
     def validate_flaws_for_business_page(self) -> "AuditReportLLMOutput":
-        if self.is_business_landing_page and len(self.flaws) < 1:
+        if self.is_business_landing_page and self.screenshot_matches_url and len(self.flaws) < 1:
             raise ValueError("Business landing page audits must include at least 1 flaw.")
         return self
 

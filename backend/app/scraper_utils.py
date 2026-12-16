@@ -16,6 +16,10 @@ class NonBusinessPageError(ValueError):
     pass
 
 
+class ScreenshotMismatchError(ValueError):
+    pass
+
+
 NON_BUSINESS_DOMAINS: tuple[str, ...] = (
     # Code hosting & developer Q&A / package registries
     "github.com",

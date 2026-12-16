@@ -68,6 +68,7 @@ async def run_full_audit(
         scraped=ctx.scraped,
         metrics=ctx.metrics,
         industry=request.industry,
+        manual_screenshot_provided=bool(request.manual_screenshot_base64),
     )
     session_id = uuid.uuid4().hex
     # Avoid duplicating WebP screenshot blob in sessions table (already in scrape_cache)

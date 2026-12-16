@@ -11,6 +11,7 @@ from app.scraper import InvalidManualScreenshotError, ScrapeError
 from app.scraper_utils import (
     NonBusinessPageError,
     SSRFError,
+    ScreenshotMismatchError,
     assert_business_url,
     assert_public_url,
     compress_base64_image_to_webp,
@@ -208,3 +209,42 @@ async def test_ai_page_type_gate_layer2_rejects_non_business_custom_domain():
     agent = CROAuditAgent(client=fake_client)
     with pytest.raises(NonBusinessPageError, match="developer API reference documentation"):
         await agent.generate_audit_report(scraped, metrics, IndustryCategory.SAAS)
+
+
+@pytest.mark.asyncio
+async def test_manual_screenshot_mismatch_raises_422_error():
+    from app.math_engine import compute_financial_metrics
+    from app.schemas import AuditReportLLMOutput, IndustryCategory, ScrapedPayload
+
+    fake_client = MagicMock()
+    fake_resp = MagicMock()
+    fake_resp.parsed = AuditReportLLMOutput(
+        is_business_landing_page=True,
+        screenshot_matches_url=False,
+        rejection_reason="The uploaded image shows an unrelated shoe store instead of Acme SaaS.",
+        efficiency_score=0,
+        executive_summary="",
+        flaws=[],
+    )
+    fake_client.models.generate_content = MagicMock(return_value=fake_resp)
+
+    scraped = ScrapedPayload(
+        url="https://acme-saas.example.com",
+        final_url="https://acme-saas.example.com",
+        source_tier="playwright",
+        load_time_ms=850,
+        pruned_dom_text="Acme SaaS Analytics Platform — Start Free Trial",
+        visual_available=True,
+        compressed_webp_base64="UklGRg==",
+    )
+    metrics = compute_financial_metrics(
+        ad_spend=3000, visitors=1000, conversions=20, industry=IndustryCategory.SAAS
+    )
+    agent = CROAuditAgent(client=fake_client)
+    with pytest.raises(ScreenshotMismatchError, match="unrelated shoe store"):
+        await agent.generate_audit_report(
+            scraped,
+            metrics,
+            IndustryCategory.SAAS,
+            manual_screenshot_provided=True,
+        )
