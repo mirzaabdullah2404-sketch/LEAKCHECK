@@ -34,23 +34,6 @@ const LOADING_STAGES = [
 
 const ALLOWED_IMAGE_MIMES = new Set(["image/png", "image/jpeg", "image/webp"]);
 
-function BrandMark() {
-  return (
-    <svg
-      width="28"
-      height="28"
-      viewBox="0 0 28 28"
-      fill="none"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <rect width="28" height="28" rx="7" fill="#059669" />
-      <path d="M7 8.5H21L16 14.5V19.5L12 17.5V14.5L7 8.5Z" fill="#FFFFFF" />
-      <circle cx="19.5" cy="19.5" r="2.25" fill="#F97316" />
-    </svg>
-  );
-}
-
 export default function HomePage() {
   const [presets, setPresets] = useState<PresetSummary[]>([]);
   const [loadingPresets, setLoadingPresets] = useState(true);
@@ -235,8 +218,7 @@ export default function HomePage() {
       {/* Header */}
       <header className="relative z-10 border-b border-[#E2E8F0] bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <BrandMark />
+          <div className="flex items-center">
             <span className="text-sm font-bold tracking-tight text-[#059669]">
               LeakCheck <span className="font-normal text-[#64748B]">· Ad-Spend Auditor</span>
             </span>
