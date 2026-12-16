@@ -215,30 +215,8 @@ export default function HomePage() {
     <div className="relative min-h-screen text-slate-900">
       {!activeAudit && <DottedWaves />}
 
-      {/* Header */}
-      <header className="relative z-10 border-b border-[#E2E8F0] bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-          <div className="flex items-center">
-            <span className="text-sm font-bold tracking-tight text-[#059669]">
-              LeakCheck <span className="font-normal text-[#64748B]">· Ad-Spend Auditor</span>
-            </span>
-          </div>
-
-          {activeAudit && (
-            <button
-              type="button"
-              onClick={handleReset}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              New Audit
-            </button>
-          )}
-        </div>
-      </header>
-
       {/* Main */}
-      <main className="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <main className="relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-6">
         {!activeAudit ? (
           /* STATE 1: INPUT & SAMPLE AUDITS */
           <div className="mx-auto max-w-2xl space-y-8">
@@ -484,21 +462,33 @@ export default function HomePage() {
           </div>
         ) : (
           /* STATE 2: SPLIT-SCREEN REPORT + AUDIT ASSISTANT */
-          <div className="grid gap-6 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-7 xl:col-span-8">
-              <MetricsCard
-                report={activeAudit.report}
-                cached={activeAudit.cached}
-              />
-              <FlawList flaws={activeAudit.report.flaws} />
+          <div className="space-y-4">
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={handleReset}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                New Audit
+              </button>
             </div>
+            <div className="grid gap-6 lg:grid-cols-12">
+              <div className="space-y-6 lg:col-span-7 xl:col-span-8">
+                <MetricsCard
+                  report={activeAudit.report}
+                  cached={activeAudit.cached}
+                />
+                <FlawList flaws={activeAudit.report.flaws} />
+              </div>
 
-            <div className="lg:col-span-5 xl:col-span-4">
-              <ConsultantChat
-                key={activeAudit.session_id}
-                sessionId={activeAudit.session_id}
-                benchmarkRate={activeAudit.report.financial_metrics.benchmark_rate}
-              />
+              <div className="lg:col-span-5 xl:col-span-4">
+                <ConsultantChat
+                  key={activeAudit.session_id}
+                  sessionId={activeAudit.session_id}
+                  benchmarkRate={activeAudit.report.financial_metrics.benchmark_rate}
+                />
+              </div>
             </div>
           </div>
         )}
