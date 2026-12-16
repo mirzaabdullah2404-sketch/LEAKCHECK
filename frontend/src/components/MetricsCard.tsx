@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronDown, ChevronUp, ExternalLink, Maximize2, X } from "lucide-react";
+import { formatCurrency, formatIndustryLabel } from "@/lib/format";
 import type { AuditReport } from "@/types/audit";
 
 interface MetricsCardProps {
@@ -9,133 +11,204 @@ interface MetricsCardProps {
   screenshotBase64: string | null;
 }
 
-function formatMoney(value: number | null): string {
-  if (value === null) return "N/A (0 conv.)";
-  return `$${value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-}
-
 export function MetricsCard({ report, cached, screenshotBase64 }: MetricsCardProps) {
   const [showScreenshot, setShowScreenshot] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const fm = report.financial_metrics;
 
-  const scoreColor =
+  const scoreTone =
     report.efficiency_score >= 75
-      ? "text-emerald-400 border-emerald-500/40 bg-emerald-500/10"
+      ? "text-teal-700 bg-teal-50 border-teal-200"
       : report.efficiency_score >= 50
-        ? "text-amber-300 border-amber-500/40 bg-amber-500/10"
-        : "text-rose-400 border-rose-500/40 bg-rose-500/10";
+        ? "text-amber-800 bg-amber-50 border-amber-200"
+        : "text-orange-800 bg-orange-50 border-orange-200";
 
-  const cvrRatioPct = Math.min(100, Math.round((fm.conversion_rate / fm.benchmark_rate) * 100));
+  const cvrRatioPct =
+    fm.benchmark_rate > 0
+      ? Math.min(100, Math.round((fm.conversion_rate / fm.benchmark_rate) * 100))
+      : 0;
 
   return (
-    <section className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-      {/* Header & Badges */}
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0 flex-1 space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="rounded-full bg-slate-800 px-2.5 py-0.5 font-medium uppercase text-slate-300">
-              {report.industry.replace("_", " ")}
+    <section className="overflow-hidden rounded-xl border border-stone-200 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+      {/* Top Bar */}
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-stone-200 px-5 py-4">
+        <div className="min-w-0 flex-1 space-y-1">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500">
+            <span className="font-semibold text-zinc-800">
+              {formatIndustryLabel(report.industry)}
             </span>
-            <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-slate-300">
-              Tier: {report.scrape_tier} · {(report.load_time_ms / 1000).toFixed(2)}s
+            <span aria-hidden="true">·</span>
+            <span className="font-mono tabular-nums">
+              {(report.load_time_ms / 1000).toFixed(2)}s load
             </span>
-            {cached && (
-              <span className="rounded-full bg-sky-500/15 px-2.5 py-0.5 font-medium text-sky-300">
-                2h Cache Hit
-              </span>
+            {!report.visual_inspection_performed && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-medium text-amber-900">
+                  Text-only scan
+                </span>
+              </>
             )}
-            {report.visual_inspection_performed ? (
-              <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-medium text-emerald-300">
-                Visual + Copy Audited
-              </span>
-            ) : (
-              <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 font-medium text-amber-300">
-                Text-Only Audit
-              </span>
+            {cached && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="text-stone-400">Cached</span>
+              </>
             )}
           </div>
-          <p className="truncate text-sm text-slate-400">{report.url}</p>
+          <a
+            href={report.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={report.url}
+            className="inline-flex max-w-full items-center gap-1.5 font-mono text-xs text-stone-600 hover:text-zinc-950 hover:underline"
+          >
+            <span className="truncate">{report.url}</span>
+            <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+          </a>
         </div>
 
-        <div className={`flex flex-col items-center rounded-xl border px-4 py-2 ${scoreColor}`}>
-          <span className="text-2xl font-bold leading-none">{report.efficiency_score}</span>
-          <span className="mt-1 text-[10px] font-semibold uppercase tracking-wider opacity-80">
-            Score / 100
+        <div className={`flex items-baseline gap-1 rounded-lg border px-3 py-1.5 ${scoreTone}`}>
+          <span className="font-mono text-xl font-bold tabular-nums leading-none">
+            {report.efficiency_score}
           </span>
+          <span className="font-mono text-xs opacity-70">/100</span>
+          <span className="ml-1 text-[11px] font-semibold">Efficiency</span>
         </div>
       </div>
 
       {/* Warnings Banner */}
       {report.warnings.length > 0 && (
-        <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3.5 py-2 text-xs text-amber-200">
+        <div className="border-b border-amber-200 bg-amber-50/70 px-5 py-2 text-xs text-amber-900">
           {report.warnings.join(" · ")}
         </div>
       )}
 
       {/* Primary KPI Strip */}
-      <div className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5">
-          <div className="text-xs font-medium text-rose-200/80">Est. Monthly Ad-Spend Leak</div>
-          <div className="mt-1 text-2xl font-bold text-rose-300">
-            {formatMoney(fm.estimated_monthly_leak)}
+      <div className="grid divide-y divide-stone-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="bg-orange-50/40 p-5">
+          <div className="text-xs font-medium text-stone-500">Monthly Ad Leak</div>
+          <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-orange-700">
+            {formatCurrency(fm.estimated_monthly_leak, { wholeWhenLarge: true })}
           </div>
-          <div className="mt-1 text-[11px] text-rose-200/80">{fm.bottleneck_diagnosis}</div>
+          <div className="mt-1 text-xs text-stone-600">{fm.bottleneck_diagnosis}</div>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
-          <div className="text-xs font-medium text-slate-400">Conversion Rate vs. Benchmark</div>
+        <div className="p-5">
+          <div className="text-xs font-medium text-stone-500">Conversion Rate</div>
           <div className="mt-1 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-100">{fm.conversion_rate}%</span>
-            <span className="text-xs text-slate-400">vs {fm.benchmark_rate}% target</span>
+            <span className="font-mono text-2xl font-bold tabular-nums text-zinc-950">
+              {fm.conversion_rate}%
+            </span>
+            <span className="font-mono text-xs tabular-nums text-stone-500">
+              Target: {fm.benchmark_rate}%
+            </span>
           </div>
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-stone-200">
             <div
-              className={`h-full rounded-full ${
-                fm.conversion_rate >= fm.benchmark_rate ? "bg-emerald-400" : "bg-amber-400"
+              className={`h-full rounded-full transition-all ${
+                fm.conversion_rate >= fm.benchmark_rate ? "bg-teal-600" : "bg-orange-600"
               }`}
-              style={{ width: `${Math.max(4, cvrRatioPct)}%` }}
+              style={{ width: `${cvrRatioPct}%` }}
             />
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
-          <div className="text-xs font-medium text-slate-400">Actual CPA vs. Benchmark CPA</div>
-          <div className="mt-1 text-2xl font-bold text-slate-100">{formatMoney(fm.cpa)}</div>
-          <div className="mt-1 text-xs text-slate-400">
-            Target: {formatMoney(fm.benchmark_cpa)} · CPC: {formatMoney(fm.cpc)}
+        <div className="p-5">
+          <div className="text-xs font-medium text-stone-500">Actual CPA</div>
+          <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-zinc-950">
+            {formatCurrency(fm.cpa)}
+          </div>
+          <div className="mt-1 font-mono text-xs tabular-nums text-stone-500">
+            Target {formatCurrency(fm.benchmark_cpa)} · CPC {formatCurrency(fm.cpc)}
           </div>
         </div>
       </div>
 
-      {/* Executive Summary */}
-      <div className="rounded-xl border border-slate-800 bg-slate-950/50 p-3.5">
-        <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-          Executive Diagnosis
+      {/* Summary */}
+      <div className="border-t border-stone-200 px-5 py-4">
+        <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+          Bottom Line
         </div>
-        <p className="mt-1.5 text-sm leading-relaxed text-slate-200">{report.executive_summary}</p>
+        <p className="mt-1.5 text-sm leading-relaxed text-zinc-800">{report.executive_summary}</p>
       </div>
 
-      {/* Collapsible Screenshot Preview */}
+      {/* Collapsible Screenshot */}
       {screenshotBase64 && (
-        <div className="rounded-xl border border-slate-800 bg-slate-950/50">
+        <div className="border-t border-stone-200 bg-stone-50/70">
           <button
             type="button"
+            aria-expanded={showScreenshot}
             onClick={() => setShowScreenshot((prev) => !prev)}
-            className="flex w-full items-center justify-between px-4 py-2.5 text-xs font-semibold text-slate-300 hover:text-white"
+            className="flex w-full items-center justify-between px-5 py-3 text-xs font-semibold text-zinc-700 transition hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zinc-900"
           >
-            <span>Captured Desktop Screenshot (1280px WebP)</span>
-            <span className="text-emerald-400">{showScreenshot ? "Hide ▲" : "Preview ▼"}</span>
+            <span>Page Screenshot</span>
+            <span className="inline-flex items-center gap-1 text-stone-600">
+              {showScreenshot ? (
+                <>
+                  Hide <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                </>
+              ) : (
+                <>
+                  Show <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                </>
+              )}
+            </span>
           </button>
+
           {showScreenshot && (
-            <div className="border-t border-slate-800 p-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`data:image/webp;base64,${screenshotBase64}`}
-                alt={`Captured screenshot of ${report.url}`}
-                className="max-h-[480px] w-full rounded-lg border border-slate-800 object-contain object-top bg-slate-900"
-              />
+            <div className="border-t border-stone-200 p-4">
+              <div className="relative group">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`data:image/webp;base64,${screenshotBase64}`}
+                  alt={`Captured desktop view of ${report.url}`}
+                  onClick={() => setLightboxOpen(true)}
+                  className="max-h-[420px] w-full cursor-zoom-in rounded-lg border border-stone-200 bg-white object-contain object-top"
+                />
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(true)}
+                  className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-md bg-zinc-900/85 px-2.5 py-1 text-[11px] font-medium text-white shadow hover:bg-zinc-950"
+                >
+                  <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                  Expand
+                </button>
+              </div>
             </div>
           )}
+        </div>
+      )}
+
+      {/* Screenshot Lightbox Modal */}
+      {lightboxOpen && screenshotBase64 && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Full page screenshot preview"
+          onClick={() => setLightboxOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/75 p-4 backdrop-blur-xs"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-h-[90vh] max-w-5xl overflow-auto rounded-xl bg-white p-3 shadow-2xl"
+          >
+            <button
+              type="button"
+              aria-label="Close screenshot preview"
+              onClick={() => setLightboxOpen(false)}
+              className="sticky top-0 float-right inline-flex items-center gap-1 rounded-lg bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-zinc-800"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+              Close
+            </button>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`data:image/webp;base64,${screenshotBase64}`}
+              alt={`Expanded desktop view of ${report.url}`}
+              className="mt-2 w-full rounded-lg border border-stone-200"
+            />
+          </div>
         </div>
       )}
     </section>

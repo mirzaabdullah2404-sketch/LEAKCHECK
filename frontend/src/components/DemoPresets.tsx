@@ -1,23 +1,58 @@
 "use client";
 
+import { ArrowRight, RefreshCw, AlertCircle } from "lucide-react";
+import { formatCurrency, formatIndustryLabel } from "@/lib/format";
 import type { PresetSummary } from "@/types/audit";
 
 interface DemoPresetsProps {
   presets: PresetSummary[];
   loading: boolean;
+  error: string | null;
+  onRetry: () => void;
   onSelect: (preset: PresetSummary) => void;
 }
 
-export function DemoPresets({ presets, loading, onSelect }: DemoPresetsProps) {
+export function DemoPresets({
+  presets,
+  loading,
+  error,
+  onRetry,
+  onSelect,
+}: DemoPresetsProps) {
   if (loading) {
     return (
-      <div className="grid gap-3 sm:grid-cols-3">
-        {[0, 1, 2].map((i) => (
-          <div
-            key={i}
-            className="h-28 animate-pulse rounded-xl border border-slate-800 bg-slate-900/60"
-          />
-        ))}
+      <div className="space-y-3">
+        <div className="h-4 w-36 animate-pulse rounded bg-stone-200" />
+        <div className="grid gap-3 sm:grid-cols-3">
+          {[0, 1, 2].map((i) => (
+            <div
+              key={i}
+              className="h-28 animate-pulse rounded-xl border border-stone-200 bg-white"
+            />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div
+        role="alert"
+        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900"
+      >
+        <div className="flex items-center gap-2">
+          <AlertCircle className="h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+          <span>Audit API unreachable — couldn&apos;t load sample audits ({error}).</span>
+        </div>
+        <button
+          type="button"
+          onClick={onRetry}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-2.5 py-1 font-semibold text-amber-900 transition hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"
+        >
+          <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+          Retry
+        </button>
       </div>
     );
   }
@@ -27,44 +62,51 @@ export function DemoPresets({ presets, loading, onSelect }: DemoPresetsProps) {
   }
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-          Instant 1-Click Demo Audits
-        </h2>
-        <span className="text-xs text-emerald-400">Pre-cached · Live Chat Ready</span>
-      </div>
+    <section className="space-y-3">
+      <h2 className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+        Try a sample audit
+      </h2>
       <div className="grid gap-3 sm:grid-cols-3">
         {presets.map((preset) => {
-          const leak = preset.report.financial_metrics.estimated_monthly_leak;
+          const fm = preset.report.financial_metrics;
           return (
             <button
               key={preset.preset_id}
               type="button"
               onClick={() => onSelect(preset)}
-              className="group flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-900/70 p-4 text-left transition hover:border-emerald-500/60 hover:bg-slate-900"
+              className="group flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-4 text-left shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition hover:border-zinc-400 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-semibold text-slate-100 group-hover:text-emerald-300">
-                    {preset.name}
+              <div className="space-y-1">
+                <div className="flex items-start justify-between gap-2">
+                  <span className="text-sm font-semibold text-zinc-900 group-hover:text-zinc-950">
+                    {preset.name.split(" (")[0]}
                   </span>
-                  <span className="rounded-md bg-rose-500/15 px-2 py-0.5 text-xs font-semibold text-rose-300">
-                    -${leak.toLocaleString("en-US", { maximumFractionDigits: 0 })}/mo
+                  <span className="shrink-0 font-mono text-xs font-semibold tabular-nums text-orange-700">
+                    -{formatCurrency(fm.estimated_monthly_leak, { wholeWhenLarge: true })}/mo
                   </span>
                 </div>
-                <p className="mt-1.5 text-xs text-slate-400">{preset.tagline}</p>
+                <p className="text-xs text-stone-500">
+                  {formatIndustryLabel(preset.industry)} · {fm.conversion_rate}% vs{" "}
+                  {fm.benchmark_rate}% target
+                </p>
               </div>
-              <div className="mt-3 flex items-center justify-between text-xs font-medium text-emerald-400">
-                <span>Score: {preset.report.efficiency_score}/100</span>
-                <span className="transition-transform group-hover:translate-x-0.5">
-                  Load Report →
+
+              <div className="mt-4 flex items-center justify-between border-t border-stone-100 pt-2.5 text-xs">
+                <span className="font-mono tabular-nums text-stone-500">
+                  Score {preset.report.efficiency_score}/100
+                </span>
+                <span className="inline-flex items-center gap-1 font-semibold text-zinc-900">
+                  View
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </span>
               </div>
             </button>
           );
         })}
       </div>
-    </div>
+    </section>
   );
 }

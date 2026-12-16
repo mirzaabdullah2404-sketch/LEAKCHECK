@@ -1,13 +1,23 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "LeakCheck · Agentic Website Conversion & Ad-Spend Auditor",
+  title: "LeakCheck · Ad-Spend & Conversion Auditor",
   description:
-    "Pinpoint landing page conversion killers, quantify monthly ad-spend leakage, and simulate ROI changes with a closed-book AI consultant.",
+    "Pinpoint landing page conversion flaws, estimate monthly wasted ad spend, and test what-if ROI scenarios.",
 };
 
 export default function RootLayout({
@@ -16,8 +26,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${inter.className} min-h-screen bg-slate-950 text-slate-100 antialiased`}>
+    <html lang="en" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}>
+      <body className="min-h-screen bg-[#f8f7f4] text-zinc-900 antialiased selection:bg-zinc-900 selection:text-white">
         {children}
       </body>
     </html>

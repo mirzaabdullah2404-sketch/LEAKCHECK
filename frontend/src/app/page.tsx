@@ -1,6 +1,17 @@
 "use client";
 
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import {
+  ArrowLeft,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Circle,
+  Loader2,
+  SlidersHorizontal,
+  Upload,
+  X,
+} from "lucide-react";
 import { ConsultantChat } from "@/components/ConsultantChat";
 import { DemoPresets } from "@/components/DemoPresets";
 import { FlawList } from "@/components/FlawList";
@@ -14,15 +25,35 @@ import {
 } from "@/types/audit";
 
 const LOADING_STAGES = [
-  "Validating URL & SSRF security guard",
-  "Capturing page copy & 1280px WebP screenshot",
-  "Running deterministic Python financial model",
-  "Running multimodal AI conversion audit",
+  "Checking page URL",
+  "Loading page & taking screenshot",
+  "Calculating ad-spend leak",
+  "Auditing conversion flaws",
 ];
+
+const ALLOWED_IMAGE_MIMES = new Set(["image/png", "image/jpeg", "image/webp"]);
+
+function BrandMark() {
+  return (
+    <svg
+      width="28"
+      height="28"
+      viewBox="0 0 28 28"
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <rect width="28" height="28" rx="7" fill="#18181B" />
+      <path d="M7 8.5H21L16 14.5V19.5L12 17.5V14.5L7 8.5Z" fill="#F8F7F4" />
+      <circle cx="19.5" cy="19.5" r="2.25" fill="#EA580C" />
+    </svg>
+  );
+}
 
 export default function HomePage() {
   const [presets, setPresets] = useState<PresetSummary[]>([]);
   const [loadingPresets, setLoadingPresets] = useState(true);
+  const [presetsError, setPresetsError] = useState<string | null>(null);
 
   // Form state
   const [url, setUrl] = useState("");
@@ -30,53 +61,77 @@ export default function HomePage() {
   const [visitors, setVisitors] = useState("2000");
   const [conversions, setConversions] = useState("25");
   const [industry, setIndustry] = useState<IndustryCategory>("b2b_leadgen");
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const [forceRefresh, setForceRefresh] = useState(false);
   const [manualScreenshot, setManualScreenshot] = useState<string | null>(null);
   const [screenshotName, setScreenshotName] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   // Execution state
   const [submitting, setSubmitting] = useState(false);
   const [stageIdx, setStageIdx] = useState(0);
+  const [elapsedSec, setElapsedSec] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [activeAudit, setActiveAudit] = useState<AuditResponse | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+
+  const loadPresets = useCallback(async () => {
+    setLoadingPresets(true);
+    setPresetsError(null);
+    try {
+      const data = await fetchPresets();
+      setPresets(data);
+    } catch (err) {
+      setPresetsError(err instanceof Error ? err.message : "Connection failed");
+    } finally {
+      setLoadingPresets(false);
+    }
+  }, []);
 
   useEffect(() => {
-    let mounted = true;
-    fetchPresets()
-      .then((data) => {
-        if (mounted) setPresets(data);
-      })
-      .catch(() => {
-        // Backend may not be running yet; form error surfaces on submit
-      })
-      .finally(() => {
-        if (mounted) setLoadingPresets(false);
-      });
-    return () => {
-      mounted = false;
-    };
-  }, []);
+    void loadPresets();
+  }, [loadPresets]);
 
   useEffect(() => {
     if (!submitting) {
       setStageIdx(0);
+      setElapsedSec(0);
       return;
     }
-    const interval = setInterval(() => {
+    const stageTimer = setInterval(() => {
       setStageIdx((prev) => (prev < LOADING_STAGES.length - 1 ? prev + 1 : prev));
-    }, 2400);
-    return () => clearInterval(interval);
+    }, 2600);
+    const secTimer = setInterval(() => {
+      setElapsedSec((prev) => prev + 1);
+    }, 1000);
+    return () => {
+      clearInterval(stageTimer);
+      clearInterval(secTimer);
+    };
   }, [submitting]);
+
+  function clearScreenshot() {
+    setManualScreenshot(null);
+    setScreenshotName(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  }
 
   function handleFileChange(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) {
-      setManualScreenshot(null);
-      setScreenshotName(null);
+      clearScreenshot();
+      return;
+    }
+    if (!ALLOWED_IMAGE_MIMES.has(file.type)) {
+      setError("Screenshot must be a PNG, JPEG, or WebP image.");
+      clearScreenshot();
       return;
     }
     if (file.size > 5 * 1024 * 1024) {
       setError("Screenshot file must be under 5 MB.");
+      clearScreenshot();
       return;
     }
     const reader = new FileReader();
@@ -87,7 +142,15 @@ export default function HomePage() {
         setError(null);
       }
     };
+    reader.onerror = () => {
+      setError("Could not read screenshot file. Try another image.");
+      clearScreenshot();
+    };
     reader.readAsDataURL(file);
+  }
+
+  function handleCancelAudit() {
+    abortRef.current?.abort();
   }
 
   async function handleAuditSubmit(e: FormEvent) {
@@ -107,29 +170,41 @@ export default function HomePage() {
       return;
     }
     if (!Number.isInteger(parsedVisitors) || parsedVisitors < 1) {
-      setError("Monthly visitors must be a whole number >= 1.");
+      setError("Monthly visitors must be at least 1.");
       return;
     }
     if (!Number.isInteger(parsedConversions) || parsedConversions < 0 || parsedConversions > parsedVisitors) {
-      setError("Conversions must be between 0 and total visitors.");
+      setError("Monthly conversions must be between 0 and monthly visitors.");
       return;
     }
 
+    const controller = new AbortController();
+    abortRef.current = controller;
     setSubmitting(true);
+
     try {
-      const result = await runAudit({
-        url: url.trim(),
-        ad_spend: parsedSpend,
-        visitors: parsedVisitors,
-        conversions: parsedConversions,
-        industry,
-        force_refresh: forceRefresh,
-        manual_screenshot_base64: manualScreenshot,
-      });
+      const result = await runAudit(
+        {
+          url: url.trim(),
+          ad_spend: parsedSpend,
+          visitors: parsedVisitors,
+          conversions: parsedConversions,
+          industry,
+          force_refresh: forceRefresh,
+          manual_screenshot_base64: manualScreenshot,
+        },
+        controller.signal
+      );
       setActiveAudit(result);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Audit failed.");
+      if (err instanceof DOMException && err.name === "AbortError") {
+        setError("Audit cancelled.");
+      } else {
+        setError(err instanceof Error ? err.message : "Audit failed.");
+      }
     } finally {
+      abortRef.current = null;
       setSubmitting(false);
     }
   }
@@ -143,65 +218,61 @@ export default function HomePage() {
       scrape_tier: preset.report.scrape_tier,
       screenshot_base64: preset.screenshot_base64,
     });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function handleReset() {
     setActiveAudit(null);
     setError(null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      {/* Top Navbar */}
-      <header className="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
+    <div className="min-h-screen bg-[#f8f7f4] text-zinc-900">
+      {/* Header */}
+      <header className="border-b border-stone-200 bg-white/90 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500 text-sm font-black text-slate-950">
-              LC
-            </div>
-            <div>
-              <h1 className="text-sm font-bold tracking-tight text-white">
-                LeakCheck · Conversion & Ad-Spend Auditor
-              </h1>
-              <p className="text-[11px] text-slate-400">
-                Deterministic funnel math · 3-tier scraper · Closed-book AI consultant
-              </p>
-            </div>
+            <BrandMark />
+            <span className="text-sm font-bold tracking-tight text-zinc-950">
+              LeakCheck <span className="font-normal text-stone-400">· Ad-Spend Auditor</span>
+            </span>
           </div>
 
           {activeAudit && (
             <button
               type="button"
               onClick={handleReset}
-              className="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-emerald-500 hover:text-emerald-300"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-800 transition hover:border-zinc-900 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"
             >
-              ← New Audit
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              New Audit
             </button>
           )}
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      {/* Main */}
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         {!activeAudit ? (
-          /* STATE 1: INPUT & PRESETS */
-          <div className="mx-auto max-w-3xl space-y-6">
-            <div className="space-y-1.5 text-center">
-              <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Find why your paid traffic isn&apos;t converting
-              </h2>
-              <p className="text-sm text-slate-400">
-                Paste any landing page URL and campaign numbers to quantify monthly ad-spend leak
-                and inspect evidence-backed flaws.
+          /* STATE 1: INPUT & SAMPLE AUDITS */
+          <div className="mx-auto max-w-2xl space-y-8">
+            <div className="space-y-2">
+              <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
+                Find where your paid traffic drops off
+              </h1>
+              <p className="text-sm text-stone-600">
+                Enter your URL and ad numbers to see how much budget you&apos;re losing—and what to
+                fix first.
               </p>
             </div>
 
             <form
               onSubmit={handleAuditSubmit}
-              className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/80 p-5 sm:p-6"
+              className="space-y-5 rounded-xl border border-stone-200 bg-white p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:p-6"
             >
               <div>
-                <label className="block text-xs font-semibold text-slate-300" htmlFor="audit-url">
+                <label className="block text-xs font-semibold text-zinc-800" htmlFor="audit-url">
                   Landing Page URL
                 </label>
                 <input
@@ -210,14 +281,14 @@ export default function HomePage() {
                   required
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
-                  placeholder="https://creativerealm.vercel.app/portfolio"
-                  className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+                  placeholder="https://yoursite.com/landing-page"
+                  className="mt-1.5 w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 font-mono text-base text-zinc-950 placeholder-stone-400 focus:border-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 sm:text-sm"
                 />
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300" htmlFor="ad-spend">
+                  <label className="block text-xs font-semibold text-zinc-800" htmlFor="ad-spend">
                     Monthly Ad Spend (USD)
                   </label>
                   <input
@@ -228,18 +299,18 @@ export default function HomePage() {
                     required
                     value={adSpend}
                     onChange={(e) => setAdSpend(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2 font-mono text-base tabular-nums text-zinc-950 focus:border-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 sm:text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300" htmlFor="industry">
-                    Industry Category
+                  <label className="block text-xs font-semibold text-zinc-800" htmlFor="industry">
+                    Industry
                   </label>
                   <select
                     id="industry"
                     value={industry}
                     onChange={(e) => setIndustry(e.target.value as IndustryCategory)}
-                    className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base text-zinc-950 focus:border-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 sm:text-sm"
                   >
                     {INDUSTRY_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -249,7 +320,7 @@ export default function HomePage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300" htmlFor="visitors">
+                  <label className="block text-xs font-semibold text-zinc-800" htmlFor="visitors">
                     Monthly Visitors
                   </label>
                   <input
@@ -260,12 +331,12 @@ export default function HomePage() {
                     required
                     value={visitors}
                     onChange={(e) => setVisitors(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2 font-mono text-base tabular-nums text-zinc-950 focus:border-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 sm:text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300" htmlFor="conversions">
-                    Total Conversions
+                  <label className="block text-xs font-semibold text-zinc-800" htmlFor="conversions">
+                    Monthly Conversions
                   </label>
                   <input
                     id="conversions"
@@ -275,62 +346,96 @@ export default function HomePage() {
                     required
                     value={conversions}
                     onChange={(e) => setConversions(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2 font-mono text-base tabular-nums text-zinc-950 focus:border-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 sm:text-sm"
                   />
                 </div>
               </div>
 
-              {/* Optional Controls: Screenshot Upload & Bypass Cache */}
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/60 px-3.5 py-2.5 text-xs">
-                <label className="flex cursor-pointer items-center gap-2 text-slate-300 hover:text-emerald-300">
-                  <span className="rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1 font-medium">
-                    {screenshotName ? `Screenshot: ${screenshotName}` : "Optional: Upload Screenshot"}
-                  </span>
-                  <input
-                    type="file"
-                    accept="image/png,image/jpeg,image/webp"
-                    onChange={handleFileChange}
-                    className="hidden"
-                  />
-                  {screenshotName && (
-                    <button
-                      type="button"
-                      onClick={(ev) => {
-                        ev.preventDefault();
-                        setManualScreenshot(null);
-                        setScreenshotName(null);
-                      }}
-                      className="text-rose-400 hover:underline"
-                    >
-                      Clear
-                    </button>
+              {/* Collapsible Advanced Options */}
+              <div className="border-t border-stone-100 pt-3">
+                <button
+                  type="button"
+                  aria-expanded={showAdvanced}
+                  onClick={() => setShowAdvanced((prev) => !prev)}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"
+                >
+                  <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                  Advanced options
+                  {showAdvanced ? (
+                    <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
                   )}
-                </label>
+                </button>
 
-                <label className="flex cursor-pointer items-center gap-2 text-slate-400">
-                  <input
-                    type="checkbox"
-                    checked={forceRefresh}
-                    onChange={(e) => setForceRefresh(e.target.checked)}
-                    className="h-3.5 w-3.5 accent-emerald-500"
-                  />
-                  Bypass 2h scrape cache
-                </label>
+                {showAdvanced && (
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-stone-200 bg-stone-50 px-3.5 py-3 text-xs">
+                    <div className="flex items-center gap-2">
+                      <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-stone-300 bg-white px-2.5 py-1.5 font-medium text-zinc-800 hover:border-zinc-500">
+                        <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>
+                          {screenshotName ? screenshotName : "Upload screenshot (optional)"}
+                        </span>
+                        <input
+                          ref={fileInputRef}
+                          type="file"
+                          accept="image/png,image/jpeg,image/webp"
+                          onChange={handleFileChange}
+                          className="hidden"
+                        />
+                      </label>
+                      {screenshotName && (
+                        <button
+                          type="button"
+                          onClick={clearScreenshot}
+                          aria-label="Clear uploaded screenshot"
+                          className="inline-flex items-center gap-1 rounded px-2 py-1 text-orange-700 hover:bg-orange-50"
+                        >
+                          <X className="h-3.5 w-3.5" aria-hidden="true" />
+                          Clear
+                        </button>
+                      )}
+                    </div>
+
+                    <label className="flex cursor-pointer items-center gap-2 text-stone-700">
+                      <input
+                        type="checkbox"
+                        checked={forceRefresh}
+                        onChange={(e) => setForceRefresh(e.target.checked)}
+                        className="h-3.5 w-3.5 accent-zinc-900"
+                      />
+                      Force fresh scan
+                    </label>
+                  </div>
+                )}
               </div>
 
               {error && (
-                <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200">
+                <div
+                  role="alert"
+                  className="rounded-lg border border-orange-200 bg-orange-50 px-3.5 py-2.5 text-xs text-orange-900"
+                >
                   {error}
                 </div>
               )}
 
               {submitting ? (
-                <div className="space-y-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
-                  <div className="flex items-center justify-between text-xs font-semibold text-emerald-300">
-                    <span>Running Live Audit…</span>
-                    <span>
-                      Step {stageIdx + 1} of {LOADING_STAGES.length}
+                <div className="space-y-3 rounded-lg border border-stone-200 bg-stone-50 p-4">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="inline-flex items-center gap-2 font-semibold text-zinc-900">
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                      Auditing page…
                     </span>
+                    <div className="flex items-center gap-3">
+                      <span className="font-mono tabular-nums text-stone-500">{elapsedSec}s</span>
+                      <button
+                        type="button"
+                        onClick={handleCancelAudit}
+                        className="rounded border border-stone-300 bg-white px-2 py-0.5 font-semibold text-stone-700 hover:border-zinc-900 hover:text-zinc-950"
+                      >
+                        Cancel
+                      </button>
+                    </div>
                   </div>
                   <div className="space-y-1.5">
                     {LOADING_STAGES.map((label, i) => (
@@ -338,13 +443,19 @@ export default function HomePage() {
                         key={label}
                         className={`flex items-center gap-2 text-xs ${
                           i < stageIdx
-                            ? "text-emerald-400"
+                            ? "text-teal-700"
                             : i === stageIdx
-                              ? "font-semibold text-white"
-                              : "text-slate-500"
+                              ? "font-semibold text-zinc-950"
+                              : "text-stone-400"
                         }`}
                       >
-                        <span>{i < stageIdx ? "✓" : i === stageIdx ? "●" : "○"}</span>
+                        {i < stageIdx ? (
+                          <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        ) : i === stageIdx ? (
+                          <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" aria-hidden="true" />
+                        ) : (
+                          <Circle className="h-3 w-3 shrink-0" aria-hidden="true" />
+                        )}
                         <span>{label}</span>
                       </div>
                     ))}
@@ -353,9 +464,9 @@ export default function HomePage() {
               ) : (
                 <button
                   type="submit"
-                  className="w-full rounded-xl bg-emerald-500 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
+                  className="w-full rounded-lg bg-zinc-900 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"
                 >
-                  Run Conversion & Ad-Spend Audit
+                  Audit Page
                 </button>
               )}
             </form>
@@ -363,11 +474,13 @@ export default function HomePage() {
             <DemoPresets
               presets={presets}
               loading={loadingPresets}
+              error={presetsError}
+              onRetry={() => void loadPresets()}
               onSelect={handleSelectPreset}
             />
           </div>
         ) : (
-          /* STATE 2: SPLIT-SCREEN REPORT + CLOSED-BOOK CONSULTANT */
+          /* STATE 2: SPLIT-SCREEN REPORT + AUDIT ASSISTANT */
           <div className="grid gap-6 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-7 xl:col-span-8">
               <MetricsCard

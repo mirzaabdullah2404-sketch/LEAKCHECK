@@ -7,10 +7,16 @@ interface FlawListProps {
   flaws: FlawItem[];
 }
 
-const SEVERITY_BADGE: Record<FlawSeverity, string> = {
-  High: "border-rose-500/40 bg-rose-500/15 text-rose-300",
-  Medium: "border-amber-500/40 bg-amber-500/15 text-amber-300",
-  Low: "border-sky-500/40 bg-sky-500/15 text-sky-300",
+const SEVERITY_ACCENT: Record<FlawSeverity, string> = {
+  High: "border-l-orange-600",
+  Medium: "border-l-amber-500",
+  Low: "border-l-sky-500",
+};
+
+const SEVERITY_TAG: Record<FlawSeverity, string> = {
+  High: "bg-orange-100 text-orange-900",
+  Medium: "bg-amber-100 text-amber-900",
+  Low: "bg-sky-100 text-sky-900",
 };
 
 export function FlawList({ flaws }: FlawListProps) {
@@ -26,69 +32,71 @@ export function FlawList({ flaws }: FlawListProps) {
   };
 
   return (
-    <section className="space-y-4">
+    <section className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-300">
-          Prioritized Conversion Killers ({flaws.length})
+        <h2 className="text-sm font-bold tracking-tight text-zinc-900">
+          Issues to Fix ({flaws.length})
         </h2>
-        <div className="flex items-center gap-1.5">
-          {(["All", "High", "Medium", "Low"] as const).map((level) => (
-            <button
-              key={level}
-              type="button"
-              onClick={() => setFilter(level)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-                filter === level
-                  ? "bg-emerald-500 text-slate-950"
-                  : "border border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700"
-              }`}
-            >
-              {level} ({counts[level]})
-            </button>
-          ))}
+        <div className="flex items-center gap-1.5" role="group" aria-label="Filter by severity">
+          {(["All", "High", "Medium", "Low"] as const).map((level) => {
+            const active = filter === level;
+            return (
+              <button
+                key={level}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setFilter(level)}
+                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 ${
+                  active
+                    ? "bg-zinc-900 text-white"
+                    : "border border-stone-200 bg-white text-stone-600 hover:border-stone-400 hover:text-zinc-900"
+                }`}
+              >
+                {level} <span className="font-mono opacity-75">({counts[level]})</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      <div className="space-y-3">
+      <div className="divide-y divide-stone-200 overflow-hidden rounded-xl border border-stone-200 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
         {filtered.map((flaw, idx) => (
           <article
             key={flaw.id || idx}
-            className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 space-y-3"
+            className={`border-l-4 p-5 space-y-3 ${SEVERITY_ACCENT[flaw.severity]}`}
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span
-                  className={`rounded-md border px-2 py-0.5 text-xs font-semibold ${SEVERITY_BADGE[flaw.severity]}`}
-                >
-                  {flaw.severity}
-                </span>
-                <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs font-medium text-slate-300">
-                  {flaw.category}
-                </span>
-                <h3 className="text-sm font-semibold text-slate-100">{flaw.title}</h3>
-              </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className={`rounded px-2 py-0.5 text-[11px] font-semibold ${SEVERITY_TAG[flaw.severity]}`}
+              >
+                {flaw.severity}
+              </span>
+              <h3 className="text-sm font-semibold text-zinc-950">{flaw.title}</h3>
+              <span className="text-xs text-stone-400">· {flaw.category}</span>
             </div>
 
-            <div className="rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2 text-xs text-slate-300">
-              <span className="font-semibold text-slate-400">Page Evidence: </span>
+            <blockquote className="border-l-2 border-stone-300 pl-3 text-xs leading-relaxed text-stone-600">
+              <span className="font-semibold text-stone-700">Evidence: </span>
               {flaw.evidence}
-            </div>
+            </blockquote>
 
-            <p className="text-xs leading-relaxed text-slate-300">
-              <span className="font-semibold text-slate-200">Conversion Impact: </span>
+            <p className="text-xs leading-relaxed text-zinc-700">
+              <span className="font-semibold text-zinc-900">Impact: </span>
               {flaw.impact_explanation}
             </p>
 
-            <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200">
-              <span className="font-semibold text-emerald-300">Actionable Fix: </span>
+            <div className="rounded-lg bg-teal-50 px-3.5 py-2.5 text-xs leading-relaxed text-teal-950">
+              <span className="font-semibold text-teal-800">Fix: </span>
               {flaw.recommended_fix}
             </div>
           </article>
         ))}
 
         {filtered.length === 0 && (
-          <p className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 text-center text-xs text-slate-400">
-            No {filter.toLowerCase()}-severity flaws in this audit.
+          <p className="p-6 text-center text-xs text-stone-500">
+            {filter === "All"
+              ? "No flaws found."
+              : `No ${filter.toLowerCase()}-severity flaws found.`}
           </p>
         )}
       </div>

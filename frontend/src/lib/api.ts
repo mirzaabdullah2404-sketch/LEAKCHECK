@@ -23,49 +23,85 @@ async function extractErrorMessage(res: Response): Promise<string> {
         .join(" · ");
     }
   } catch {
-    // Fallback to HTTP status text
+    // Fallback to HTTP status
   }
-  return `Request failed with HTTP ${res.status}`;
+  return `Request failed (HTTP ${res.status})`;
+}
+
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit,
+  timeoutMs: number,
+  externalSignal?: AbortSignal
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort("timeout"), timeoutMs);
+
+  const onExternalAbort = () => controller.abort("cancelled");
+  if (externalSignal) {
+    if (externalSignal.aborted) {
+      clearTimeout(timer);
+      throw new DOMException("Cancelled", "AbortError");
+    }
+    externalSignal.addEventListener("abort", onExternalAbort, { once: true });
+  }
+
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } catch (err) {
+    if (controller.signal.aborted) {
+      if (controller.signal.reason === "cancelled") {
+        throw new DOMException("Audit cancelled.", "AbortError");
+      }
+      throw new Error(`Request timed out after ${Math.round(timeoutMs / 1000)}s. Try again.`);
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+    if (externalSignal) {
+      externalSignal.removeEventListener("abort", onExternalAbort);
+    }
+  }
 }
 
 export async function fetchPresets(): Promise<PresetSummary[]> {
-  const res = await fetch(`${API_BASE}/presets`, { cache: "no-store" });
+  const res = await fetchWithTimeout(`${API_BASE}/presets`, { cache: "no-store" }, 10_000);
   if (!res.ok) {
     throw new Error(await extractErrorMessage(res));
   }
   return res.json();
 }
 
-export async function runAudit(payload: AuditRequest): Promise<AuditResponse> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 90_000);
-  try {
-    const res = await fetch(`${API_BASE}/audit`, {
+export async function runAudit(
+  payload: AuditRequest,
+  signal?: AbortSignal
+): Promise<AuditResponse> {
+  const res = await fetchWithTimeout(
+    `${API_BASE}/audit`,
+    {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
-      signal: controller.signal,
-    });
-    if (!res.ok) {
-      throw new Error(await extractErrorMessage(res));
-    }
-    return res.json();
-  } catch (err) {
-    if (err instanceof Error && err.name === "AbortError") {
-      throw new Error("Audit timed out after 90s. Try again or bypass cache.");
-    }
-    throw err;
-  } finally {
-    clearTimeout(timer);
+    },
+    90_000,
+    signal
+  );
+  if (!res.ok) {
+    throw new Error(await extractErrorMessage(res));
   }
+  return res.json();
 }
 
 export async function sendChat(payload: ChatRequest): Promise<ChatResponse> {
-  const res = await fetch(`${API_BASE}/chat`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
+  const res = await fetchWithTimeout(
+    `${API_BASE}/chat`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    },
+    45_000
+  );
   if (!res.ok) {
     throw new Error(await extractErrorMessage(res));
   }
