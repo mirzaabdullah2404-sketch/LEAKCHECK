@@ -92,8 +92,8 @@ export function ConsultantChat({
     <aside
       className={
         isOpen
-          ? "flex h-[540px] flex-col rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] lg:sticky lg:top-6 lg:h-[calc(100dvh-6.5rem)]"
-          : "overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]"
+          ? "flex h-[540px] flex-col rounded-xl border-2 border-[#059669] bg-white shadow-[0_12px_32px_rgba(5,150,105,0.16),0_4px_12px_rgba(15,23,42,0.06)] lg:sticky lg:top-6 lg:h-[calc(100dvh-6.5rem)]"
+          : "overflow-hidden rounded-xl border-2 border-[#059669] bg-gradient-to-r from-[#ECFDF5] via-white to-[#FFF7ED]/80 shadow-[0_10px_28px_rgba(5,150,105,0.18),0_4px_10px_rgba(15,23,42,0.06)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(5,150,105,0.24),0_6px_14px_rgba(249,115,22,0.12)]"
       }
     >
       {/* Collapsible Header */}
@@ -101,29 +101,33 @@ export function ConsultantChat({
         type="button"
         aria-expanded={isOpen}
         onClick={onToggle}
-        className={`flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition hover:bg-[#FFF7ED]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F97316] ${
-          isOpen ? "border-b border-[#E2E8F0]" : ""
+        className={`flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F97316] ${
+          isOpen
+            ? "border-b border-[#10B981]/30 bg-gradient-to-r from-[#ECFDF5] to-white"
+            : ""
         }`}
       >
-        <div className="flex items-center gap-2.5 min-w-0">
-          <MessageSquare className="h-4 w-4 shrink-0 text-[#059669]" aria-hidden="true" />
+        <div className="flex items-center gap-3.5 min-w-0">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#059669] text-white shadow-[0_4px_12px_rgba(5,150,105,0.3)]">
+            <MessageSquare className="h-5 w-5" aria-hidden="true" />
+          </span>
           <div className="min-w-0">
-            <h2 className="text-sm font-bold tracking-tight text-[#059669]">
+            <h2 className="text-base font-extrabold tracking-tight text-[#047857]">
               Ask About This Report
             </h2>
-            <p className="mt-0.5 text-xs text-emerald-800/75">
-              Ask about these flaws or test what-if budget and conversion scenarios.
+            <p className="mt-0.5 text-xs font-medium text-emerald-900/80">
+              Ask about these flaws or run instant what-if budget &amp; conversion simulations.
             </p>
           </div>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-[#F97316] px-2.5 py-1 text-[11px] font-semibold text-white">
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#F97316] px-4 py-2 text-xs font-bold text-white shadow-[0_6px_16px_rgba(249,115,22,0.32)] transition hover:bg-[#EA580C]">
           {isOpen ? (
             <>
-              Collapse <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+              Collapse <ChevronUp className="h-4 w-4" aria-hidden="true" />
             </>
           ) : (
             <>
-              Open <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+              Ask AI <ChevronDown className="h-4 w-4" aria-hidden="true" />
             </>
           )}
         </span>
