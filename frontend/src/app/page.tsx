@@ -270,10 +270,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <form
-              onSubmit={handleAuditSubmit}
-              className="space-y-5 rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-[0_2px_8px_rgba(15,23,42,0.04)] sm:p-6"
-            >
+            <form onSubmit={handleAuditSubmit} className="space-y-5">
               <div>
                 <label className="block text-xs font-semibold text-slate-800" htmlFor="audit-url">
                   Landing Page URL
@@ -285,7 +282,7 @@ export default function HomePage() {
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
                   placeholder="https://yoursite.com/landing-page"
-                  className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 font-mono text-base text-slate-900 placeholder-slate-400 focus:border-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
+                  className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white/85 px-3.5 py-2.5 font-mono text-base text-slate-900 placeholder-slate-400 backdrop-blur-sm focus:border-[#059669] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
                 />
               </div>
 
@@ -302,7 +299,7 @@ export default function HomePage() {
                     required
                     value={adSpend}
                     onChange={(e) => setAdSpend(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 focus:border-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white/85 px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 backdrop-blur-sm focus:border-[#059669] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
                   />
                 </div>
                 <div>
@@ -313,7 +310,7 @@ export default function HomePage() {
                     id="industry"
                     value={industry}
                     onChange={(e) => setIndustry(e.target.value as IndustryCategory)}
-                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-base text-slate-900 focus:border-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white/85 px-3 py-2 text-base text-slate-900 backdrop-blur-sm focus:border-[#059669] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
                   >
                     {INDUSTRY_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -334,7 +331,7 @@ export default function HomePage() {
                     required
                     value={visitors}
                     onChange={(e) => setVisitors(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 focus:border-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white/85 px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 backdrop-blur-sm focus:border-[#059669] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
                   />
                 </div>
                 <div>
@@ -349,13 +346,13 @@ export default function HomePage() {
                     required
                     value={conversions}
                     onChange={(e) => setConversions(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 focus:border-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white/85 px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 backdrop-blur-sm focus:border-[#059669] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
                   />
                 </div>
               </div>
 
               {/* Collapsible Advanced Options */}
-              <div className="border-t border-[#E2E8F0] pt-3">
+              <div className="pt-1">
                 <button
                   type="button"
                   aria-expanded={showAdvanced}
