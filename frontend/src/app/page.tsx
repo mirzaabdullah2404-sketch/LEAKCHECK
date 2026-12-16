@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { ConsultantChat } from "@/components/ConsultantChat";
 import { DemoPresets } from "@/components/DemoPresets";
+import { DottedWaves } from "@/components/DottedWaves";
 import { FlawList } from "@/components/FlawList";
 import { MetricsCard } from "@/components/MetricsCard";
 import { fetchPresets, runAudit } from "@/lib/api";
@@ -228,9 +229,11 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f8f7f4] text-zinc-900">
+    <div className="relative min-h-screen bg-[#f8f7f4] text-zinc-900">
+      {!activeAudit && <DottedWaves />}
+
       {/* Header */}
-      <header className="border-b border-stone-200 bg-white/90 backdrop-blur">
+      <header className="relative z-10 border-b border-stone-200 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
             <BrandMark />
@@ -253,7 +256,7 @@ export default function HomePage() {
       </header>
 
       {/* Main */}
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <main className="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6">
         {!activeAudit ? (
           /* STATE 1: INPUT & SAMPLE AUDITS */
           <div className="mx-auto max-w-2xl space-y-8">
