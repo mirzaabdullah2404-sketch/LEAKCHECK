@@ -52,7 +52,7 @@ function lerp(a: number, b: number, t: number): number {
 }
 
 export function DottedWaves({
-  spacing = 15,
+  spacing = 20,
   size = 5.5,
   jump = 3.0,
   speed = 0.25,
@@ -141,7 +141,7 @@ export function DottedWaves({
 
     const draw = (now: number) => {
       ctx.clearRect(0, 0, width, height);
-      const t = reducedMotion ? 0 : (now / 1000) * speed;
+      const t = reducedMotion ? 0 : (now / 1000) * speed * 2.4;
       const driftOffset = t * drift * 10;
 
       // Decay pointer velocity smoothly
