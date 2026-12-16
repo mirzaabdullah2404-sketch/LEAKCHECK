@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { formatCurrency, formatIndustryLabel } from "@/lib/format";
 import type { AuditReport } from "@/types/audit";
 
@@ -28,7 +27,6 @@ function toSummaryBullets(text: string): string[] {
 }
 
 export function MetricsCard({ report, cached }: MetricsCardProps) {
-  const [showDetails, setShowDetails] = useState(false);
   const fm = report.financial_metrics;
   const summaryBullets = toSummaryBullets(report.executive_summary);
 
@@ -143,23 +141,8 @@ export function MetricsCard({ report, cached }: MetricsCardProps) {
 
       {/* Scannable Bullet Takeaways */}
       <div className="border-t border-[#E2E8F0] px-5 py-4">
-        <div className="flex items-center justify-between gap-2">
-          <div className="text-xs font-semibold uppercase tracking-wider text-[#059669]">
-            Key Takeaways
-          </div>
-          <button
-            type="button"
-            aria-expanded={showDetails}
-            onClick={() => setShowDetails((prev) => !prev)}
-            className="inline-flex items-center gap-1 rounded-md bg-[#F97316] px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-1"
-          >
-            <span>{showDetails ? "Hide in-depth details" : "In-depth details"}</span>
-            {showDetails ? (
-              <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-            ) : (
-              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-            )}
-          </button>
+        <div className="text-xs font-semibold uppercase tracking-wider text-[#059669]">
+          Key Takeaways
         </div>
 
         <ul className="mt-2.5 space-y-2">
@@ -173,63 +156,6 @@ export function MetricsCard({ report, cached }: MetricsCardProps) {
             </li>
           ))}
         </ul>
-
-        {/* Expandable In-Depth Breakdown */}
-        {showDetails && (
-          <div className="mt-4 space-y-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-xs text-emerald-950">
-            <div className="font-semibold uppercase tracking-wider text-[#059669]">
-              In-Depth Funnel &amp; Scan Breakdown
-            </div>
-            <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-4">
-              <div>
-                <dt className="text-[#64748B]">Monthly Ad Spend</dt>
-                <dd className="mt-0.5 font-mono font-semibold tabular-nums">
-                  {formatCurrency(fm.ad_spend)}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[#64748B]">Monthly Visitors</dt>
-                <dd className="mt-0.5 font-mono font-semibold tabular-nums">
-                  {fm.visitors.toLocaleString()}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[#64748B]">Conversions</dt>
-                <dd className="mt-0.5 font-mono font-semibold tabular-nums">
-                  {fm.conversions.toLocaleString()}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[#64748B]">Implied CPC</dt>
-                <dd className="mt-0.5 font-mono font-semibold tabular-nums">
-                  {formatCurrency(fm.cpc)}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[#64748B]">Scrape Engine</dt>
-                <dd className="mt-0.5 font-mono font-semibold capitalize">{report.scrape_tier}</dd>
-              </div>
-              <div>
-                <dt className="text-[#64748B]">Visual Audit</dt>
-                <dd className="mt-0.5 font-semibold">
-                  {report.visual_inspection_performed ? "Screenshot + DOM" : "Text-only"}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[#64748B]">Load Time</dt>
-                <dd className="mt-0.5 font-mono font-semibold tabular-nums">
-                  {report.load_time_ms} ms
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[#64748B]">Leak Formula</dt>
-                <dd className="mt-0.5 font-mono text-[11px] text-[#64748B]">
-                  Spend × (1 − CVR/Bench)
-                </dd>
-              </div>
-            </dl>
-          </div>
-        )}
       </div>
     </section>
   );
