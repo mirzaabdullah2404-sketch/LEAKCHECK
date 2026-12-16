@@ -12,7 +12,7 @@ function renderInline(text: string): ReactNode[] {
   return tokens.map((token, idx) => {
     if (token.startsWith("**") && token.endsWith("**") && token.length > 4) {
       return (
-        <strong key={idx} className="font-semibold text-zinc-950">
+        <strong key={idx} className="font-semibold text-[#0F172A]">
           {token.slice(2, -2)}
         </strong>
       );
@@ -21,7 +21,7 @@ function renderInline(text: string): ReactNode[] {
       return (
         <code
           key={idx}
-          className="rounded bg-stone-100 px-1 py-0.5 font-mono text-[11px] text-zinc-800"
+          className="rounded bg-[#F8FAFC] px-1 py-0.5 font-mono text-[11px] text-[#0F172A] ring-1 ring-[#E2E8F0]"
         >
           {token.slice(1, -1)}
         </code>
@@ -35,7 +35,7 @@ export function MarkdownText({ content }: MarkdownTextProps) {
   const blocks = content.trim().split(/\n{2,}/);
 
   return (
-    <div className="space-y-2 text-[13px] leading-relaxed text-zinc-800">
+    <div className="space-y-2 text-[13px] leading-relaxed text-[#0F172A]">
       {blocks.map((block, bIdx) => {
         const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
         const isBulletList = lines.length > 0 && lines.every((l) => /^[-*•]\s+/.test(l));

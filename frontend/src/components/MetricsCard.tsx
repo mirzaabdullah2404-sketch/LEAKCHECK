@@ -31,10 +31,10 @@ export function MetricsCard({ report, cached, screenshotBase64 }: MetricsCardPro
   return (
     <section className="overflow-hidden rounded-xl border border-stone-200 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
       {/* Top Bar */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-stone-200 px-5 py-4">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E2E8F0] px-5 py-4">
         <div className="min-w-0 flex-1 space-y-1">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500">
-            <span className="font-semibold text-zinc-800">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
+            <span className="font-semibold text-[#0F172A]">
               {formatIndustryLabel(report.industry)}
             </span>
             <span aria-hidden="true">·</span>
@@ -44,7 +44,7 @@ export function MetricsCard({ report, cached, screenshotBase64 }: MetricsCardPro
             {!report.visual_inspection_performed && (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-medium text-amber-900">
+                <span className="rounded bg-[#FFF7ED] px-1.5 py-0.5 text-[11px] font-medium text-amber-900">
                   Text-only scan
                 </span>
               </>
@@ -52,7 +52,7 @@ export function MetricsCard({ report, cached, screenshotBase64 }: MetricsCardPro
             {cached && (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="text-stone-400">Cached</span>
+                <span className="text-[#64748B]">Cached</span>
               </>
             )}
           </div>
@@ -61,7 +61,7 @@ export function MetricsCard({ report, cached, screenshotBase64 }: MetricsCardPro
             target="_blank"
             rel="noopener noreferrer"
             title={report.url}
-            className="inline-flex max-w-full items-center gap-1.5 font-mono text-xs text-stone-600 hover:text-zinc-950 hover:underline"
+            className="inline-flex max-w-full items-center gap-1.5 font-mono text-xs text-[#64748B] hover:text-[#0F172A] hover:underline"
           >
             <span className="truncate">{report.url}</span>
             <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -126,11 +126,11 @@ export function MetricsCard({ report, cached, screenshotBase64 }: MetricsCardPro
       </div>
 
       {/* Summary */}
-      <div className="border-t border-stone-200 px-5 py-4">
-        <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+      <div className="border-t border-[#E2E8F0] px-5 py-4">
+        <div className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
           Bottom Line
         </div>
-        <p className="mt-1.5 text-sm leading-relaxed text-zinc-800">{report.executive_summary}</p>
+        <p className="mt-1.5 text-sm leading-relaxed text-[#0F172A]">{report.executive_summary}</p>
       </div>
 
       {/* Collapsible Screenshot */}

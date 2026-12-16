@@ -34,7 +34,7 @@ export function FlawList({ flaws }: FlawListProps) {
   return (
     <section className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-sm font-bold tracking-tight text-zinc-900">
+        <h2 className="text-sm font-bold tracking-tight text-[#0F172A]">
           Issues to Fix ({flaws.length})
         </h2>
         <div className="flex items-center gap-1.5" role="group" aria-label="Filter by severity">
@@ -59,7 +59,7 @@ export function FlawList({ flaws }: FlawListProps) {
         </div>
       </div>
 
-      <div className="divide-y divide-stone-200 overflow-hidden rounded-xl border border-stone-200 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+      <div className="divide-y divide-[#E2E8F0] overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
         {filtered.map((flaw, idx) => (
           <article
             key={flaw.id || idx}
@@ -71,17 +71,17 @@ export function FlawList({ flaws }: FlawListProps) {
               >
                 {flaw.severity}
               </span>
-              <h3 className="text-sm font-semibold text-zinc-950">{flaw.title}</h3>
-              <span className="text-xs text-stone-400">· {flaw.category}</span>
+              <h3 className="text-sm font-semibold text-[#0F172A]">{flaw.title}</h3>
+              <span className="text-xs text-[#64748B]">· {flaw.category}</span>
             </div>
 
-            <blockquote className="border-l-2 border-stone-300 pl-3 text-xs leading-relaxed text-stone-600">
-              <span className="font-semibold text-stone-700">Evidence: </span>
+            <blockquote className="border-l-2 border-[#CBD5E1] pl-3 text-xs leading-relaxed text-[#64748B]">
+              <span className="font-semibold text-[#0F172A]">Evidence: </span>
               {flaw.evidence}
             </blockquote>
 
-            <p className="text-xs leading-relaxed text-zinc-700">
-              <span className="font-semibold text-zinc-900">Impact: </span>
+            <p className="text-xs leading-relaxed text-[#0F172A]">
+              <span className="font-semibold text-[#0F172A]">Impact: </span>
               {flaw.impact_explanation}
             </p>
 

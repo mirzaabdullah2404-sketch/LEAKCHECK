@@ -237,8 +237,8 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
             <BrandMark />
-            <span className="text-sm font-bold tracking-tight text-slate-900">
-              LeakCheck <span className="font-normal text-slate-400">· Ad-Spend Auditor</span>
+            <span className="text-sm font-bold tracking-tight text-[#0F172A]">
+              LeakCheck <span className="font-normal text-[#64748B]">· Ad-Spend Auditor</span>
             </span>
           </div>
 
@@ -261,10 +261,10 @@ export default function HomePage() {
           /* STATE 1: INPUT & SAMPLE AUDITS */
           <div className="mx-auto max-w-2xl space-y-8">
             <div className="space-y-2 text-center">
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              <h1 className="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
                 Find where your paid traffic drops off
               </h1>
-              <p className="mx-auto max-w-lg text-sm text-slate-600">
+              <p className="mx-auto max-w-lg text-sm text-[#64748B]">
                 Enter your URL and ad numbers to see how much budget you&apos;re losing—and what to
                 fix first.
               </p>
@@ -357,7 +357,7 @@ export default function HomePage() {
                   type="button"
                   aria-expanded={showAdvanced}
                   onClick={() => setShowAdvanced((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748B] hover:text-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]"
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
                   Advanced options

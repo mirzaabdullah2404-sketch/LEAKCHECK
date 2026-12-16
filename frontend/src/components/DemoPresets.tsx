@@ -63,7 +63,7 @@ export function DemoPresets({
 
   return (
     <section className="space-y-3">
-      <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+      <h2 className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
         Try a sample audit
       </h2>
       <div className="grid gap-3 sm:grid-cols-3">
@@ -85,14 +85,14 @@ export function DemoPresets({
                     -{formatCurrency(fm.estimated_monthly_leak, { wholeWhenLarge: true })}/mo
                   </span>
                 </div>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#64748B]">
                   {formatIndustryLabel(preset.industry)} · {fm.conversion_rate}% vs{" "}
                   {fm.benchmark_rate}% target
                 </p>
               </div>
 
               <div className="mt-4 flex items-center justify-between border-t border-[#E2E8F0] pt-2.5 text-xs">
-                <span className="font-mono tabular-nums text-slate-500">
+                <span className="font-mono tabular-nums text-[#64748B]">
                   Score {preset.report.efficiency_score}/100
                 </span>
                 <span className="inline-flex items-center gap-1 font-semibold text-[#059669]">
