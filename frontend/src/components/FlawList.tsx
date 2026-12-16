@@ -61,14 +61,14 @@ export function FlawList({ flaws }: FlawListProps) {
     <section className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <h2 className="text-sm font-bold tracking-tight text-[#0F172A]">
+          <h2 className="text-sm font-bold tracking-tight text-[#059669]">
             Issues to Fix ({flaws.length})
           </h2>
           {filtered.length > 0 && (
             <button
               type="button"
               onClick={toggleAll}
-              className="text-xs font-medium text-[#64748B] underline-offset-2 transition hover:text-[#059669] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]"
+              className="text-xs font-semibold text-[#F97316] underline-offset-2 transition hover:text-[#EA580C] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
             >
               {allExpanded ? "Collapse all details" : "Expand all details"}
             </button>
@@ -84,10 +84,10 @@ export function FlawList({ flaws }: FlawListProps) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(level)}
-                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] ${
+                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
                   active
-                    ? "bg-[#059669] text-white"
-                    : "border border-[#E2E8F0] bg-white text-[#64748B] hover:border-[#059669] hover:text-[#059669]"
+                    ? "bg-[#F97316] text-white"
+                    : "border border-[#E2E8F0] bg-white text-[#64748B] hover:border-[#F97316] hover:text-[#F97316]"
                 }`}
               >
                 {level} <span className="font-mono opacity-75">({counts[level]})</span>
@@ -115,8 +115,8 @@ export function FlawList({ flaws }: FlawListProps) {
                   >
                     {flaw.severity}
                   </span>
-                  <h3 className="text-sm font-semibold text-[#0F172A]">{flaw.title}</h3>
-                  <span className="rounded bg-[#F8FAFC] px-1.5 py-0.5 text-[11px] font-medium text-[#64748B] ring-1 ring-[#E2E8F0]">
+                  <h3 className="text-sm font-semibold text-emerald-950">{flaw.title}</h3>
+                  <span className="rounded bg-[#ECFDF5] px-1.5 py-0.5 text-[11px] font-medium text-[#059669] ring-1 ring-[#10B981]/25">
                     {flaw.category}
                   </span>
                 </div>
@@ -125,7 +125,11 @@ export function FlawList({ flaws }: FlawListProps) {
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => toggleOne(itemKey)}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-semibold text-[#0F172A] transition hover:border-[#059669] hover:bg-[#ECFDF5] hover:text-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]"
+                  className={`inline-flex shrink-0 items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
+                    isOpen
+                      ? "border border-[#F97316]/35 bg-[#FFF7ED] text-[#F97316] hover:bg-[#F97316] hover:text-white"
+                      : "bg-[#F97316] text-white hover:bg-[#EA580C]"
+                  }`}
                 >
                   <span>{isOpen ? "Hide details" : "Details"}</span>
                   {isOpen ? (

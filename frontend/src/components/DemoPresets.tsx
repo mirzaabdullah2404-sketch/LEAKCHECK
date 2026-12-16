@@ -63,7 +63,7 @@ export function DemoPresets({
 
   return (
     <section className="space-y-3">
-      <h2 className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+      <h2 className="text-xs font-semibold uppercase tracking-wider text-[#059669]">
         Try a sample audit
       </h2>
       <div className="grid gap-3 sm:grid-cols-3">
@@ -78,7 +78,7 @@ export function DemoPresets({
             >
               <div className="space-y-1">
                 <div className="flex items-start justify-between gap-2">
-                  <span className="text-sm font-semibold text-slate-900 group-hover:text-[#059669]">
+                  <span className="text-sm font-semibold text-emerald-950 group-hover:text-[#059669]">
                     {preset.name.split(" (")[0]}
                   </span>
                   <span className="shrink-0 rounded bg-[#FFF7ED] px-1.5 py-0.5 font-mono text-xs font-semibold tabular-nums text-[#F97316]">
@@ -95,7 +95,7 @@ export function DemoPresets({
                 <span className="font-mono tabular-nums text-[#64748B]">
                   Score {preset.report.efficiency_score}/100
                 </span>
-                <span className="inline-flex items-center gap-1 font-semibold text-[#059669]">
+                <span className="inline-flex items-center gap-1 rounded-md bg-[#F97316] px-2 py-0.5 font-semibold text-white transition group-hover:bg-[#EA580C]">
                   View
                   <ArrowRight
                     className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"

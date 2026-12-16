@@ -85,8 +85,8 @@ export function ConsultantChat({ sessionId, benchmarkRate }: ConsultantChatProps
     <aside className="flex h-[540px] flex-col rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] lg:sticky lg:top-6 lg:h-[calc(100dvh-6.5rem)]">
       {/* Header */}
       <div className="border-b border-[#E2E8F0] px-4 py-3.5">
-        <h2 className="text-sm font-bold tracking-tight text-[#0F172A]">Ask About This Report</h2>
-        <p className="mt-0.5 text-xs text-[#64748B]">
+        <h2 className="text-sm font-bold tracking-tight text-[#059669]">Ask About This Report</h2>
+        <p className="mt-0.5 text-xs text-emerald-800/75">
           Ask about these flaws or test what-if budget and conversion scenarios.
         </p>
       </div>
@@ -102,7 +102,7 @@ export function ConsultantChat({ sessionId, benchmarkRate }: ConsultantChatProps
                   key={chip}
                   type="button"
                   onClick={() => void submitQuery(chip)}
-                  className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-left text-xs font-medium text-slate-800 transition hover:border-[#059669] hover:bg-[#ECFDF5] hover:text-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]"
+                  className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-left text-xs font-medium text-emerald-950 transition hover:border-[#F97316] hover:bg-[#FFF7ED] hover:text-[#F97316] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
                 >
                   {chip}
                 </button>
@@ -229,7 +229,7 @@ export function ConsultantChat({ sessionId, benchmarkRate }: ConsultantChatProps
             type="submit"
             aria-label="Send question"
             disabled={sending || !input.trim()}
-            className="inline-flex items-center justify-center rounded-lg bg-[#059669] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#10B981] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2"
+            className="inline-flex items-center justify-center rounded-lg bg-[#F97316] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#EA580C] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
           >
             <ArrowUp className="h-4 w-4" aria-hidden="true" />
           </button>

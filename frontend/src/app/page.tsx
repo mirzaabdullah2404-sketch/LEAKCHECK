@@ -237,7 +237,7 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
             <BrandMark />
-            <span className="text-sm font-bold tracking-tight text-[#0F172A]">
+            <span className="text-sm font-bold tracking-tight text-[#059669]">
               LeakCheck <span className="font-normal text-[#64748B]">· Ad-Spend Auditor</span>
             </span>
           </div>
@@ -246,7 +246,7 @@ export default function HomePage() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 transition hover:border-[#059669] hover:bg-[#ECFDF5] hover:text-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               New Audit
@@ -261,10 +261,10 @@ export default function HomePage() {
           /* STATE 1: INPUT & SAMPLE AUDITS */
           <div className="mx-auto max-w-2xl space-y-8">
             <div className="space-y-2 text-center">
-              <h1 className="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
+              <h1 className="text-2xl font-bold tracking-tight text-[#059669] sm:text-3xl">
                 Find where your paid traffic drops off
               </h1>
-              <p className="mx-auto max-w-lg text-sm text-[#64748B]">
+              <p className="mx-auto max-w-lg text-sm text-emerald-800/80">
                 Enter your URL and ad numbers to see how much budget you&apos;re losing—and what to
                 fix first.
               </p>
@@ -272,7 +272,7 @@ export default function HomePage() {
 
             <form onSubmit={handleAuditSubmit} className="space-y-5">
               <div>
-                <label className="block text-xs font-semibold text-slate-800" htmlFor="audit-url">
+                <label className="block text-xs font-semibold text-[#059669]" htmlFor="audit-url">
                   Landing Page URL
                 </label>
                 <input
@@ -288,7 +288,7 @@ export default function HomePage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-800" htmlFor="ad-spend">
+                  <label className="block text-xs font-semibold text-[#059669]" htmlFor="ad-spend">
                     Monthly Ad Spend (USD)
                   </label>
                   <input
@@ -303,7 +303,7 @@ export default function HomePage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-800" htmlFor="industry">
+                  <label className="block text-xs font-semibold text-[#059669]" htmlFor="industry">
                     Industry
                   </label>
                   <select
@@ -320,7 +320,7 @@ export default function HomePage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-800" htmlFor="visitors">
+                  <label className="block text-xs font-semibold text-[#059669]" htmlFor="visitors">
                     Monthly Visitors
                   </label>
                   <input
@@ -335,7 +335,7 @@ export default function HomePage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-800" htmlFor="conversions">
+                  <label className="block text-xs font-semibold text-[#059669]" htmlFor="conversions">
                     Monthly Conversions
                   </label>
                   <input
@@ -464,7 +464,7 @@ export default function HomePage() {
               ) : (
                 <button
                   type="submit"
-                  className="w-full rounded-lg bg-[#059669] py-3 text-sm font-semibold text-white transition duration-150 hover:-translate-y-0.5 hover:bg-[#10B981] hover:shadow-[0_8px_20px_rgba(5,150,105,0.28)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2"
+                  className="w-full rounded-lg bg-[#F97316] py-3 text-sm font-semibold text-white transition duration-150 hover:-translate-y-0.5 hover:bg-[#EA580C] hover:shadow-[0_8px_20px_rgba(249,115,22,0.32)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
                 >
                   Audit Page
                 </button>
