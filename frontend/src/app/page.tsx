@@ -260,11 +260,11 @@ export default function HomePage() {
         {!activeAudit ? (
           /* STATE 1: INPUT & SAMPLE AUDITS */
           <div className="mx-auto max-w-2xl space-y-8">
-            <div className="rounded-2xl bg-[#059669] px-6 py-5 text-center shadow-[0_10px_28px_rgba(5,150,105,0.22)] ring-1 ring-[#10B981]/30">
-              <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <div className="space-y-2 text-center">
+              <h1 className="text-2xl font-bold tracking-tight text-[#059669] sm:text-3xl">
                 Find where your paid traffic drops off
               </h1>
-              <p className="mx-auto mt-2 max-w-lg text-sm text-[#ECFDF5]/95">
+              <p className="mx-auto max-w-lg text-sm text-emerald-800/80">
                 Enter your URL and ad numbers to see how much budget you&apos;re losing—and what to
                 fix first.
               </p>
@@ -272,7 +272,10 @@ export default function HomePage() {
 
             <form onSubmit={handleAuditSubmit} className="space-y-5">
               <div>
-                <label className="block text-xs font-semibold text-[#059669]" htmlFor="audit-url">
+                <label
+                  className="inline-block rounded-md bg-[#059669] px-2.5 py-1 text-xs font-semibold text-white shadow-xs"
+                  htmlFor="audit-url"
+                >
                   Landing Page URL
                 </label>
                 <input
@@ -288,7 +291,10 @@ export default function HomePage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-[#059669]" htmlFor="ad-spend">
+                  <label
+                    className="inline-block rounded-md bg-[#059669] px-2.5 py-1 text-xs font-semibold text-white shadow-xs"
+                    htmlFor="ad-spend"
+                  >
                     Monthly Ad Spend (USD)
                   </label>
                   <input
@@ -303,7 +309,10 @@ export default function HomePage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#059669]" htmlFor="industry">
+                  <label
+                    className="inline-block rounded-md bg-[#059669] px-2.5 py-1 text-xs font-semibold text-white shadow-xs"
+                    htmlFor="industry"
+                  >
                     Industry
                   </label>
                   <select
@@ -320,7 +329,10 @@ export default function HomePage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#059669]" htmlFor="visitors">
+                  <label
+                    className="inline-block rounded-md bg-[#059669] px-2.5 py-1 text-xs font-semibold text-white shadow-xs"
+                    htmlFor="visitors"
+                  >
                     Monthly Visitors
                   </label>
                   <input
@@ -335,7 +347,10 @@ export default function HomePage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#059669]" htmlFor="conversions">
+                  <label
+                    className="inline-block rounded-md bg-[#059669] px-2.5 py-1 text-xs font-semibold text-white shadow-xs"
+                    htmlFor="conversions"
+                  >
                     Monthly Conversions
                   </label>
                   <input
