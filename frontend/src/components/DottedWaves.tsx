@@ -53,7 +53,7 @@ function lerp(a: number, b: number, t: number): number {
 
 export function DottedWaves({
   spacing = 20,
-  size = 5.5,
+  size = 8.5,
   jump = 3.0,
   speed = 0.25,
   frequency = 0.08,
