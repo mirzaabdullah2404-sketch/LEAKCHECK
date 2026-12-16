@@ -270,7 +270,12 @@ export default function HomePage() {
               </p>
             </div>
 
-            <form onSubmit={handleAuditSubmit} className="space-y-5">
+            <div className="relative">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-x-6 -inset-y-4 -z-10 rounded-3xl bg-radial from-[#10B981]/18 via-[#FFF7ED]/35 to-transparent blur-2xl"
+              />
+              <form onSubmit={handleAuditSubmit} className="space-y-5">
               <div>
                 <label
                   className="inline-block rounded-md bg-white/80 px-2 py-0.5 text-sm font-bold tracking-tight text-[#047857] backdrop-blur-xs"
@@ -285,7 +290,7 @@ export default function HomePage() {
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
                   placeholder="https://yoursite.com/landing-page"
-                  className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white/85 px-3.5 py-2.5 font-mono text-base text-slate-900 placeholder-slate-400 backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_4px_14px_rgba(5,150,105,0.10)] focus:border-[#059669] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
+                  className="mt-1.5 w-full rounded-lg border border-[#10B981]/35 bg-white/92 px-3.5 py-2.5 font-mono text-base text-slate-900 placeholder-slate-400 shadow-[0_6px_22px_rgba(5,150,105,0.16),0_2px_6px_rgba(15,23,42,0.06)] backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_10px_28px_rgba(5,150,105,0.25),0_4px_10px_rgba(249,115,22,0.10)] focus:border-[#059669] focus:bg-white focus:shadow-[0_0_0_3px_rgba(16,185,129,0.22),0_10px_28px_rgba(5,150,105,0.25)] focus:outline-none sm:text-sm"
                 />
               </div>
 
@@ -305,7 +310,7 @@ export default function HomePage() {
                     required
                     value={adSpend}
                     onChange={(e) => setAdSpend(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white/85 px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_4px_14px_rgba(5,150,105,0.10)] focus:border-[#059669] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#10B981]/35 bg-white/92 px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 shadow-[0_6px_22px_rgba(5,150,105,0.16),0_2px_6px_rgba(15,23,42,0.06)] backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_10px_28px_rgba(5,150,105,0.25),0_4px_10px_rgba(249,115,22,0.10)] focus:border-[#059669] focus:bg-white focus:shadow-[0_0_0_3px_rgba(16,185,129,0.22),0_10px_28px_rgba(5,150,105,0.25)] focus:outline-none sm:text-sm"
                   />
                 </div>
                 <div>
@@ -319,7 +324,7 @@ export default function HomePage() {
                     id="industry"
                     value={industry}
                     onChange={(e) => setIndustry(e.target.value as IndustryCategory)}
-                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white/85 px-3 py-2 text-base text-slate-900 backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_4px_14px_rgba(5,150,105,0.10)] focus:border-[#059669] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#10B981]/35 bg-white/92 px-3 py-2 text-base text-slate-900 shadow-[0_6px_22px_rgba(5,150,105,0.16),0_2px_6px_rgba(15,23,42,0.06)] backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_10px_28px_rgba(5,150,105,0.25),0_4px_10px_rgba(249,115,22,0.10)] focus:border-[#059669] focus:bg-white focus:shadow-[0_0_0_3px_rgba(16,185,129,0.22),0_10px_28px_rgba(5,150,105,0.25)] focus:outline-none sm:text-sm"
                   >
                     {INDUSTRY_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -343,7 +348,7 @@ export default function HomePage() {
                     required
                     value={visitors}
                     onChange={(e) => setVisitors(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white/85 px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_4px_14px_rgba(5,150,105,0.10)] focus:border-[#059669] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#10B981]/35 bg-white/92 px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 shadow-[0_6px_22px_rgba(5,150,105,0.16),0_2px_6px_rgba(15,23,42,0.06)] backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_10px_28px_rgba(5,150,105,0.25),0_4px_10px_rgba(249,115,22,0.10)] focus:border-[#059669] focus:bg-white focus:shadow-[0_0_0_3px_rgba(16,185,129,0.22),0_10px_28px_rgba(5,150,105,0.25)] focus:outline-none sm:text-sm"
                   />
                 </div>
                 <div>
@@ -361,7 +366,7 @@ export default function HomePage() {
                     required
                     value={conversions}
                     onChange={(e) => setConversions(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white/85 px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_4px_14px_rgba(5,150,105,0.10)] focus:border-[#059669] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#10B981]/35 bg-white/92 px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 shadow-[0_6px_22px_rgba(5,150,105,0.16),0_2px_6px_rgba(15,23,42,0.06)] backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_10px_28px_rgba(5,150,105,0.25),0_4px_10px_rgba(249,115,22,0.10)] focus:border-[#059669] focus:bg-white focus:shadow-[0_0_0_3px_rgba(16,185,129,0.22),0_10px_28px_rgba(5,150,105,0.25)] focus:outline-none sm:text-sm"
                   />
                 </div>
               </div>
@@ -484,7 +489,8 @@ export default function HomePage() {
                   Audit Page
                 </button>
               )}
-            </form>
+              </form>
+            </div>
 
             <DemoPresets
               presets={presets}
