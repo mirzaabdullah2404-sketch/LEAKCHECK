@@ -260,11 +260,11 @@ export default function HomePage() {
         {!activeAudit ? (
           /* STATE 1: INPUT & SAMPLE AUDITS */
           <div className="mx-auto max-w-2xl space-y-8">
-            <div className="space-y-2">
+            <div className="space-y-2 text-center">
               <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                 Find where your paid traffic drops off
               </h1>
-              <p className="text-sm text-slate-600">
+              <p className="mx-auto max-w-lg text-sm text-slate-600">
                 Enter your URL and ad numbers to see how much budget you&apos;re losing—and what to
                 fix first.
               </p>
@@ -282,7 +282,7 @@ export default function HomePage() {
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
                   placeholder="https://yoursite.com/landing-page"
-                  className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white/85 px-3.5 py-2.5 font-mono text-base text-slate-900 placeholder-slate-400 backdrop-blur-sm focus:border-[#059669] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
+                  className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white/85 px-3.5 py-2.5 font-mono text-base text-slate-900 placeholder-slate-400 backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_4px_14px_rgba(5,150,105,0.10)] focus:border-[#059669] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
                 />
               </div>
 
@@ -299,7 +299,7 @@ export default function HomePage() {
                     required
                     value={adSpend}
                     onChange={(e) => setAdSpend(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white/85 px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 backdrop-blur-sm focus:border-[#059669] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white/85 px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_4px_14px_rgba(5,150,105,0.10)] focus:border-[#059669] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
                   />
                 </div>
                 <div>
@@ -310,7 +310,7 @@ export default function HomePage() {
                     id="industry"
                     value={industry}
                     onChange={(e) => setIndustry(e.target.value as IndustryCategory)}
-                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white/85 px-3 py-2 text-base text-slate-900 backdrop-blur-sm focus:border-[#059669] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white/85 px-3 py-2 text-base text-slate-900 backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_4px_14px_rgba(5,150,105,0.10)] focus:border-[#059669] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
                   >
                     {INDUSTRY_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -331,7 +331,7 @@ export default function HomePage() {
                     required
                     value={visitors}
                     onChange={(e) => setVisitors(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white/85 px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 backdrop-blur-sm focus:border-[#059669] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white/85 px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_4px_14px_rgba(5,150,105,0.10)] focus:border-[#059669] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
                   />
                 </div>
                 <div>
@@ -346,7 +346,7 @@ export default function HomePage() {
                     required
                     value={conversions}
                     onChange={(e) => setConversions(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white/85 px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 backdrop-blur-sm focus:border-[#059669] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white/85 px-3.5 py-2 font-mono text-base tabular-nums text-slate-900 backdrop-blur-sm transition duration-150 hover:border-[#059669] hover:bg-white hover:shadow-[0_4px_14px_rgba(5,150,105,0.10)] focus:border-[#059669] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/30 sm:text-sm"
                   />
                 </div>
               </div>
@@ -464,7 +464,7 @@ export default function HomePage() {
               ) : (
                 <button
                   type="submit"
-                  className="w-full rounded-lg bg-[#059669] py-3 text-sm font-semibold text-white transition hover:bg-[#10B981] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2"
+                  className="w-full rounded-lg bg-[#059669] py-3 text-sm font-semibold text-white transition duration-150 hover:-translate-y-0.5 hover:bg-[#10B981] hover:shadow-[0_8px_20px_rgba(5,150,105,0.28)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2"
                 >
                   Audit Page
                 </button>
