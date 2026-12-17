@@ -123,17 +123,16 @@ export function HeroAndAboutIntro() {
         </div>
       </div>
 
-      {/* Why This Tool Exists — Frameless Editorial Split */}
-      <div className="grid gap-4 border-y border-[#064E3B]/15 py-6 dark:border-slate-800 md:grid-cols-12 md:gap-8">
-        <div className="md:col-span-4">
-          <h2 className="text-lg font-extrabold tracking-tight text-[#064E3B] dark:text-[#34D399]">
-            Why this tool exists
-          </h2>
-          <p className="mt-1 text-xs font-semibold text-slate-800 dark:text-slate-300">
-            Analytics show the drop-off. Generic chatbots guess the reason.
-          </p>
-        </div>
-        <div className="space-y-3 text-sm font-medium leading-relaxed text-slate-900 dark:text-slate-200 md:col-span-8">
+      {/* Why This Tool Exists — Centered to Match Hero, Crisp Over Dotted Waves */}
+      <div className="relative mx-auto max-w-2xl space-y-3 py-2 text-center">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-x-8 -inset-y-4 -z-10 rounded-3xl bg-radial from-white/90 via-white/65 to-transparent blur-xl dark:from-[#060B14]/90 dark:via-[#060B14]/65"
+        />
+        <h2 className="text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-[0_2px_10px_rgba(16,185,129,0.28)] sm:text-2xl">
+          Why this tool exists
+        </h2>
+        <div className="space-y-3 text-sm font-semibold leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-100 dark:drop-shadow-none sm:text-base">
           <p>
             Most teams running paid ads know their monthly spend and conversion count, but not why
             visitors leave without buying. Analytics suites bury you in charts, and open-ended AI
