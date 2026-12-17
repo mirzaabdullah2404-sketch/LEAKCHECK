@@ -10,4 +10,4 @@
 | Task 8 | FastAPI Gateway (`main.py`) & Full Backend EGM Integration | Done |
 | Task 9 | Next.js Frontend Scaffolding & API Client | Done |
 | Task 10 | Split-Screen Dashboard & Consultant Chat UI | Done |
-| Task 11 | Live Stress Testing, Dockerfile & README | Pending |
+| Task 11 | Live Stress Testing, Dockerfile & README | Done |
