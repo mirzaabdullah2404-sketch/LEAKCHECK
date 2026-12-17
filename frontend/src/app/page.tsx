@@ -270,7 +270,7 @@ export default function HomePage() {
           <>
           <HeroAndAboutIntro />
 
-          <div id="auditor-calculator" className="mx-auto max-w-2xl scroll-mt-10 space-y-8">
+          <div id="auditor-calculator" className="pop-in pop-delay-2 mx-auto max-w-2xl scroll-mt-10 space-y-8">
             <div className="text-readability-glow space-y-1.5 text-center">
               <h2 className="text-xl font-extrabold tracking-tight text-[#064E3B] dark:text-[#34D399] sm:text-2xl">
                 Audit your landing page
@@ -517,7 +517,7 @@ export default function HomePage() {
           </>
         ) : (
           /* STATE 2: REPORT + COLLAPSIBLE AUDIT ASSISTANT */
-          <div className={`space-y-4 ${chatOpen ? "" : "mx-auto max-w-4xl"}`}>
+          <div className={`pop-in space-y-4 ${chatOpen ? "" : "mx-auto max-w-4xl"}`}>
             <div className="flex justify-end">
               <button
                 type="button"

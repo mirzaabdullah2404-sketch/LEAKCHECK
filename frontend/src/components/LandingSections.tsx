@@ -110,7 +110,7 @@ export function HeroAndAboutIntro() {
   return (
     <section className="text-readability-glow mx-auto max-w-4xl space-y-10 pb-8">
       {/* Hero */}
-      <div className="space-y-4 text-center">
+      <div className="pop-in space-y-4 text-center">
         <h1 className="text-3xl font-extrabold uppercase tracking-tight text-[#F97316] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:drop-shadow-[0_2px_10px_rgba(249,115,22,0.35)] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
           Stop Guessing Why Your Paid Traffic Isn&apos;t Converting.
         </h1>
@@ -143,7 +143,7 @@ export function HeroAndAboutIntro() {
       </div>
 
       {/* Why This Tool Exists — Completely Frameless, Centered */}
-      <div id="why-this-tool" className="mx-auto max-w-2xl scroll-mt-10 space-y-3 py-2 text-center">
+      <div id="why-this-tool" className="pop-in pop-delay-1 mx-auto max-w-2xl scroll-mt-10 space-y-3 py-2 text-center">
         <h2 className="text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl">
           Why this tool exists
         </h2>
@@ -168,7 +168,7 @@ export function BelowCalculatorSections() {
   return (
     <div className="text-readability-glow space-y-16 pt-12">
       {/* HOW IT WORKS — Frameless Numbered List */}
-      <section id="how-it-works" aria-labelledby="how-it-works-heading" className="scroll-mt-10 space-y-5">
+      <section id="how-it-works" aria-labelledby="how-it-works-heading" className="pop-in scroll-mt-10 space-y-5">
         <h2
           id="how-it-works-heading"
           className="text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
@@ -180,7 +180,7 @@ export function BelowCalculatorSections() {
           {HOW_IT_WORKS.map((item) => (
             <li
               key={item.step}
-              className="grid gap-2 sm:grid-cols-12 sm:gap-6"
+              className="pop-hover grid gap-2 sm:grid-cols-12 sm:gap-6"
             >
               <div className="flex items-baseline gap-3 sm:col-span-4">
                 <span className="font-mono text-sm font-extrabold text-[#F97316]">
@@ -199,7 +199,7 @@ export function BelowCalculatorSections() {
       </section>
 
       {/* CORE PRINCIPLES — Frameless 2x2 Typographic Grid */}
-      <section id="core-principles" aria-labelledby="core-principles-heading" className="scroll-mt-10 space-y-6">
+      <section id="core-principles" aria-labelledby="core-principles-heading" className="pop-in pop-delay-1 scroll-mt-10 space-y-6">
         <h2
           id="core-principles-heading"
           className="text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
@@ -209,7 +209,7 @@ export function BelowCalculatorSections() {
 
         <div className="grid gap-6 sm:grid-cols-2">
           {CORE_PRINCIPLES.map((principle) => (
-            <div key={principle.title}>
+            <div key={principle.title} className="pop-hover">
               <h3 className="text-sm font-extrabold text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-emerald-200 dark:drop-shadow-none">
                 {principle.title}
               </h3>
@@ -222,7 +222,7 @@ export function BelowCalculatorSections() {
       </section>
 
       {/* CASE STUDIES — Frameless Rows */}
-      <section id="case-studies" aria-labelledby="case-studies-heading" className="scroll-mt-10 space-y-5">
+      <section id="case-studies" aria-labelledby="case-studies-heading" className="pop-in pop-delay-2 scroll-mt-10 space-y-5">
         <h2
           id="case-studies-heading"
           className="text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
@@ -234,7 +234,7 @@ export function BelowCalculatorSections() {
           {CASE_STUDIES.map((cs) => (
             <article
               key={cs.client}
-              className="grid gap-3 sm:grid-cols-12 sm:items-center sm:gap-6"
+              className="pop-hover grid gap-3 sm:grid-cols-12 sm:items-center sm:gap-6"
             >
               <div className="sm:col-span-4">
                 <div className="text-sm font-extrabold text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-emerald-200 dark:drop-shadow-none">
@@ -263,7 +263,7 @@ export function BelowCalculatorSections() {
       </section>
 
       {/* ENGINEERING PORTFOLIO & TECH STACK — Frameless Ledger */}
-      <section id="tech-stack" aria-labelledby="portfolio-heading" className="scroll-mt-10 space-y-5">
+      <section id="tech-stack" aria-labelledby="portfolio-heading" className="pop-in pop-delay-3 scroll-mt-10 space-y-5">
         <div className="mx-auto max-w-2xl space-y-2 text-center">
           <h2
             id="portfolio-heading"

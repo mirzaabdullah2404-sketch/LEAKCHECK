@@ -92,8 +92,8 @@ export function ConsultantChat({
     <aside
       className={
         isOpen
-          ? "flex h-[540px] flex-col rounded-xl border-2 border-[#059669] bg-white/95 shadow-[0_12px_32px_rgba(5,150,105,0.16),0_4px_12px_rgba(15,23,42,0.06)] backdrop-blur-sm dark:border-[#10B981] dark:bg-slate-900/95 dark:shadow-[0_14px_34px_rgba(0,0,0,0.55)] lg:sticky lg:top-6 lg:h-[calc(100dvh-6.5rem)]"
-          : "overflow-hidden rounded-xl border-2 border-[#059669] bg-gradient-to-r from-[#ECFDF5] via-white to-[#FFF7ED]/80 shadow-[0_10px_28px_rgba(5,150,105,0.18),0_4px_10px_rgba(15,23,42,0.06)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(5,150,105,0.24),0_6px_14px_rgba(249,115,22,0.12)] dark:border-[#10B981] dark:from-emerald-950/90 dark:via-slate-900/95 dark:to-orange-950/50 dark:shadow-[0_12px_30px_rgba(0,0,0,0.55)]"
+          ? "pop-in flex h-[540px] flex-col rounded-xl border-2 border-[#059669] bg-white/95 shadow-[0_12px_32px_rgba(5,150,105,0.16),0_4px_12px_rgba(15,23,42,0.06)] backdrop-blur-sm dark:border-[#10B981] dark:bg-slate-900/95 dark:shadow-[0_14px_34px_rgba(0,0,0,0.55)] lg:sticky lg:top-6 lg:h-[calc(100dvh-6.5rem)]"
+          : "pop-in pop-delay-2 pop-hover overflow-hidden rounded-xl border-2 border-[#059669] bg-gradient-to-r from-[#ECFDF5] via-white to-[#FFF7ED]/80 shadow-[0_10px_28px_rgba(5,150,105,0.18),0_4px_10px_rgba(15,23,42,0.06)] hover:shadow-[0_14px_34px_rgba(5,150,105,0.24),0_6px_14px_rgba(249,115,22,0.12)] dark:border-[#10B981] dark:from-emerald-950/90 dark:via-slate-900/95 dark:to-orange-950/50 dark:shadow-[0_12px_30px_rgba(0,0,0,0.55)]"
       }
     >
       {/* Collapsible Header */}

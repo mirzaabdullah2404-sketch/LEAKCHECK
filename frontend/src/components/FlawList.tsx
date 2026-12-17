@@ -48,7 +48,7 @@ export function FlawList({ flaws }: FlawListProps) {
   );
 
   return (
-    <section className="space-y-3">
+    <section className="pop-in pop-delay-1 space-y-3">
       <div className="text-readability-glow flex items-center gap-2">
         <h2 className="text-sm font-bold tracking-tight text-[#064E3B] dark:text-[#34D399]">
           Issues to Fix ({sorted.length})
