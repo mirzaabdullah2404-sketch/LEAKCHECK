@@ -18,7 +18,7 @@ import { ConsultantChat } from "@/components/ConsultantChat";
 import { DemoPresets } from "@/components/DemoPresets";
 import { DottedWaves } from "@/components/DottedWaves";
 import { FlawList } from "@/components/FlawList";
-import { LandingSections } from "@/components/LandingSections";
+import { BelowCalculatorSections, HeroAndAboutIntro } from "@/components/LandingSections";
 import { MetricsCard } from "@/components/MetricsCard";
 import { fetchPresets, runAudit } from "@/lib/api";
 import {
@@ -266,14 +266,16 @@ export default function HomePage() {
       {/* Main */}
       <main className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6">
         {!activeAudit ? (
-          /* STATE 1: INPUT, SAMPLE AUDITS, CASE STUDIES & ABOUT US */
+          /* STATE 1: ABOUT/HERO -> CALCULATOR & SAMPLE AUDITS -> HOW IT WORKS, CASE STUDIES & STACK */
           <>
-          <div className="mx-auto max-w-2xl space-y-8">
-            <div className="space-y-2.5 text-center">
-              <h1 className="text-3xl font-extrabold uppercase tracking-tight text-[#F97316] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:drop-shadow-[0_2px_10px_rgba(249,115,22,0.35)] sm:text-4xl">
-                Find where your paid traffic drops off
-              </h1>
-              <p className="mx-auto max-w-lg text-sm font-medium text-emerald-900/85 dark:text-emerald-200/85 sm:text-base">
+          <HeroAndAboutIntro />
+
+          <div id="auditor-calculator" className="mx-auto max-w-2xl scroll-mt-10 space-y-8">
+            <div className="space-y-1.5 text-center">
+              <h2 className="text-xl font-extrabold uppercase tracking-tight text-[#047857] dark:text-[#34D399] sm:text-2xl">
+                Audit Your Landing Page
+              </h2>
+              <p className="mx-auto max-w-lg text-xs font-medium text-emerald-900/80 dark:text-emerald-200/80 sm:text-sm">
                 Enter your URL and ad numbers to see how much budget you&apos;re losing—and what to
                 fix first.
               </p>
@@ -510,7 +512,7 @@ export default function HomePage() {
             />
           </div>
           <div className="mx-auto mt-10 max-w-5xl">
-            <LandingSections />
+            <BelowCalculatorSections />
           </div>
           </>
         ) : (
