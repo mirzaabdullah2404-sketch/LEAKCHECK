@@ -50,10 +50,10 @@ export function FlawList({ flaws }: FlawListProps) {
   return (
     <section className="space-y-3">
       <div className="flex items-center gap-2">
-        <h2 className="inline-block rounded-md bg-white/80 px-2 py-0.5 text-sm font-bold tracking-tight text-[#059669] backdrop-blur-xs dark:bg-slate-900/80 dark:text-[#34D399]">
+        <h2 className="inline-block rounded-md bg-white/85 px-2 py-0.5 text-sm font-bold tracking-tight text-[#064E3B] backdrop-blur-xs dark:bg-slate-900/80 dark:text-[#34D399]">
           Issues to Fix ({sorted.length})
         </h2>
-        <span className="text-xs text-[#64748B] dark:text-slate-400">· High to Low</span>
+        <span className="text-xs font-medium text-slate-700 dark:text-slate-400">· High to Low</span>
       </div>
 
       <div className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white/95 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/92 dark:shadow-[0_12px_30px_rgba(0,0,0,0.45)]">
@@ -83,7 +83,7 @@ export function FlawList({ flaws }: FlawListProps) {
                     </div>
 
                     {!expanded ? (
-                      <p className="text-xs leading-snug text-[#64748B] dark:text-slate-400">
+                      <p className="text-xs leading-snug text-slate-700 dark:text-slate-400">
                         {firstSentence(flaw.recommended_fix)}
                       </p>
                     ) : (

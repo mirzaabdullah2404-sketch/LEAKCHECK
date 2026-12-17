@@ -272,10 +272,10 @@ export default function HomePage() {
 
           <div id="auditor-calculator" className="mx-auto max-w-2xl scroll-mt-10 space-y-8">
             <div className="space-y-1.5 text-center">
-              <h2 className="text-xl font-extrabold tracking-tight text-[#047857] dark:text-[#34D399] sm:text-2xl">
+              <h2 className="text-xl font-extrabold tracking-tight text-[#064E3B] dark:text-[#34D399] sm:text-2xl">
                 Audit your landing page
               </h2>
-              <p className="mx-auto max-w-lg text-xs font-medium text-emerald-900/80 dark:text-emerald-200/80 sm:text-sm">
+              <p className="mx-auto max-w-lg text-xs font-semibold text-slate-800 dark:text-emerald-200/80 sm:text-sm">
                 Enter your URL and monthly ad numbers to calculate your leak and see what to fix
                 first.
               </p>
@@ -289,7 +289,7 @@ export default function HomePage() {
               <form onSubmit={handleAuditSubmit} className="space-y-5">
               <div>
                 <label
-                  className="inline-block rounded-md bg-white/80 px-2 py-0.5 text-sm font-bold tracking-tight text-[#047857] backdrop-blur-xs dark:bg-slate-900/80 dark:text-[#34D399]"
+                  className="inline-block rounded-md bg-white/85 px-2 py-0.5 text-sm font-bold tracking-tight text-[#064E3B] backdrop-blur-xs dark:bg-slate-900/80 dark:text-[#34D399]"
                   htmlFor="audit-url"
                 >
                   Landing Page URL
@@ -308,7 +308,7 @@ export default function HomePage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
-                    className="inline-block rounded-md bg-white/80 px-2 py-0.5 text-sm font-bold tracking-tight text-[#047857] backdrop-blur-xs dark:bg-slate-900/80 dark:text-[#34D399]"
+                    className="inline-block rounded-md bg-white/85 px-2 py-0.5 text-sm font-bold tracking-tight text-[#064E3B] backdrop-blur-xs dark:bg-slate-900/80 dark:text-[#34D399]"
                     htmlFor="ad-spend"
                   >
                     Monthly Ad Spend (USD)
@@ -326,7 +326,7 @@ export default function HomePage() {
                 </div>
                 <div>
                   <label
-                    className="inline-block rounded-md bg-white/80 px-2 py-0.5 text-sm font-bold tracking-tight text-[#047857] backdrop-blur-xs dark:bg-slate-900/80 dark:text-[#34D399]"
+                    className="inline-block rounded-md bg-white/85 px-2 py-0.5 text-sm font-bold tracking-tight text-[#064E3B] backdrop-blur-xs dark:bg-slate-900/80 dark:text-[#34D399]"
                     htmlFor="industry"
                   >
                     Industry
@@ -346,7 +346,7 @@ export default function HomePage() {
                 </div>
                 <div>
                   <label
-                    className="inline-block rounded-md bg-white/80 px-2 py-0.5 text-sm font-bold tracking-tight text-[#047857] backdrop-blur-xs dark:bg-slate-900/80 dark:text-[#34D399]"
+                    className="inline-block rounded-md bg-white/85 px-2 py-0.5 text-sm font-bold tracking-tight text-[#064E3B] backdrop-blur-xs dark:bg-slate-900/80 dark:text-[#34D399]"
                     htmlFor="visitors"
                   >
                     Monthly Visitors
@@ -364,7 +364,7 @@ export default function HomePage() {
                 </div>
                 <div>
                   <label
-                    className="inline-block rounded-md bg-white/80 px-2 py-0.5 text-sm font-bold tracking-tight text-[#047857] backdrop-blur-xs dark:bg-slate-900/80 dark:text-[#34D399]"
+                    className="inline-block rounded-md bg-white/85 px-2 py-0.5 text-sm font-bold tracking-tight text-[#064E3B] backdrop-blur-xs dark:bg-slate-900/80 dark:text-[#34D399]"
                     htmlFor="conversions"
                   >
                     Monthly Conversions

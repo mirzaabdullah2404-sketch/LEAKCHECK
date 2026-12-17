@@ -55,7 +55,7 @@ export function MetricsCard({ report }: MetricsCardProps) {
             target="_blank"
             rel="noopener noreferrer"
             title={report.url}
-            className="inline-flex max-w-full items-center gap-1.5 font-mono text-sm font-semibold text-[#059669] hover:text-[#047857] hover:underline dark:text-[#34D399] dark:hover:text-[#10B981]"
+            className="inline-flex max-w-full items-center gap-1.5 font-mono text-sm font-bold text-[#064E3B] hover:text-[#047857] hover:underline dark:text-[#34D399] dark:hover:text-[#10B981]"
           >
             <span className="truncate">{report.url}</span>
             <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -121,13 +121,13 @@ export function MetricsCard({ report }: MetricsCardProps) {
 
       {/* Scannable Bullet Takeaways */}
       <div className="border-t border-[#E2E8F0] px-5 py-4 dark:border-slate-800">
-        <div className="text-xs font-semibold uppercase tracking-wider text-[#059669] dark:text-[#34D399]">
+        <div className="text-xs font-bold uppercase tracking-wider text-[#064E3B] dark:text-[#34D399]">
           Key Takeaways
         </div>
 
         <ul className="mt-2.5 space-y-2">
           {summaryBullets.map((bullet, idx) => (
-            <li key={idx} className="flex items-start gap-2.5 text-sm leading-snug text-emerald-950 dark:text-emerald-100">
+            <li key={idx} className="flex items-start gap-2.5 text-sm font-medium leading-snug text-slate-900 dark:text-emerald-100">
               <span
                 aria-hidden="true"
                 className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#059669] dark:bg-[#10B981]"

@@ -63,7 +63,7 @@ export function DemoPresets({
 
   return (
     <section className="space-y-3">
-      <h2 className="inline-block rounded-md bg-white/80 px-2.5 py-1 text-sm font-bold uppercase tracking-wider text-[#047857] backdrop-blur-xs dark:bg-slate-900/80 dark:text-[#34D399]">
+      <h2 className="inline-block rounded-md bg-white/85 px-2.5 py-1 text-sm font-bold uppercase tracking-wider text-[#064E3B] backdrop-blur-xs dark:bg-slate-900/80 dark:text-[#34D399]">
         Try a sample audit
       </h2>
       <div className="grid gap-3 sm:grid-cols-3">
@@ -85,14 +85,14 @@ export function DemoPresets({
                     -{formatCurrency(fm.estimated_monthly_leak, { wholeWhenLarge: true })}/mo
                   </span>
                 </div>
-                <p className="text-xs text-[#64748B] dark:text-slate-400">
+                <p className="text-xs font-medium text-slate-700 dark:text-slate-400">
                   {formatIndustryLabel(preset.industry)} · {fm.conversion_rate}% vs{" "}
                   {fm.benchmark_rate}% target
                 </p>
               </div>
 
               <div className="mt-4 flex items-center justify-between border-t border-[#E2E8F0] pt-2.5 text-xs dark:border-slate-800">
-                <span className="font-mono tabular-nums text-[#64748B] dark:text-slate-400">
+                <span className="font-mono font-medium tabular-nums text-slate-700 dark:text-slate-400">
                   Score {preset.report.efficiency_score}/100
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-md bg-[#F97316] px-2 py-0.5 font-semibold text-white transition group-hover:bg-[#EA580C]">
