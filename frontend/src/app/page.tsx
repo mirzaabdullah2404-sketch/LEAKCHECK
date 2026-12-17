@@ -272,12 +272,12 @@ export default function HomePage() {
 
           <div id="auditor-calculator" className="mx-auto max-w-2xl scroll-mt-10 space-y-8">
             <div className="space-y-1.5 text-center">
-              <h2 className="text-xl font-extrabold uppercase tracking-tight text-[#047857] dark:text-[#34D399] sm:text-2xl">
-                Audit Your Landing Page
+              <h2 className="text-xl font-extrabold tracking-tight text-[#047857] dark:text-[#34D399] sm:text-2xl">
+                Audit your landing page
               </h2>
               <p className="mx-auto max-w-lg text-xs font-medium text-emerald-900/80 dark:text-emerald-200/80 sm:text-sm">
-                Enter your URL and ad numbers to see how much budget you&apos;re losing—and what to
-                fix first.
+                Enter your URL and monthly ad numbers to calculate your leak and see what to fix
+                first.
               </p>
             </div>
 

@@ -1,16 +1,6 @@
 "use client";
 
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Calculator,
-  Cpu,
-  Eye,
-  Lock,
-  MessageSquareCheck,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import { ArrowDown } from "lucide-react";
 
 const CASE_STUDIES = [
   {
@@ -19,7 +9,7 @@ const CASE_STUDIES = [
     beforeCvr: "1.4%",
     afterCvr: "3.6%",
     saved: "$5,100/mo",
-    topFix: "Moved primary trial CTA above the fold and cut signup form from 9 fields to 3.",
+    topFix: "Moved the primary trial CTA above the fold and cut the signup form from 9 fields to 3.",
   },
   {
     industry: "E-Commerce",
@@ -28,7 +18,7 @@ const CASE_STUDIES = [
     afterCvr: "2.7%",
     saved: "$6,400/mo",
     topFix:
-      "Compressed hero media from 4.8s to 1.3s and surfaced shipping & return guarantees near Add to Cart.",
+      "Cut hero media load time from 4.8s to 1.3s and placed shipping and return terms beside Add to Cart.",
   },
   {
     industry: "B2B Agency",
@@ -37,128 +27,122 @@ const CASE_STUDIES = [
     afterCvr: "4.1%",
     saved: "$3,090/mo",
     topFix:
-      "Replaced passive portfolio headline with outcome-driven offer and added attributed client proof.",
+      "Replaced a passive portfolio headline with a clear service offer and added attributed client quotes.",
   },
 ];
 
 const HOW_IT_WORKS = [
   {
-    step: "01",
-    title: "Input Your Funnel Data",
+    step: "1",
+    title: "Enter your funnel numbers",
     description:
-      "Enter your landing page URL alongside your monthly ad spend, visitor count, total conversions, and website type. No ad-account logins or complex integrations required.",
+      "Provide your landing page URL, monthly ad spend, visitor count, total conversions, and industry. No ad-account logins or integrations required.",
   },
   {
-    step: "02",
-    title: "Automated Visual & Structural Inspection",
+    step: "2",
+    title: "Capture the live page",
     description:
-      "A resilient, multi-tier scraping pipeline visits your live page, clears distracting popups, measures load performance, extracts semantic copy, and captures a visual screenshot—automatically falling back if anti-bot walls get in the way.",
+      "A 3-tier scraper visits your URL, dismisses cookie popups, measures load time, prunes the DOM copy, and captures a desktop screenshot. If a site blocks headless browsers, it falls back automatically.",
   },
   {
-    step: "03",
-    title: "Deterministic Financial Diagnosis",
+    step: "3",
+    title: "Compute the funnel math in Python",
     description:
-      "Pure code calculates your exact Cost Per Acquisition (CPA), conversion rate, benchmark gap, and estimated monthly leak—ensuring every number is mathematically accurate rather than AI-estimated.",
+      "Pure Python calculates your Cost Per Acquisition, conversion rate, industry benchmark gap, and monthly ad-spend leak. The AI never invents financial figures.",
   },
   {
-    step: "04",
-    title: "Evidence-Backed Audit Report",
+    step: "4",
+    title: "Audit the page against the numbers",
     description:
-      "A multimodal AI model inspects your page screenshot and copy side-by-side to flag high-, medium-, and low-impact conversion killers, tying every critique directly to visible elements on your site.",
+      "A multimodal model inspects the screenshot and pruned copy side by side. Every high, medium, and low issue cites visible layout elements or exact text from the page.",
   },
   {
-    step: "05",
-    title: "Closed-Book Query Consultant",
+    step: "5",
+    title: "Interrogate the report",
     description:
-      "Ask follow-up questions or test \"what-if\" conversion scenarios in an interactive chat. The consultant is strictly bound to your generated Audit Report and uses a deterministic simulation tool for math—no invented fluff, no generic outside advice.",
+      "Use the closed-book chat to ask follow-up questions or run what-if ROI scenarios. The consultant reads only your active report and calls a deterministic math tool for projections.",
   },
 ];
 
 const CORE_PRINCIPLES = [
   {
-    icon: Calculator,
-    title: "Math First, AI Second",
+    title: "Math first, AI second",
     description:
-      "LLMs excel at spotting UX and copywriting friction, not doing arithmetic. Every financial metric and ROI projection is computed deterministically in code.",
+      "Language models spot UX and copy friction well, but fail at arithmetic. Every financial metric and ROI projection runs in pure Python.",
   },
   {
-    icon: Eye,
-    title: "Evidence Over Opinions",
+    title: "Evidence over opinions",
     description:
-      "Every flagged flaw points directly to quoted copy or visible layout elements captured from your live page.",
+      "Each flagged flaw points to quoted copy or a visible UI element captured from your live page.",
   },
   {
-    icon: ShieldCheck,
-    title: "Closed-Book Grounding",
+    title: "Closed-book grounding",
     description:
-      "The Query Consultant answers strictly from your audit report. If data isn't in the report, it tells you plainly instead of hallucinating.",
+      "The consultant answers strictly from your audit report. When a question falls outside the report, it refuses instead of guessing.",
   },
   {
-    icon: Lock,
-    title: "Privacy & Simplicity",
+    title: "No accounts, no site access",
     description:
-      "No user accounts, no tracking pixels, and no direct access to your CMS or ad platforms. You stay in complete control of your site and data.",
+      "LeakCheck requires no logins, tracking pixels, CMS access, or ad-platform OAuth. Your site stays untouched.",
   },
 ];
 
 const TECH_STACK = [
-  { label: "Frontend", value: "Next.js & Tailwind CSS" },
+  { label: "Frontend", value: "Next.js, TypeScript, Tailwind CSS" },
   {
-    label: "Backend & AI Pipeline",
-    value: "Python, FastAPI, Pydantic v2, Google GenAI (Gemini 2.5 Flash)",
+    label: "Backend & AI",
+    value: "Python, FastAPI, Pydantic v2, Google GenAI (Gemini 3.5 Flash Lite + Decision 2)",
   },
-  { label: "Ingestion & Optimization", value: "Playwright, HTTPX, BeautifulSoup4, Pillow" },
-  { label: "Deployment", value: "Vercel (Frontend) & Hugging Face Spaces Docker (Backend)" },
+  { label: "Scraping & Media", value: "Playwright, Jina Reader, HTTPX, BeautifulSoup4, Pillow" },
+  { label: "Deployment", value: "Vercel (Frontend) and Hugging Face Spaces Docker (Backend)" },
 ];
 
 export function HeroAndAboutIntro() {
   return (
-    <section className="mx-auto max-w-4xl space-y-8 pb-6">
-      {/* Hero Section */}
+    <section className="mx-auto max-w-4xl space-y-10 pb-8">
+      {/* Hero */}
       <div className="space-y-4 text-center">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#059669]/30 bg-white/85 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#047857] shadow-xs backdrop-blur-xs dark:border-[#10B981]/40 dark:bg-slate-900/85 dark:text-[#34D399]">
-          <Sparkles className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
-          About This Tool
-        </span>
-
-        <h1 className="text-3xl font-extrabold uppercase tracking-tight text-[#F97316] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:drop-shadow-[0_2px_10px_rgba(249,115,22,0.35)] sm:text-4xl lg:text-[2.6rem] lg:leading-[1.15]">
+        <h1 className="text-3xl font-extrabold uppercase tracking-tight text-[#F97316] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:drop-shadow-[0_2px_10px_rgba(249,115,22,0.35)] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
           Stop Guessing Why Your Paid Traffic Isn&apos;t Converting.
         </h1>
 
         <p className="mx-auto max-w-2xl text-sm font-medium leading-relaxed text-emerald-950/85 dark:text-emerald-100/85 sm:text-base">
-          An AI-powered conversion and ad-spend auditor that combines exact funnel math with live
-          visual webpage analysis—giving you evidence-backed diagnostics and a strictly grounded
-          consultant to answer your questions.
+          An AI conversion and ad-spend auditor that pairs exact funnel math with live visual page
+          inspection. Get evidence-backed diagnostics and a closed-book consultant grounded strictly
+          in your report.
         </p>
 
         <div className="pt-1">
           <a
             href="#auditor-calculator"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-5 py-2.5 text-xs font-bold text-white shadow-[0_8px_20px_rgba(249,115,22,0.32)] transition hover:-translate-y-0.5 hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-5 py-2.5 text-xs font-bold text-white shadow-[0_8px_20px_rgba(249,115,22,0.30)] transition hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
           >
-            Run Free Audit Below
+            Audit a landing page
             <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
       </div>
 
-      {/* Why This Tool Exists */}
-      <div className="rounded-2xl border border-[#10B981]/30 bg-white/92 p-6 shadow-[0_10px_28px_rgba(15,23,42,0.10)] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/90 dark:shadow-[0_14px_34px_rgba(0,0,0,0.48)] sm:p-7">
-        <h2 className="text-base font-extrabold tracking-tight text-[#047857] dark:text-[#34D399]">
-          Why This Tool Exists
-        </h2>
-        <div className="mt-2.5 space-y-3 text-sm leading-relaxed text-[#0F172A] dark:text-slate-300">
+      {/* Why This Tool Exists — Editorial Split */}
+      <div className="grid gap-4 rounded-xl border border-[#E2E8F0] bg-white/92 p-6 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/90 dark:shadow-[0_12px_30px_rgba(0,0,0,0.45)] md:grid-cols-12 md:gap-8 sm:p-7">
+        <div className="md:col-span-4">
+          <h2 className="text-lg font-extrabold tracking-tight text-[#047857] dark:text-[#34D399]">
+            Why this tool exists
+          </h2>
+          <p className="mt-1 text-xs text-[#64748B] dark:text-slate-400">
+            Analytics show the drop-off. Generic chatbots guess the reason.
+          </p>
+        </div>
+        <div className="space-y-3 text-sm leading-relaxed text-[#0F172A] dark:text-slate-300 md:col-span-8">
           <p>
-            Most businesses running paid ads know how much they spend and how many sales they
-            get—but not why visitors leave without converting. Traditional analytics tools bury you
-            in charts, while generic AI chatbots guess at answers without seeing your actual page or
-            running real math.
+            Most teams running paid ads know their monthly spend and conversion count, but not why
+            visitors leave without buying. Analytics suites bury you in charts, and open-ended AI
+            chatbots invent advice without seeing your page or running real math.
           </p>
           <p>
-            This project bridges that gap. By inspecting both your financial funnel numbers and your
-            live landing page experience together, it pinpoints the exact friction points costing
-            you conversions—and puts every finding into a clean, prioritized report you can actually
-            interrogate.
+            LeakCheck inspects your funnel numbers and your live landing page together. It flags
+            the friction points costing you conversions and puts every finding in a prioritized
+            report you can interrogate.
           </p>
         </div>
       </div>
@@ -168,132 +152,99 @@ export function HeroAndAboutIntro() {
 
 export function BelowCalculatorSections() {
   return (
-    <div className="space-y-14 pt-8">
-      {/* HOW IT WORKS (5 STEPS) */}
-      <section aria-labelledby="how-it-works-heading" className="space-y-5">
-        <div className="space-y-1.5 text-center">
-          <span className="inline-block rounded-full border border-[#059669]/30 bg-[#ECFDF5] px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#059669] dark:bg-[#10B981]/15 dark:text-[#34D399]">
-            How It Works
-          </span>
-          <h2
-            id="how-it-works-heading"
-            className="text-2xl font-extrabold tracking-tight text-[#047857] dark:text-[#34D399]"
-          >
-            From Live URL to Evidence-Backed ROI Diagnosis
-          </h2>
-        </div>
+    <div className="space-y-16 pt-10">
+      {/* HOW IT WORKS — Numbered Sequence List */}
+      <section
+        aria-labelledby="how-it-works-heading"
+        className="rounded-xl border border-[#E2E8F0] bg-white/95 p-6 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/92 dark:shadow-[0_12px_30px_rgba(0,0,0,0.45)] sm:p-8"
+      >
+        <h2
+          id="how-it-works-heading"
+          className="text-xl font-extrabold tracking-tight text-[#047857] dark:text-[#34D399]"
+        >
+          How it works
+        </h2>
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-5 divide-y divide-[#E2E8F0] dark:divide-slate-800">
           {HOW_IT_WORKS.map((item) => (
-            <div
+            <li
               key={item.step}
-              className="rounded-xl border border-[#E2E8F0] bg-white/95 p-5 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/92 dark:shadow-[0_12px_28px_rgba(0,0,0,0.45)]"
+              className="grid gap-2 py-4 first:pt-0 last:pb-0 sm:grid-cols-12 sm:gap-6"
             >
-              <div className="flex items-center gap-2.5">
-                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F97316] font-mono text-xs font-bold text-white">
-                  {item.step}
-                </span>
+              <div className="flex items-baseline gap-3 sm:col-span-4">
+                <span className="font-mono text-sm font-bold text-[#F97316]">{item.step}.</span>
                 <h3 className="text-sm font-bold text-emerald-950 dark:text-emerald-100">
                   {item.title}
                 </h3>
               </div>
-              <p className="mt-2.5 text-xs leading-relaxed text-[#64748B] dark:text-slate-300">
+              <p className="text-xs leading-relaxed text-[#64748B] dark:text-slate-300 sm:col-span-8">
                 {item.description}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* CORE PRINCIPLES — Clean Left-Rule Grid */}
+      <section aria-labelledby="core-principles-heading" className="space-y-4">
+        <h2
+          id="core-principles-heading"
+          className="inline-block rounded-md bg-white/85 px-2.5 py-1 text-xl font-extrabold tracking-tight text-[#047857] backdrop-blur-xs dark:bg-slate-900/85 dark:text-[#34D399]"
+        >
+          Core principles
+        </h2>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          {CORE_PRINCIPLES.map((principle) => (
+            <div
+              key={principle.title}
+              className="border-l-4 border-l-[#059669] rounded-r-xl border border-[#E2E8F0] bg-white/95 px-5 py-4 shadow-[0_6px_18px_rgba(15,23,42,0.06)] backdrop-blur-sm dark:border-slate-800 dark:border-l-[#10B981] dark:bg-slate-900/92 dark:shadow-[0_10px_24px_rgba(0,0,0,0.4)]"
+            >
+              <h3 className="text-sm font-bold text-emerald-950 dark:text-emerald-100">
+                {principle.title}
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#64748B] dark:text-slate-300">
+                {principle.description}
               </p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* CORE PRINCIPLES */}
-      <section aria-labelledby="core-principles-heading" className="space-y-5">
-        <div className="space-y-1.5 text-center">
-          <span className="inline-block rounded-full border border-[#F97316]/30 bg-[#FFF7ED] px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#F97316] dark:bg-[#F97316]/15">
-            Core Principles
-          </span>
-          <h2
-            id="core-principles-heading"
-            className="text-2xl font-extrabold tracking-tight text-[#047857] dark:text-[#34D399]"
-          >
-            Deterministic Rigor, Zero Hallucinated Advice
-          </h2>
-        </div>
+      {/* CASE STUDIES — Compact Results Table/Rows */}
+      <section aria-labelledby="case-studies-heading" className="space-y-4">
+        <h2
+          id="case-studies-heading"
+          className="inline-block rounded-md bg-white/85 px-2.5 py-1 text-xl font-extrabold tracking-tight text-[#047857] backdrop-blur-xs dark:bg-slate-900/85 dark:text-[#34D399]"
+        >
+          Sample audit outcomes
+        </h2>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          {CORE_PRINCIPLES.map((principle) => {
-            const Icon = principle.icon;
-            return (
-              <div
-                key={principle.title}
-                className="flex items-start gap-3.5 rounded-xl border border-[#E2E8F0] bg-white/95 p-5 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/92 dark:shadow-[0_12px_28px_rgba(0,0,0,0.45)]"
-              >
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#059669] text-white shadow-[0_4px_12px_rgba(5,150,105,0.28)]">
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <div>
-                  <h3 className="text-sm font-bold text-emerald-950 dark:text-emerald-100">
-                    {principle.title}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#64748B] dark:text-slate-300">
-                    {principle.description}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* CASE STUDIES SECTION */}
-      <section aria-labelledby="case-studies-heading" className="space-y-5">
-        <div className="space-y-1.5 text-center">
-          <span className="inline-block rounded-full border border-[#F97316]/30 bg-[#FFF7ED] px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#F97316] dark:bg-[#F97316]/15">
-            Case Studies
-          </span>
-          <h2
-            id="case-studies-heading"
-            className="text-2xl font-extrabold tracking-tight text-[#047857] dark:text-[#34D399]"
-          >
-            Real Ad-Spend Leaks Pinpointed &amp; Fixed
-          </h2>
-          <p className="mx-auto max-w-xl text-sm text-emerald-900/80 dark:text-emerald-200/80">
-            How teams turned underperforming paid landing pages into benchmark-beating funnels.
-          </p>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="divide-y divide-[#E2E8F0] overflow-hidden rounded-xl border border-[#E2E8F0] bg-white/95 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900/92 dark:shadow-[0_12px_30px_rgba(0,0,0,0.45)]">
           {CASE_STUDIES.map((cs) => (
             <article
               key={cs.client}
-              className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white/95 p-5 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-[#059669] dark:border-slate-800 dark:bg-slate-900/92 dark:shadow-[0_12px_30px_rgba(0,0,0,0.45)] dark:hover:border-[#10B981]"
+              className="grid gap-3 p-5 sm:grid-cols-12 sm:items-center sm:gap-6"
             >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="rounded bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-semibold text-[#059669] ring-1 ring-[#10B981]/25 dark:bg-[#10B981]/15 dark:text-[#34D399]">
-                    {cs.industry}
-                  </span>
-                  <span className="inline-flex items-center gap-0.5 rounded bg-[#FFF7ED] px-2 py-0.5 font-mono text-xs font-bold tabular-nums text-[#F97316] dark:bg-[#F97316]/15">
-                    {cs.saved} saved
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                </div>
-
-                <h3 className="text-base font-bold text-emerald-950 dark:text-emerald-100">
+              <div className="sm:col-span-4">
+                <div className="text-sm font-bold text-emerald-950 dark:text-emerald-100">
                   {cs.client}
-                </h3>
-
-                <p className="text-xs leading-relaxed text-[#64748B] dark:text-slate-300">
-                  {cs.topFix}
-                </p>
+                </div>
+                <div className="mt-0.5 text-xs text-[#64748B] dark:text-slate-400">
+                  {cs.industry}
+                </div>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-[#E2E8F0] pt-3 font-mono text-xs dark:border-slate-800">
-                <span className="text-[#64748B] dark:text-slate-400">
-                  CVR:{" "}
-                  <strong className="text-slate-800 dark:text-slate-200">{cs.beforeCvr}</strong>
+              <p className="text-xs leading-relaxed text-[#0F172A] dark:text-slate-300 sm:col-span-5">
+                {cs.topFix}
+              </p>
+
+              <div className="flex items-baseline justify-between gap-3 sm:col-span-3 sm:flex-col sm:items-end sm:gap-1">
+                <span className="font-mono text-sm font-bold tabular-nums text-[#F97316]">
+                  {cs.saved} saved
                 </span>
-                <span className="font-bold text-[#059669] dark:text-[#34D399]">
-                  → {cs.afterCvr}
+                <span className="font-mono text-xs tabular-nums text-[#059669] dark:text-[#34D399]">
+                  {cs.beforeCvr} to {cs.afterCvr} CVR
                 </span>
               </div>
             </article>
@@ -301,64 +252,46 @@ export function BelowCalculatorSections() {
         </div>
       </section>
 
-      {/* ENGINEERING PORTFOLIO & TECH STACK */}
+      {/* ENGINEERING PORTFOLIO & TECH STACK — Compact Ledger */}
       <section
         aria-labelledby="portfolio-heading"
-        className="rounded-2xl border border-[#10B981]/30 bg-white/95 p-6 shadow-[0_10px_28px_rgba(15,23,42,0.10)] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/92 dark:shadow-[0_14px_34px_rgba(0,0,0,0.5)] sm:p-8"
+        className="rounded-xl border border-[#E2E8F0] bg-white/95 p-6 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/92 dark:shadow-[0_12px_30px_rgba(0,0,0,0.45)] sm:p-8"
       >
-        <div className="flex items-start gap-3">
-          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#059669] text-white">
-            <Cpu className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <div className="space-y-1.5">
-            <h2
-              id="portfolio-heading"
-              className="text-lg font-extrabold tracking-tight text-[#047857] dark:text-[#34D399]"
-            >
-              Built As an Engineering Portfolio Project
-            </h2>
-            <p className="text-sm leading-relaxed text-[#64748B] dark:text-slate-300">
-              Designed and built as a lean, end-to-end Agentic AI &amp; Full-Stack Software
-              Engineering project—showcasing resilient web automation, structured multimodal
-              reasoning, deterministic tool-calling, and grounded conversational AI.
-            </p>
-          </div>
-        </div>
+        <h2
+          id="portfolio-heading"
+          className="text-lg font-extrabold tracking-tight text-[#047857] dark:text-[#34D399]"
+        >
+          Built as an engineering portfolio project
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#64748B] dark:text-slate-300">
+          LeakCheck is a full-stack agentic AI project built around resilient web scraping,
+          structured multimodal output, deterministic Python tool-calling, and closed-book chat
+          grounding.
+        </p>
 
-        <div className="mt-5">
-          <div className="text-xs font-bold uppercase tracking-wider text-[#F97316]">
-            Tech Stack Under the Hood
-          </div>
-          <dl className="mt-3 grid gap-3 sm:grid-cols-2">
-            {TECH_STACK.map((row) => (
-              <div
-                key={row.label}
-                className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]/90 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/70"
-              >
-                <dt className="text-[11px] font-bold uppercase tracking-wider text-[#059669] dark:text-[#34D399]">
-                  {row.label}
-                </dt>
-                <dd className="mt-1 font-mono text-xs text-slate-800 dark:text-slate-200">
-                  {row.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <dl className="mt-5 divide-y divide-[#E2E8F0] border-t border-[#E2E8F0] dark:divide-slate-800 dark:border-slate-800">
+          {TECH_STACK.map((row) => (
+            <div
+              key={row.label}
+              className="grid gap-1 py-2.5 text-xs sm:grid-cols-12 sm:items-baseline sm:gap-4"
+            >
+              <dt className="font-bold text-[#059669] dark:text-[#34D399] sm:col-span-3">
+                {row.label}
+              </dt>
+              <dd className="font-mono text-slate-800 dark:text-slate-200 sm:col-span-9">
+                {row.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      {/* DISCLAIMER / NOTE FOR USERS */}
-      <footer className="rounded-xl border border-[#E2E8F0] bg-white/85 px-5 py-4 text-center text-xs leading-relaxed text-[#64748B] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-400">
-        <div className="inline-flex items-center gap-1.5 font-semibold text-[#047857] dark:text-[#34D399]">
-          <MessageSquareCheck className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
-          Disclaimer / Note for Users
-        </div>
-        <p className="mt-1">
-          This tool provides automated diagnostic analysis and financial estimates based on the
-          metrics you enter and general industry baselines. It does not automatically edit your
-          website, manage ad campaigns, or replace professional legal, financial, or marketing
-          advice.
-        </p>
+      {/* DISCLAIMER */}
+      <footer className="rounded-xl border border-[#E2E8F0] bg-white/85 px-5 py-4 text-xs leading-relaxed text-[#64748B] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-400">
+        <span className="font-semibold text-[#047857] dark:text-[#34D399]">Note: </span>
+        LeakCheck provides automated diagnostics and financial estimates based on the numbers you
+        enter and general industry baselines. It does not edit your website, manage ad campaigns,
+        or replace legal, financial, or marketing advice.
       </footer>
     </div>
   );
