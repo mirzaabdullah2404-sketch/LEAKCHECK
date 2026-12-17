@@ -80,7 +80,7 @@ After generating the audit report, users interact with a strictly **closed-book 
 
 #### Pydantic v2 Models (`schemas.py`)
 - **`IndustryCategory`** (Enum): `ecommerce`, `saas`, `b2b_leadgen`, `local_services`, `finance_insurance`, `education`, `other`
-- **`AuditRequest`**: `url: HttpUrl`, `ad_spend: float (> 0)`, `visitors: int (> 0)`, `conversions: int (>= 0, <= visitors)`, `industry: IndustryCategory`, `force_refresh: bool = False`
+- **`AuditRequest`**: `url: HttpUrl`, `ad_spend: float (> 0)`, `visitors: int (> 0)`, `conversions: int (>= 0, <= visitors)`, `industry: IndustryCategory`, `force_refresh: bool = False`, `manual_screenshot_base64: Optional[str] = None` (optional user-supplied screenshot override/fallback, compressed via Pillow WebP)
 - **`ScrapedPayload`**: `url`, `final_url`, `pruned_dom_text`, `compressed_webp_base64: Optional[str]`, `load_time_ms: int`, `source_tier: Literal["playwright", "jina", "httpx"]`, `visual_available: bool`, `warnings: list[str]`
 - **`FinancialMetrics`**: `ad_spend`, `visitors`, `conversions`, `cpc`, `cpa: Optional[float]`, `conversion_rate`, `benchmark_rate`, `benchmark_cpa`, `estimated_monthly_leak`, `bottleneck_diagnosis`
 - **`FlawItem`**: `id`, `title`, `severity: Literal["High", "Medium", "Low"]`, `category: Literal["CTA", "Copy", "Trust", "Layout", "Speed", "Form"]`, `evidence`, `impact_explanation`, `recommended_fix`

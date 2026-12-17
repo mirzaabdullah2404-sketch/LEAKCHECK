@@ -1,0 +1,188 @@
+[
+  {
+    "preset_id": "preset-saas",
+    "name": "CloudFlow Analytics (SaaS)",
+    "tagline": "$12k/mo spend · 1.50% CVR vs 3.5% benchmark",
+    "industry": "saas",
+    "session_id": "demo-session-saas",
+    "screenshot_base64": null,
+    "report": {
+      "url": "https://cloudflow-demo.example.com/start",
+      "industry": "saas",
+      "efficiency_score": 44,
+      "executive_summary": "CloudFlow Analytics is losing an estimated $6,857.14/month in ad spend due to a 1.50% conversion rate against the 3.5% SaaS benchmark. Above-the-fold messaging relies on abstract jargon, the primary CTA demands a credit card before showing the product, and social proof is buried below three full scroll screens.",
+      "visual_inspection_performed": false,
+      "financial_metrics": {
+        "ad_spend": 12000.0,
+        "visitors": 4800,
+        "conversions": 72,
+        "cpc": 2.5,
+        "cpa": 166.67,
+        "conversion_rate": 1.5,
+        "benchmark_rate": 3.5,
+        "benchmark_cpa": 71.43,
+        "estimated_monthly_leak": 6857.14,
+        "bottleneck_diagnosis": "Severe Conversion Bottleneck (>=50% Ad Spend Leaked)"
+      },
+      "flaws": [
+        {
+          "id": "saas-1",
+          "title": "Vague Hero Headline Lacks Outcome Clarity",
+          "severity": "High",
+          "category": "Copy",
+          "evidence": "H1 reads: 'Next-Generation Synergy for Modern Data Teams' with no mention of the core product category or measurable benefit.",
+          "impact_explanation": "Paid search visitors decide within 5 seconds whether a page matches their intent; buzzword-heavy headlines spike bounce rates.",
+          "recommended_fix": "Rewrite H1 to state the concrete outcome and audience, e.g., 'Automate SaaS Revenue Reporting in 10 Minutes Without SQL'."
+        },
+        {
+          "id": "saas-2",
+          "title": "High-Friction Primary CTA & Credit Card Gate",
+          "severity": "High",
+          "category": "CTA",
+          "evidence": "Hero button states 'Submit Payment Info to Begin' next to a small '14-day trial' disclaimer.",
+          "impact_explanation": "Requiring payment details before demonstrating value creates immediate trust resistance for cold paid traffic.",
+          "recommended_fix": "Change CTA to 'Start Free 14-Day Trial — No Card Required' and add a secondary 'Watch 90-Sec Demo' option."
+        },
+        {
+          "id": "saas-3",
+          "title": "Zero Social Proof Above the Fold",
+          "severity": "Medium",
+          "category": "Trust",
+          "evidence": "Customer logos and G2 rating ('4.8/5 from 340+ teams') only appear near the page footer.",
+          "impact_explanation": "New prospects evaluating a B2B SaaS tool look for immediate peer validation before clicking into signup.",
+          "recommended_fix": "Move the customer logo bar and G2 rating badge directly underneath the hero CTA."
+        },
+        {
+          "id": "saas-4",
+          "title": "Slow Hero Asset Rendering",
+          "severity": "Low",
+          "category": "Speed",
+          "evidence": "Page load measured at 3,420ms due to an unoptimized auto-playing hero background animation.",
+          "impact_explanation": "Each additional second above 2s measurably erodes paid mobile and desktop conversion intent.",
+          "recommended_fix": "Replace the heavy hero animation with a compressed WebP product screenshot (<180 KB)."
+        }
+      ],
+      "scrape_tier": "playwright",
+      "load_time_ms": 3420,
+      "warnings": []
+    }
+  },
+  {
+    "preset_id": "preset-ecommerce",
+    "name": "NordicBrew Espresso (E-Commerce)",
+    "tagline": "$8.5k/mo spend · 1.40% CVR vs 2.5% benchmark",
+    "industry": "ecommerce",
+    "session_id": "demo-session-ecommerce",
+    "screenshot_base64": null,
+    "report": {
+      "url": "https://nordicbrew-demo.example.com/products/barista-pro",
+      "industry": "ecommerce",
+      "efficiency_score": 56,
+      "executive_summary": "NordicBrew is leaking $3,740.00/month in paid traffic at a 1.40% CVR versus the 2.5% e-commerce benchmark. Shoppers encounter hidden shipping fees, a low-contrast 'Add to Bag' button, and missing warranty/return guarantees near the buy box.",
+      "visual_inspection_performed": false,
+      "financial_metrics": {
+        "ad_spend": 8500.0,
+        "visitors": 10000,
+        "conversions": 140,
+        "cpc": 0.85,
+        "cpa": 60.71,
+        "conversion_rate": 1.4,
+        "benchmark_rate": 2.5,
+        "benchmark_cpa": 34.0,
+        "estimated_monthly_leak": 3740.0,
+        "bottleneck_diagnosis": "Moderate Conversion Friction (25–50% Ad Spend Leaked)"
+      },
+      "flaws": [
+        {
+          "id": "ecom-1",
+          "title": "Hidden Shipping & Delivery Timeline",
+          "severity": "High",
+          "category": "Trust",
+          "evidence": "Buy box displays '$289.00' with 'Shipping calculated at checkout' and no delivery estimate.",
+          "impact_explanation": "Unexpected shipping costs and unclear delivery dates are the #1 driver of cart abandonment for high-AOV products.",
+          "recommended_fix": "State 'Free 2-Day Insured Shipping · Arrives by Friday' directly under the price."
+        },
+        {
+          "id": "ecom-2",
+          "title": "Low-Contrast Primary Buy Button",
+          "severity": "High",
+          "category": "Layout",
+          "evidence": "'Add to Bag' button uses light grey text on a pale beige background, blending into the surrounding container.",
+          "impact_explanation": "Weak visual hierarchy slows eye scanning and reduces click-through into the cart.",
+          "recommended_fix": "Use a high-contrast solid accent button with clear visual weight and sticky mobile positioning."
+        },
+        {
+          "id": "ecom-3",
+          "title": "Missing Risk Reversal Near Buy Box",
+          "severity": "Medium",
+          "category": "Trust",
+          "evidence": "30-day return policy and 2-year warranty are only mentioned inside a collapsed FAQ accordion at the bottom.",
+          "impact_explanation": "First-time buyers from Meta/Google ads need reassurance before spending $289 with an unfamiliar brand.",
+          "recommended_fix": "Add a concise 3-icon trust strip ('30-Day Home Trial · 2-Year Warranty · Free Returns') directly beneath 'Add to Bag'."
+        }
+      ],
+      "scrape_tier": "playwright",
+      "load_time_ms": 2150,
+      "warnings": []
+    }
+  },
+  {
+    "preset_id": "preset-leadgen",
+    "name": "Apex B2B Tax Advisory (Lead-Gen)",
+    "tagline": "$6k/mo spend · 1.60% CVR vs 4.0% benchmark",
+    "industry": "b2b_leadgen",
+    "session_id": "demo-session-leadgen",
+    "screenshot_base64": null,
+    "report": {
+      "url": "https://apextax-demo.example.com/r-and-d-credits",
+      "industry": "b2b_leadgen",
+      "efficiency_score": 41,
+      "executive_summary": "Apex Tax Advisory is leaking $3,600.00/month with a 1.60% lead conversion rate against the 4.0% B2B lead-gen benchmark. An intimidating 11-field intake form and generic 'Submit' CTA cause qualified CFOs and founders to abandon before requesting a consultation.",
+      "visual_inspection_performed": false,
+      "financial_metrics": {
+        "ad_spend": 6000.0,
+        "visitors": 1500,
+        "conversions": 24,
+        "cpc": 4.0,
+        "cpa": 250.0,
+        "conversion_rate": 1.6,
+        "benchmark_rate": 4.0,
+        "benchmark_cpa": 100.0,
+        "estimated_monthly_leak": 3600.0,
+        "bottleneck_diagnosis": "Severe Conversion Bottleneck (>=50% Ad Spend Leaked)"
+      },
+      "flaws": [
+        {
+          "id": "lead-1",
+          "title": "Bloated 11-Field Lead Form Above the Fold",
+          "severity": "High",
+          "category": "Form",
+          "evidence": "Single-step form requires First Name, Last Name, Work Email, Phone, Company Size, Annual Revenue, EIN, State, Industry, Referral Source, and Message.",
+          "impact_explanation": "Asking for sensitive details like EIN and Annual Revenue upfront triggers immediate form abandonment.",
+          "recommended_fix": "Cut initial step to 3 fields (Work Email, Company Name, Est. R&D Team Size) or convert to a 2-step progressive form."
+        },
+        {
+          "id": "lead-2",
+          "title": "Generic 'Submit' Button Copy",
+          "severity": "High",
+          "category": "CTA",
+          "evidence": "Form button reads 'Submit' with no indication of what happens next or response SLA.",
+          "impact_explanation": "Prospects fear aggressive sales spam when the next step is vague.",
+          "recommended_fix": "Change button to 'Get My Free R&D Credit Estimate' with micro-copy 'No obligation · Response within 1 business day'."
+        },
+        {
+          "id": "lead-3",
+          "title": "Unquantified Case Study Claims",
+          "severity": "Medium",
+          "category": "Copy",
+          "evidence": "Body copy states 'We help businesses save money on taxes every year' without specific dollar figures or client verticals.",
+          "impact_explanation": "B2B buyers paying $4/click expect concrete proof of ROI relevant to their company size.",
+          "recommended_fix": "Highlight 2–3 quantified outcomes, e.g., 'Recovered $142k in R&D credits for a 35-person SaaS startup in 3 weeks'."
+        }
+      ],
+      "scrape_tier": "playwright",
+      "load_time_ms": 1680,
+      "warnings": []
+    }
+  }
+]
