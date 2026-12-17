@@ -18,6 +18,7 @@ import { ConsultantChat } from "@/components/ConsultantChat";
 import { DemoPresets } from "@/components/DemoPresets";
 import { DottedWaves } from "@/components/DottedWaves";
 import { FlawList } from "@/components/FlawList";
+import { GlyphLottery } from "@/components/GlyphLottery";
 import { MetricsCard } from "@/components/MetricsCard";
 import { fetchPresets, runAudit } from "@/lib/api";
 import {
@@ -268,8 +269,8 @@ export default function HomePage() {
           /* STATE 1: INPUT & SAMPLE AUDITS */
           <div className="mx-auto max-w-2xl space-y-8">
             <div className="space-y-2.5 text-center">
-              <h1 className="text-3xl font-extrabold uppercase tracking-tight text-[#F97316] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:drop-shadow-[0_2px_10px_rgba(249,115,22,0.35)] sm:text-4xl">
-                Find where your paid traffic drops off
+              <h1 className="cursor-default text-3xl font-extrabold uppercase tracking-tight text-[#F97316] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:drop-shadow-[0_2px_10px_rgba(249,115,22,0.35)] sm:text-4xl">
+                <GlyphLottery text="Find where your paid traffic drops off" />
               </h1>
               <p className="mx-auto max-w-lg text-sm font-medium text-emerald-900/85 dark:text-emerald-200/85 sm:text-base">
                 Enter your URL and ad numbers to see how much budget you&apos;re losing—and what to
