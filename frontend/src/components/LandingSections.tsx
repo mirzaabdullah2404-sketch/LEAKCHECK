@@ -123,17 +123,17 @@ export function HeroAndAboutIntro() {
         </div>
       </div>
 
-      {/* Why This Tool Exists — Editorial Split */}
-      <div className="grid gap-4 rounded-xl border border-[#E2E8F0] bg-white/92 p-6 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/90 dark:shadow-[0_12px_30px_rgba(0,0,0,0.45)] md:grid-cols-12 md:gap-8 sm:p-7">
+      {/* Why This Tool Exists — Frameless Editorial Split */}
+      <div className="grid gap-4 border-y border-[#064E3B]/15 py-6 dark:border-slate-800 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-4">
           <h2 className="text-lg font-extrabold tracking-tight text-[#064E3B] dark:text-[#34D399]">
             Why this tool exists
           </h2>
-          <p className="mt-1 text-xs font-medium text-slate-700 dark:text-slate-400">
+          <p className="mt-1 text-xs font-semibold text-slate-800 dark:text-slate-300">
             Analytics show the drop-off. Generic chatbots guess the reason.
           </p>
         </div>
-        <div className="space-y-3 text-sm leading-relaxed text-slate-900 dark:text-slate-300 md:col-span-8">
+        <div className="space-y-3 text-sm font-medium leading-relaxed text-slate-900 dark:text-slate-200 md:col-span-8">
           <p>
             Most teams running paid ads know their monthly spend and conversion count, but not why
             visitors leave without buying. Analytics suites bury you in charts, and open-ended AI
