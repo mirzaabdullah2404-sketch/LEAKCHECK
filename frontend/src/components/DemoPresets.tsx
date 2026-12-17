@@ -63,7 +63,7 @@ export function DemoPresets({
 
   return (
     <section className="space-y-3">
-      <h2 className="text-sm font-bold uppercase tracking-wider text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:text-[#34D399] dark:drop-shadow-none">
+      <h2 className="text-readability-glow text-sm font-bold uppercase tracking-wider text-[#064E3B] dark:text-[#34D399]">
         Try a sample audit
       </h2>
       <div className="grid gap-3 sm:grid-cols-3">

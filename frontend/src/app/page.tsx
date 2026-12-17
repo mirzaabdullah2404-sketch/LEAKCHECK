@@ -271,7 +271,7 @@ export default function HomePage() {
           <HeroAndAboutIntro />
 
           <div id="auditor-calculator" className="mx-auto max-w-2xl scroll-mt-10 space-y-8">
-            <div className="space-y-1.5 text-center">
+            <div className="text-readability-glow space-y-1.5 text-center">
               <h2 className="text-xl font-extrabold tracking-tight text-[#064E3B] dark:text-[#34D399] sm:text-2xl">
                 Audit your landing page
               </h2>
@@ -289,7 +289,7 @@ export default function HomePage() {
               <form onSubmit={handleAuditSubmit} className="space-y-5">
               <div>
                 <label
-                  className="block text-sm font-bold tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:text-[#34D399] dark:drop-shadow-none"
+                  className="text-readability-glow block text-sm font-bold tracking-tight text-[#064E3B] dark:text-[#34D399]"
                   htmlFor="audit-url"
                 >
                   Landing Page URL
@@ -308,7 +308,7 @@ export default function HomePage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
-                    className="block text-sm font-bold tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:text-[#34D399] dark:drop-shadow-none"
+                    className="text-readability-glow block text-sm font-bold tracking-tight text-[#064E3B] dark:text-[#34D399]"
                     htmlFor="ad-spend"
                   >
                     Monthly Ad Spend (USD)
@@ -326,7 +326,7 @@ export default function HomePage() {
                 </div>
                 <div>
                   <label
-                    className="block text-sm font-bold tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:text-[#34D399] dark:drop-shadow-none"
+                    className="text-readability-glow block text-sm font-bold tracking-tight text-[#064E3B] dark:text-[#34D399]"
                     htmlFor="industry"
                   >
                     Industry
@@ -346,7 +346,7 @@ export default function HomePage() {
                 </div>
                 <div>
                   <label
-                    className="block text-sm font-bold tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:text-[#34D399] dark:drop-shadow-none"
+                    className="text-readability-glow block text-sm font-bold tracking-tight text-[#064E3B] dark:text-[#34D399]"
                     htmlFor="visitors"
                   >
                     Monthly Visitors
@@ -364,7 +364,7 @@ export default function HomePage() {
                 </div>
                 <div>
                   <label
-                    className="block text-sm font-bold tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:text-[#34D399] dark:drop-shadow-none"
+                    className="text-readability-glow block text-sm font-bold tracking-tight text-[#064E3B] dark:text-[#34D399]"
                     htmlFor="conversions"
                   >
                     Monthly Conversions

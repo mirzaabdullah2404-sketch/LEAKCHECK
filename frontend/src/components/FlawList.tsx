@@ -49,8 +49,8 @@ export function FlawList({ flaws }: FlawListProps) {
 
   return (
     <section className="space-y-3">
-      <div className="flex items-center gap-2">
-        <h2 className="text-sm font-bold tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:text-[#34D399] dark:drop-shadow-none">
+      <div className="text-readability-glow flex items-center gap-2">
+        <h2 className="text-sm font-bold tracking-tight text-[#064E3B] dark:text-[#34D399]">
           Issues to Fix ({sorted.length})
         </h2>
         <span className="text-xs font-medium text-slate-700 dark:text-slate-400">· High to Low</span>

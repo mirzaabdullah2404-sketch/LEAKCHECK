@@ -108,7 +108,7 @@ const SECTION_NAV = [
 
 export function HeroAndAboutIntro() {
   return (
-    <section className="mx-auto max-w-4xl space-y-10 pb-8">
+    <section className="text-readability-glow mx-auto max-w-4xl space-y-10 pb-8">
       {/* Hero */}
       <div className="space-y-4 text-center">
         <h1 className="text-3xl font-extrabold uppercase tracking-tight text-[#F97316] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:drop-shadow-[0_2px_10px_rgba(249,115,22,0.35)] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
@@ -166,7 +166,7 @@ export function HeroAndAboutIntro() {
 
 export function BelowCalculatorSections() {
   return (
-    <div className="space-y-16 pt-12">
+    <div className="text-readability-glow space-y-16 pt-12">
       {/* HOW IT WORKS — Frameless Numbered List */}
       <section id="how-it-works" aria-labelledby="how-it-works-heading" className="scroll-mt-10 space-y-5">
         <h2
