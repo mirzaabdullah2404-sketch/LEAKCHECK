@@ -21,11 +21,11 @@ from app.schemas import (
     SimulationResult,
 )
 
-DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen"
-DEFAULT_FALLBACK_MODELS = "gemini-3.5-flash-lite,gemini-3.1-flash-lite"
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_FALLBACK_MODELS = "gemini-3.1-flash-lite"
 DEFAULT_DECISION_MODEL = "gemini-decision-2"
 DECISIONS_API_URL = "https://generativelanguage.googleapis.com/v1beta/decisions"
-DEFAULT_THINKING_LEVEL = "low"
+DEFAULT_THINKING_LEVEL = ""
 OUT_OF_SCOPE_PREFIX = "[OUT_OF_SCOPE]"
 OUT_OF_SCOPE_RE = re.compile(r"^(?:[\*`\"'\s]*)\[OUT_OF_SCOPE\](?:[\*`\"'\s:,-]*)", re.IGNORECASE)
 DEFAULT_REFUSAL_MESSAGE = (
@@ -56,7 +56,7 @@ STRICT RULES:
 
 
 def _build_consultant_system_instruction(report: AuditReport, nonce: str) -> str:
-    report_json = report.model_dump_json(indent=2)
+    report_json = report.model_dump_json()
     return f"""You are a strictly CLOSED-BOOK Conversion Audit Query Consultant.
 You have access ONLY to the active AuditReport JSON inside <AUDIT_REPORT_DATA_{nonce}>...</AUDIT_REPORT_DATA_{nonce}> and the deterministic `simulate_roi_change` tool.
 
@@ -118,7 +118,7 @@ def _extract_response_text(resp: Any) -> str:
 
 
 def _normalize_history_turns(history: list[dict[str, str]]) -> list[dict[str, str]]:
-    trimmed = history[-10:]
+    trimmed = history[-6:]
     # Ensure conversation history begins with a user turn so Gemini role alternation stays valid
     while trimmed and trimmed[0].get("role") != "user":
         trimmed = trimmed[1:]
@@ -133,8 +133,8 @@ class CROAuditAgent:
         model: Optional[str] = None,
         fallback_model: Optional[str] = None,
         client: Optional[Any] = None,
-        retry_delay_seconds: float = 1.0,
-        timeout_seconds: float = 45.0,
+        retry_delay_seconds: float = 0.0,
+        timeout_seconds: float = 15.0,
         enable_decision_gate: Optional[bool] = None,
         decision_transport: Optional[httpx.AsyncBaseTransport] = None,
     ) -> None:
@@ -314,7 +314,7 @@ class CROAuditAgent:
 
         thinking_cfg = (
             types.ThinkingConfig(thinking_level=self._thinking_level)
-            if self._thinking_level
+            if self._thinking_level and "hydrogen" in self.model.lower()
             else None
         )
         config = types.GenerateContentConfig(
@@ -419,7 +419,7 @@ class CROAuditAgent:
 
         thinking_cfg = (
             types.ThinkingConfig(thinking_level=self._thinking_level)
-            if self._thinking_level
+            if self._thinking_level and "hydrogen" in self.model.lower()
             else None
         )
         config = types.GenerateContentConfig(

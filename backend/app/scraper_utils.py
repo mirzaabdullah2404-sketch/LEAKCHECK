@@ -176,7 +176,7 @@ def detect_bot_block(status_code: int, title: str, text: str) -> bool:
     return False
 
 
-def prune_html_to_text(html: str, max_chars: int = 5500) -> str:
+def prune_html_to_text(html: str, max_chars: int = 3500) -> str:
     soup = BeautifulSoup(html, "lxml")
 
     for tag in soup(["script", "style", "svg", "noscript", "iframe", "canvas", "template"]):
@@ -238,7 +238,7 @@ def prune_html_to_text(html: str, max_chars: int = 5500) -> str:
 
 
 def compress_image_to_webp_base64(
-    raw_bytes: bytes, max_width: int = 1280, max_height: int = 2400, quality: int = 80
+    raw_bytes: bytes, max_width: int = 1024, max_height: int = 2000, quality: int = 72
 ) -> str:
     if len(raw_bytes) > MAX_MANUAL_IMAGE_BYTES * 2:
         raise ValueError("Invalid image: payload exceeds maximum allowed byte size.")
