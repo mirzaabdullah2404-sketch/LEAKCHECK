@@ -157,11 +157,11 @@ export function BelowCalculatorSections() {
           How it works
         </h2>
 
-        <ol className="divide-y divide-[#064E3B]/15 border-y border-[#064E3B]/15 dark:divide-slate-800 dark:border-slate-800">
+        <ol className="space-y-5">
           {HOW_IT_WORKS.map((item) => (
             <li
               key={item.step}
-              className="grid gap-2 py-4 sm:grid-cols-12 sm:gap-6"
+              className="grid gap-2 sm:grid-cols-12 sm:gap-6"
             >
               <div className="flex items-baseline gap-3 sm:col-span-4">
                 <span className="font-mono text-sm font-extrabold text-[#F97316]">
@@ -190,10 +190,7 @@ export function BelowCalculatorSections() {
 
         <div className="grid gap-6 sm:grid-cols-2">
           {CORE_PRINCIPLES.map((principle) => (
-            <div
-              key={principle.title}
-              className="border-l-4 border-l-[#059669] pl-4 dark:border-l-[#10B981]"
-            >
+            <div key={principle.title}>
               <h3 className="text-sm font-extrabold text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-emerald-200 dark:drop-shadow-none">
                 {principle.title}
               </h3>
@@ -214,11 +211,11 @@ export function BelowCalculatorSections() {
           Sample audit outcomes
         </h2>
 
-        <div className="divide-y divide-[#064E3B]/15 border-y border-[#064E3B]/15 dark:divide-slate-800 dark:border-slate-800">
+        <div className="space-y-6">
           {CASE_STUDIES.map((cs) => (
             <article
               key={cs.client}
-              className="grid gap-3 py-5 sm:grid-cols-12 sm:items-center sm:gap-6"
+              className="grid gap-3 sm:grid-cols-12 sm:items-center sm:gap-6"
             >
               <div className="sm:col-span-4">
                 <div className="text-sm font-extrabold text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-emerald-200 dark:drop-shadow-none">
@@ -262,11 +259,11 @@ export function BelowCalculatorSections() {
           </p>
         </div>
 
-        <dl className="divide-y divide-[#064E3B]/15 border-y border-[#064E3B]/15 dark:divide-slate-800 dark:border-slate-800">
+        <dl className="space-y-3">
           {TECH_STACK.map((row) => (
             <div
               key={row.label}
-              className="grid gap-1 py-3 text-xs sm:grid-cols-12 sm:items-baseline sm:gap-4 sm:text-sm"
+              className="grid gap-1 text-xs sm:grid-cols-12 sm:items-baseline sm:gap-4 sm:text-sm"
             >
               <dt className="font-extrabold text-[#064E3B] dark:text-[#34D399] sm:col-span-3">
                 {row.label}
