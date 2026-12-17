@@ -106,7 +106,7 @@ export function HeroAndAboutIntro() {
           Stop Guessing Why Your Paid Traffic Isn&apos;t Converting.
         </h1>
 
-        <p className="mx-auto max-w-2xl text-sm font-semibold leading-relaxed text-slate-900 dark:text-emerald-100/85 sm:text-base">
+        <p className="mx-auto max-w-2xl text-sm font-semibold leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-100 dark:drop-shadow-none sm:text-base">
           An AI conversion and ad-spend auditor that pairs exact funnel math with live visual page
           inspection. Get evidence-backed diagnostics and a closed-book consultant grounded strictly
           in your report.
@@ -123,13 +123,9 @@ export function HeroAndAboutIntro() {
         </div>
       </div>
 
-      {/* Why This Tool Exists — Centered to Match Hero, Crisp Over Dotted Waves */}
-      <div className="relative mx-auto max-w-2xl space-y-3 py-2 text-center">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-x-8 -inset-y-4 -z-10 rounded-3xl bg-radial from-white/90 via-white/65 to-transparent blur-xl dark:from-[#060B14]/90 dark:via-[#060B14]/65"
-        />
-        <h2 className="text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-[0_2px_10px_rgba(16,185,129,0.28)] sm:text-2xl">
+      {/* Why This Tool Exists — Completely Frameless, Centered */}
+      <div className="mx-auto max-w-2xl space-y-3 py-2 text-center">
+        <h2 className="text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl">
           Why this tool exists
         </h2>
         <div className="space-y-3 text-sm font-semibold leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-100 dark:drop-shadow-none sm:text-base">
@@ -151,32 +147,31 @@ export function HeroAndAboutIntro() {
 
 export function BelowCalculatorSections() {
   return (
-    <div className="space-y-16 pt-10">
-      {/* HOW IT WORKS — Numbered Sequence List */}
-      <section
-        aria-labelledby="how-it-works-heading"
-        className="rounded-xl border border-[#E2E8F0] bg-white/95 p-6 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/92 dark:shadow-[0_12px_30px_rgba(0,0,0,0.45)] sm:p-8"
-      >
+    <div className="space-y-16 pt-12">
+      {/* HOW IT WORKS — Frameless Numbered List */}
+      <section aria-labelledby="how-it-works-heading" className="space-y-5">
         <h2
           id="how-it-works-heading"
-          className="text-xl font-extrabold tracking-tight text-[#064E3B] dark:text-[#34D399]"
+          className="text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
         >
           How it works
         </h2>
 
-        <ol className="mt-5 divide-y divide-[#E2E8F0] dark:divide-slate-800">
+        <ol className="divide-y divide-[#064E3B]/15 border-y border-[#064E3B]/15 dark:divide-slate-800 dark:border-slate-800">
           {HOW_IT_WORKS.map((item) => (
             <li
               key={item.step}
-              className="grid gap-2 py-4 first:pt-0 last:pb-0 sm:grid-cols-12 sm:gap-6"
+              className="grid gap-2 py-4 sm:grid-cols-12 sm:gap-6"
             >
               <div className="flex items-baseline gap-3 sm:col-span-4">
-                <span className="font-mono text-sm font-bold text-[#F97316]">{item.step}.</span>
-                <h3 className="text-sm font-bold text-[#064E3B] dark:text-emerald-100">
+                <span className="font-mono text-sm font-extrabold text-[#F97316]">
+                  {item.step}.
+                </span>
+                <h3 className="text-sm font-bold text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-emerald-200 dark:drop-shadow-none">
                   {item.title}
                 </h3>
               </div>
-              <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300 sm:col-span-8">
+              <p className="text-xs font-medium leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-200 dark:drop-shadow-none sm:col-span-8 sm:text-sm">
                 {item.description}
               </p>
             </li>
@@ -184,25 +179,25 @@ export function BelowCalculatorSections() {
         </ol>
       </section>
 
-      {/* CORE PRINCIPLES — Clean Left-Rule Grid */}
-      <section aria-labelledby="core-principles-heading" className="space-y-4">
+      {/* CORE PRINCIPLES — Frameless 2x2 Typographic Grid */}
+      <section aria-labelledby="core-principles-heading" className="space-y-6">
         <h2
           id="core-principles-heading"
-          className="text-xl font-extrabold tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:text-[#34D399] dark:drop-shadow-none"
+          className="text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
         >
           Core principles
         </h2>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-6 sm:grid-cols-2">
           {CORE_PRINCIPLES.map((principle) => (
             <div
               key={principle.title}
-              className="border-l-4 border-l-[#059669] rounded-r-xl border border-[#E2E8F0] bg-white/95 px-5 py-4 shadow-[0_6px_18px_rgba(15,23,42,0.06)] backdrop-blur-sm dark:border-slate-800 dark:border-l-[#10B981] dark:bg-slate-900/92 dark:shadow-[0_10px_24px_rgba(0,0,0,0.4)]"
+              className="border-l-4 border-l-[#059669] pl-4 dark:border-l-[#10B981]"
             >
-              <h3 className="text-sm font-bold text-[#064E3B] dark:text-emerald-100">
+              <h3 className="text-sm font-extrabold text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-emerald-200 dark:drop-shadow-none">
                 {principle.title}
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+              <p className="mt-1.5 text-xs font-medium leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-200 dark:drop-shadow-none sm:text-sm">
                 {principle.description}
               </p>
             </div>
@@ -210,39 +205,39 @@ export function BelowCalculatorSections() {
         </div>
       </section>
 
-      {/* CASE STUDIES — Compact Results Table/Rows */}
-      <section aria-labelledby="case-studies-heading" className="space-y-4">
+      {/* CASE STUDIES — Frameless Rows */}
+      <section aria-labelledby="case-studies-heading" className="space-y-5">
         <h2
           id="case-studies-heading"
-          className="text-xl font-extrabold tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:text-[#34D399] dark:drop-shadow-none"
+          className="text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
         >
           Sample audit outcomes
         </h2>
 
-        <div className="divide-y divide-[#E2E8F0] overflow-hidden rounded-xl border border-[#E2E8F0] bg-white/95 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900/92 dark:shadow-[0_12px_30px_rgba(0,0,0,0.45)]">
+        <div className="divide-y divide-[#064E3B]/15 border-y border-[#064E3B]/15 dark:divide-slate-800 dark:border-slate-800">
           {CASE_STUDIES.map((cs) => (
             <article
               key={cs.client}
-              className="grid gap-3 p-5 sm:grid-cols-12 sm:items-center sm:gap-6"
+              className="grid gap-3 py-5 sm:grid-cols-12 sm:items-center sm:gap-6"
             >
               <div className="sm:col-span-4">
-                <div className="text-sm font-bold text-[#064E3B] dark:text-emerald-100">
+                <div className="text-sm font-extrabold text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-emerald-200 dark:drop-shadow-none">
                   {cs.client}
                 </div>
-                <div className="mt-0.5 text-xs font-medium text-slate-700 dark:text-slate-400">
+                <div className="mt-0.5 text-xs font-semibold text-slate-700 dark:text-slate-400">
                   {cs.industry}
                 </div>
               </div>
 
-              <p className="text-xs leading-relaxed text-slate-800 dark:text-slate-300 sm:col-span-5">
+              <p className="text-xs font-medium leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-200 dark:drop-shadow-none sm:col-span-5 sm:text-sm">
                 {cs.topFix}
               </p>
 
               <div className="flex items-baseline justify-between gap-3 sm:col-span-3 sm:flex-col sm:items-end sm:gap-1">
-                <span className="font-mono text-sm font-bold tabular-nums text-[#F97316]">
+                <span className="font-mono text-sm font-extrabold tabular-nums text-[#F97316]">
                   {cs.saved} saved
                 </span>
-                <span className="font-mono text-xs font-semibold tabular-nums text-[#064E3B] dark:text-[#34D399]">
+                <span className="font-mono text-xs font-bold tabular-nums text-[#064E3B] dark:text-[#34D399]">
                   {cs.beforeCvr} to {cs.afterCvr} CVR
                 </span>
               </div>
@@ -251,33 +246,32 @@ export function BelowCalculatorSections() {
         </div>
       </section>
 
-      {/* ENGINEERING PORTFOLIO & TECH STACK — Compact Ledger */}
-      <section
-        aria-labelledby="portfolio-heading"
-        className="rounded-xl border border-[#E2E8F0] bg-white/95 p-6 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/92 dark:shadow-[0_12px_30px_rgba(0,0,0,0.45)] sm:p-8"
-      >
-        <h2
-          id="portfolio-heading"
-          className="text-lg font-extrabold tracking-tight text-[#064E3B] dark:text-[#34D399]"
-        >
-          Built as an engineering portfolio project
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-800 dark:text-slate-300">
-          LeakCheck is a full-stack agentic AI project built around resilient web scraping,
-          structured multimodal output, deterministic Python tool-calling, and closed-book chat
-          grounding.
-        </p>
+      {/* ENGINEERING PORTFOLIO & TECH STACK — Frameless Ledger */}
+      <section aria-labelledby="portfolio-heading" className="space-y-5">
+        <div className="mx-auto max-w-2xl space-y-2 text-center">
+          <h2
+            id="portfolio-heading"
+            className="text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
+          >
+            Built as an engineering portfolio project
+          </h2>
+          <p className="text-sm font-medium leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-200 dark:drop-shadow-none">
+            LeakCheck is a full-stack agentic AI project built around resilient web scraping,
+            structured multimodal output, deterministic Python tool-calling, and closed-book chat
+            grounding.
+          </p>
+        </div>
 
-        <dl className="mt-5 divide-y divide-[#E2E8F0] border-t border-[#E2E8F0] dark:divide-slate-800 dark:border-slate-800">
+        <dl className="divide-y divide-[#064E3B]/15 border-y border-[#064E3B]/15 dark:divide-slate-800 dark:border-slate-800">
           {TECH_STACK.map((row) => (
             <div
               key={row.label}
-              className="grid gap-1 py-2.5 text-xs sm:grid-cols-12 sm:items-baseline sm:gap-4"
+              className="grid gap-1 py-3 text-xs sm:grid-cols-12 sm:items-baseline sm:gap-4 sm:text-sm"
             >
-              <dt className="font-bold text-[#064E3B] dark:text-[#34D399] sm:col-span-3">
+              <dt className="font-extrabold text-[#064E3B] dark:text-[#34D399] sm:col-span-3">
                 {row.label}
               </dt>
-              <dd className="font-mono font-medium text-slate-900 dark:text-slate-200 sm:col-span-9">
+              <dd className="font-mono font-semibold text-slate-900 dark:text-slate-200 sm:col-span-9">
                 {row.value}
               </dd>
             </div>
@@ -285,8 +279,8 @@ export function BelowCalculatorSections() {
         </dl>
       </section>
 
-      {/* DISCLAIMER */}
-      <footer className="rounded-xl border border-[#E2E8F0] bg-white/85 px-5 py-4 text-xs leading-relaxed text-slate-700 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-400">
+      {/* DISCLAIMER — Frameless Footer Note */}
+      <footer className="pb-6 text-center text-xs font-medium leading-relaxed text-slate-800 dark:text-slate-400">
         <span className="font-bold text-[#064E3B] dark:text-[#34D399]">Note: </span>
         LeakCheck provides automated diagnostics and financial estimates based on the numbers you
         enter and general industry baselines. It does not edit your website, manage ad campaigns,
