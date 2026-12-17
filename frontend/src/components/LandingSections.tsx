@@ -188,7 +188,7 @@ export function BelowCalculatorSections() {
       <section aria-labelledby="core-principles-heading" className="space-y-4">
         <h2
           id="core-principles-heading"
-          className="inline-block rounded-md bg-white/85 px-2.5 py-1 text-xl font-extrabold tracking-tight text-[#064E3B] backdrop-blur-xs dark:bg-slate-900/85 dark:text-[#34D399]"
+          className="text-xl font-extrabold tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:text-[#34D399] dark:drop-shadow-none"
         >
           Core principles
         </h2>
@@ -214,7 +214,7 @@ export function BelowCalculatorSections() {
       <section aria-labelledby="case-studies-heading" className="space-y-4">
         <h2
           id="case-studies-heading"
-          className="inline-block rounded-md bg-white/85 px-2.5 py-1 text-xl font-extrabold tracking-tight text-[#064E3B] backdrop-blur-xs dark:bg-slate-900/85 dark:text-[#34D399]"
+          className="text-xl font-extrabold tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:text-[#34D399] dark:drop-shadow-none"
         >
           Sample audit outcomes
         </h2>
