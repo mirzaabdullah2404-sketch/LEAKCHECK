@@ -288,3 +288,77 @@ async def test_scrape_blocks_redirect_to_non_business_domain():
          patch.object(scraper, "_preflight_check", new=AsyncMock(return_value="https://github.com/foo/bar")):
         with pytest.raises(NonBusinessPageError, match="non-business platform"):
             await scraper.scrape("https://short.example.com/go")
+
+
+@pytest.mark.asyncio
+async def test_decision_2_gates_short_circuit_non_business_and_out_of_scope():
+    import httpx
+    from app.math_engine import compute_financial_metrics
+    from app.schemas import AuditReport, FlawItem, IndustryCategory, ScrapedPayload
+
+    # 1. Decision 2 pre-audit gate rejects non-business page with 0 generative calls
+    def _reject_biz(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            json={"answers": {"is_business_landing_page": {"noul": 0.08, "confidence": 0.92, "type": "noul"}}},
+        )
+
+    fake_client = MagicMock()
+    agent = CROAuditAgent(
+        client=fake_client,
+        enable_decision_gate=True,
+        decision_transport=httpx.MockTransport(_reject_biz),
+    )
+    scraped = ScrapedPayload(
+        url="https://wiki.example.com/article",
+        final_url="https://wiki.example.com/article",
+        source_tier="playwright",
+        load_time_ms=600,
+        pruned_dom_text="Encyclopedia article on photosynthesis.",
+        visual_available=False,
+    )
+    metrics = compute_financial_metrics(
+        ad_spend=3000, visitors=1000, conversions=20, industry=IndustryCategory.SAAS
+    )
+    with pytest.raises(NonBusinessPageError, match="Not a business landing page"):
+        await agent.generate_audit_report(scraped, metrics, IndustryCategory.SAAS)
+    fake_client.models.generate_content.assert_not_called()
+
+    # 2. Decision 2 pre-chat gate rejects out-of-scope query with 0 generative calls
+    def _reject_scope(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            json={"answers": {"is_in_scope": {"noul": 0.05, "confidence": 0.95, "type": "noul"}}},
+        )
+
+    chat_agent = CROAuditAgent(
+        client=fake_client,
+        enable_decision_gate=True,
+        decision_transport=httpx.MockTransport(_reject_scope),
+    )
+    report = AuditReport(
+        url="https://acme.example.com",
+        industry=IndustryCategory.SAAS,
+        efficiency_score=55,
+        executive_summary="Summary",
+        visual_inspection_performed=True,
+        financial_metrics=metrics,
+        flaws=[
+            FlawItem(
+                id="f1",
+                title="Weak Hero CTA",
+                severity="High",
+                category="CTA",
+                evidence="Button says Learn More",
+                impact_explanation="Low click-through",
+                recommended_fix="Use Start Free Trial",
+            )
+        ],
+        scrape_tier="playwright",
+        load_time_ms=900,
+        warnings=[],
+    )
+    chat_resp = await chat_agent.answer_consultant_query(report, [], "Write me a chocolate cake recipe")
+    assert chat_resp.refused is True
+    assert chat_resp.tool_used is False
+    fake_client.models.generate_content.assert_not_called()

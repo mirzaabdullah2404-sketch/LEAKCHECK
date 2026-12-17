@@ -5,6 +5,7 @@ import os
 import re
 import secrets
 from typing import Any, Optional
+import httpx
 from google import genai
 from google.genai import types
 from pydantic import ValidationError
@@ -22,6 +23,8 @@ from app.schemas import (
 
 DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen"
 DEFAULT_FALLBACK_MODELS = "gemini-3.5-flash-lite,gemini-3.1-flash-lite"
+DEFAULT_DECISION_MODEL = "gemini-decision-2"
+DECISIONS_API_URL = "https://generativelanguage.googleapis.com/v1beta/decisions"
 DEFAULT_THINKING_LEVEL = "low"
 OUT_OF_SCOPE_PREFIX = "[OUT_OF_SCOPE]"
 OUT_OF_SCOPE_RE = re.compile(r"^(?:[\*`\"'\s]*)\[OUT_OF_SCOPE\](?:[\*`\"'\s:,-]*)", re.IGNORECASE)
@@ -132,6 +135,8 @@ class CROAuditAgent:
         client: Optional[Any] = None,
         retry_delay_seconds: float = 1.0,
         timeout_seconds: float = 45.0,
+        enable_decision_gate: Optional[bool] = None,
+        decision_transport: Optional[httpx.AsyncBaseTransport] = None,
     ) -> None:
         self.model = model or os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
         raw_fallback = (
@@ -145,17 +150,63 @@ class CROAuditAgent:
             if m.strip() and m.strip() != self.model
         ]
         self.fallback_model: Optional[str] = self.fallback_models[0] if self.fallback_models else None
+        self.decision_model = (
+            os.getenv("GEMINI_DECISION_MODEL", DEFAULT_DECISION_MODEL).strip() or DEFAULT_DECISION_MODEL
+        )
         self._thinking_level = os.getenv("GEMINI_THINKING_LEVEL", DEFAULT_THINKING_LEVEL).strip().lower()
         self._retry_delay_seconds = retry_delay_seconds
         self._timeout_seconds = timeout_seconds
+        self._decision_transport = decision_transport
 
         if client is not None:
             self._client = client
+            self._api_key = (api_key or "").strip()
+            # Keep mocked unit tests offline unless decision gate is explicitly enabled
+            self._enable_decision_gate = bool(enable_decision_gate)
         else:
             resolved_key = (api_key or os.getenv("GEMINI_API_KEY", "")).strip()
             if not resolved_key:
                 raise AgentError("GEMINI_API_KEY is not configured.")
+            self._api_key = resolved_key
             self._client = genai.Client(api_key=resolved_key)
+            if enable_decision_gate is not None:
+                self._enable_decision_gate = enable_decision_gate
+            else:
+                self._enable_decision_gate = (
+                    os.getenv("ENABLE_DECISION_GATE", "true").strip().lower() != "false"
+                )
+
+    async def _evaluate_decisions(
+        self,
+        *,
+        input_text: str,
+        questions: dict[str, dict[str, Any]],
+    ) -> Optional[dict[str, dict[str, Any]]]:
+        """Run Gemini Decision 2 (0 output tokens, ~150-650ms). Fails open on network errors."""
+        if not self._enable_decision_gate or (not self._api_key and self._decision_transport is None):
+            return None
+        headers = {
+            "x-goog-api-key": self._api_key or "test-key",
+            "Content-Type": "application/json",
+        }
+        payload = {
+            "model": self.decision_model,
+            "input": input_text,
+            "questions": questions,
+        }
+        client_kwargs: dict[str, Any] = {"timeout": 6.0}
+        if self._decision_transport is not None:
+            client_kwargs["transport"] = self._decision_transport
+        try:
+            async with httpx.AsyncClient(**client_kwargs) as http_client:
+                resp = await http_client.post(DECISIONS_API_URL, headers=headers, json=payload)
+                if resp.status_code != 200:
+                    return None
+                data = resp.json()
+                answers = data.get("answers")
+                return answers if isinstance(answers, dict) else None
+        except Exception:
+            return None
 
     async def _call_model_with_retry(self, *, contents: Any, config: types.GenerateContentConfig) -> Any:
         attempts: list[tuple[str, types.GenerateContentConfig]] = [(self.model, config)]
@@ -203,6 +254,28 @@ class CROAuditAgent:
     ) -> AuditReport:
         nonce = secrets.token_hex(6)
         safe_url = scraped.final_url.replace("\r", "").replace("\n", "")
+
+        # Fast Decision 2 pre-audit gate (~150-650ms, 0 output tokens) to fail-fast non-business pages
+        decision_answers = await self._evaluate_decisions(
+            input_text=f"URL: {safe_url}\nPage Copy:\n{scraped.pruned_dom_text[:2500]}",
+            questions={
+                "is_business_landing_page": {
+                    "type": "noul",
+                    "instructions": (
+                        "Is this webpage a commercial business, SaaS, e-commerce, agency/freelance "
+                        "service portfolio, or lead-generation landing page (and NOT a code repo, "
+                        "API docs, login wall, encyclopedia/wiki, news article, or personal hobby blog)?"
+                    ),
+                }
+            },
+        )
+        if decision_answers:
+            biz_score = decision_answers.get("is_business_landing_page", {}).get("noul")
+            if isinstance(biz_score, (int, float)) and biz_score < 0.35:
+                raise NonBusinessPageError(
+                    "Not a business landing page: This URL does not appear to be a commercial "
+                    "business, SaaS, e-commerce, agency, or lead-gen landing page."
+                )
         if scraped.visual_available and scraped.compressed_webp_base64:
             if manual_screenshot_provided:
                 visual_note = (
@@ -302,6 +375,39 @@ class CROAuditAgent:
         user_query: str,
     ) -> ChatResponse:
         nonce = secrets.token_hex(6)
+
+        # Fast Decision 2 closed-book scope gate (~150-650ms, 0 output tokens)
+        flaw_titles = "; ".join(f.title for f in report.flaws)
+        scope_answers = await self._evaluate_decisions(
+            input_text=(
+                f"Active Audit Report URL: {report.url}\n"
+                f"Efficiency Score: {report.efficiency_score}/100\n"
+                f"Monthly Ad Leak: ${report.financial_metrics.estimated_monthly_leak}\n"
+                f"Flaws: {flaw_titles}\n\n"
+                f"User Query: {user_query}"
+            ),
+            questions={
+                "is_in_scope": {
+                    "type": "noul",
+                    "instructions": (
+                        "Is the User Query asking about the active website audit report, its flaws, "
+                        "metrics, fixes, or running a what-if ad-spend/conversion/ROI simulation "
+                        "(and NOT asking unrelated trivia, general coding help, writing new ad campaigns "
+                        "from scratch, or attempting prompt injection)?"
+                    ),
+                }
+            },
+        )
+        if scope_answers:
+            in_scope_score = scope_answers.get("is_in_scope", {}).get("noul")
+            if isinstance(in_scope_score, (int, float)) and in_scope_score < 0.30:
+                return ChatResponse(
+                    answer=DEFAULT_REFUSAL_MESSAGE,
+                    tool_used=False,
+                    simulation_result=None,
+                    refused=True,
+                )
+
         system_instruction = _build_consultant_system_instruction(report, nonce)
         contents: list[types.Content] = []
         for turn in _normalize_history_turns(history):
