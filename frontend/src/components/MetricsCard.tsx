@@ -80,7 +80,7 @@ export function MetricsCard({ report }: MetricsCardProps) {
 
       {/* Primary KPI Strip */}
       <div className="grid divide-y divide-[#E2E8F0] dark:divide-slate-800 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        <div className="bg-[#FFF7ED] p-5 dark:bg-[#F97316]/10">
+        <div className="pop-in pop-hover bg-[#FFF7ED] p-5 dark:bg-[#F97316]/10">
           <div className="text-xs font-medium text-slate-600 dark:text-slate-300">Monthly Ad Leak</div>
           <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#F97316]">
             {formatCurrency(fm.estimated_monthly_leak, { wholeWhenLarge: true })}
@@ -88,7 +88,7 @@ export function MetricsCard({ report }: MetricsCardProps) {
           <div className="mt-1 text-xs text-slate-600 dark:text-slate-400">{fm.bottleneck_diagnosis}</div>
         </div>
 
-        <div className="p-5">
+        <div className="pop-in pop-delay-1 pop-hover p-5">
           <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Conversion Rate</div>
           <div className="mt-1 flex items-baseline gap-2">
             <span className="font-mono text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
@@ -108,7 +108,7 @@ export function MetricsCard({ report }: MetricsCardProps) {
           </div>
         </div>
 
-        <div className="p-5">
+        <div className="pop-in pop-delay-2 pop-hover p-5">
           <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Actual CPA</div>
           <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
             {formatCurrency(fm.cpa)}
@@ -127,7 +127,11 @@ export function MetricsCard({ report }: MetricsCardProps) {
 
         <ul className="mt-2.5 space-y-2">
           {summaryBullets.map((bullet, idx) => (
-            <li key={idx} className="flex items-start gap-2.5 text-sm font-medium leading-snug text-slate-900 dark:text-emerald-100">
+            <li
+              key={idx}
+              style={{ animationDelay: `${idx * 65}ms` }}
+              className="pop-in flex items-start gap-2.5 text-sm font-medium leading-snug text-slate-900 dark:text-emerald-100"
+            >
               <span
                 aria-hidden="true"
                 className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#059669] dark:bg-[#10B981]"

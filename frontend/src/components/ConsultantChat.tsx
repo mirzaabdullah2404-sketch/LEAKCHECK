@@ -146,7 +146,7 @@ export function ConsultantChat({
                   key={chip}
                   type="button"
                   onClick={() => void submitQuery(chip)}
-                  className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-left text-xs font-medium text-emerald-950 transition hover:border-[#F97316] hover:bg-[#FFF7ED] hover:text-[#F97316] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] dark:border-slate-700 dark:bg-slate-800/80 dark:text-emerald-100 dark:hover:border-[#F97316] dark:hover:bg-[#F97316]/15 dark:hover:text-[#FB923C]"
+                  className="pop-hover rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-left text-xs font-medium text-emerald-950 transition hover:border-[#F97316] hover:bg-[#FFF7ED] hover:text-[#F97316] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] dark:border-slate-700 dark:bg-slate-800/80 dark:text-emerald-100 dark:hover:border-[#F97316] dark:hover:bg-[#F97316]/15 dark:hover:text-[#FB923C]"
                 >
                   {chip}
                 </button>
@@ -158,7 +158,7 @@ export function ConsultantChat({
         {messages.map((msg) => (
           <div
             key={msg.id}
-            className={`flex flex-col ${msg.role === "user" ? "items-end" : "items-start"}`}
+            className={`pop-in flex flex-col ${msg.role === "user" ? "items-end" : "items-start"}`}
           >
             <div
               className={`max-w-[92%] rounded-xl px-3.5 py-2.5 ${

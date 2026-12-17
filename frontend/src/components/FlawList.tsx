@@ -56,13 +56,14 @@ export function FlawList({ flaws }: FlawListProps) {
         <span className="text-xs font-medium text-slate-700 dark:text-slate-400">· High to Low</span>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white/95 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/92 dark:shadow-[0_12px_30px_rgba(0,0,0,0.45)]">
+      <div className="pop-hover overflow-hidden rounded-xl border border-[#E2E8F0] bg-white/95 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/92 dark:shadow-[0_12px_30px_rgba(0,0,0,0.45)]">
         {sorted.length > 0 ? (
           <ul className="divide-y divide-[#E2E8F0] dark:divide-slate-800">
             {sorted.map((flaw, idx) => (
               <li
                 key={flaw.id || idx}
-                className={`border-l-4 px-4 py-3.5 sm:px-5 ${SEVERITY_ACCENT[flaw.severity]}`}
+                style={{ animationDelay: `${idx * 60}ms` }}
+                className={`pop-in border-l-4 px-4 py-3.5 transition-colors hover:bg-[#F8FAFC]/80 dark:hover:bg-slate-800/40 sm:px-5 ${SEVERITY_ACCENT[flaw.severity]}`}
               >
                 <div className="flex items-start gap-3">
                   <span
@@ -87,7 +88,7 @@ export function FlawList({ flaws }: FlawListProps) {
                         {firstSentence(flaw.recommended_fix)}
                       </p>
                     ) : (
-                      <div className="space-y-2.5 pt-1 text-xs">
+                      <div className="pop-in space-y-2.5 pt-1 text-xs">
                         <div>
                           <div className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-slate-400">
                             Direct Page Evidence
