@@ -97,6 +97,15 @@ const TECH_STACK = [
   { label: "Deployment", value: "Vercel (Frontend) and Hugging Face Spaces Docker (Backend)" },
 ];
 
+const SECTION_NAV = [
+  { label: "Audit Calculator", href: "#auditor-calculator", primary: true },
+  { label: "Why This Tool", href: "#why-this-tool", primary: false },
+  { label: "How It Works", href: "#how-it-works", primary: false },
+  { label: "Core Principles", href: "#core-principles", primary: false },
+  { label: "Case Studies", href: "#case-studies", primary: false },
+  { label: "Tech Stack", href: "#tech-stack", primary: false },
+];
+
 export function HeroAndAboutIntro() {
   return (
     <section className="mx-auto max-w-4xl space-y-10 pb-8">
@@ -112,19 +121,29 @@ export function HeroAndAboutIntro() {
           in your report.
         </p>
 
-        <div className="pt-1">
-          <a
-            href="#auditor-calculator"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-5 py-2.5 text-xs font-bold text-white shadow-[0_8px_20px_rgba(249,115,22,0.30)] transition hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
-          >
-            Audit a landing page
-            <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-        </div>
+        <nav
+          aria-label="Jump to section"
+          className="flex flex-wrap items-center justify-center gap-2 pt-2"
+        >
+          {SECTION_NAV.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className={
+                item.primary
+                  ? "inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-4 py-2 text-xs font-bold text-white shadow-[0_8px_20px_rgba(249,115,22,0.30)] transition hover:-translate-y-0.5 hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
+                  : "inline-flex items-center rounded-lg border border-[#064E3B]/25 bg-white/85 px-3.5 py-2 text-xs font-bold text-[#064E3B] shadow-xs backdrop-blur-xs transition hover:-translate-y-0.5 hover:border-[#F97316] hover:bg-[#F97316] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] dark:border-[#10B981]/35 dark:bg-slate-900/85 dark:text-[#34D399] dark:hover:border-[#F97316] dark:hover:bg-[#F97316] dark:hover:text-white"
+              }
+            >
+              {item.label}
+              {item.primary && <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />}
+            </a>
+          ))}
+        </nav>
       </div>
 
       {/* Why This Tool Exists — Completely Frameless, Centered */}
-      <div className="mx-auto max-w-2xl space-y-3 py-2 text-center">
+      <div id="why-this-tool" className="mx-auto max-w-2xl scroll-mt-10 space-y-3 py-2 text-center">
         <h2 className="text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl">
           Why this tool exists
         </h2>
@@ -149,7 +168,7 @@ export function BelowCalculatorSections() {
   return (
     <div className="space-y-16 pt-12">
       {/* HOW IT WORKS — Frameless Numbered List */}
-      <section aria-labelledby="how-it-works-heading" className="space-y-5">
+      <section id="how-it-works" aria-labelledby="how-it-works-heading" className="scroll-mt-10 space-y-5">
         <h2
           id="how-it-works-heading"
           className="text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
@@ -180,7 +199,7 @@ export function BelowCalculatorSections() {
       </section>
 
       {/* CORE PRINCIPLES — Frameless 2x2 Typographic Grid */}
-      <section aria-labelledby="core-principles-heading" className="space-y-6">
+      <section id="core-principles" aria-labelledby="core-principles-heading" className="scroll-mt-10 space-y-6">
         <h2
           id="core-principles-heading"
           className="text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
@@ -203,7 +222,7 @@ export function BelowCalculatorSections() {
       </section>
 
       {/* CASE STUDIES — Frameless Rows */}
-      <section aria-labelledby="case-studies-heading" className="space-y-5">
+      <section id="case-studies" aria-labelledby="case-studies-heading" className="scroll-mt-10 space-y-5">
         <h2
           id="case-studies-heading"
           className="text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
@@ -244,7 +263,7 @@ export function BelowCalculatorSections() {
       </section>
 
       {/* ENGINEERING PORTFOLIO & TECH STACK — Frameless Ledger */}
-      <section aria-labelledby="portfolio-heading" className="space-y-5">
+      <section id="tech-stack" aria-labelledby="portfolio-heading" className="scroll-mt-10 space-y-5">
         <div className="mx-auto max-w-2xl space-y-2 text-center">
           <h2
             id="portfolio-heading"

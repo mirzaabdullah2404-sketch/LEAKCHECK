@@ -35,6 +35,7 @@
 html {
   background-color: var(--canvas);
   color: var(--ink);
+  scroll-behavior: smooth;
 }
 
 body {
