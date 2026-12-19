@@ -149,6 +149,10 @@ def create_app() -> FastAPI:
     StoreDep = Annotated[StateStore, Depends(get_store)]
     ScraperDep = Annotated[ResilientScraper, Depends(get_scraper)]
 
+    @application.get("/")
+    def root() -> dict[str, str]:
+        return {"service": "LeakCheck API", "status": "ok", "health": "/health", "docs": "/docs"}
+
     @application.get("/health")
     def health(store: StoreDep, scraper: ScraperDep) -> dict[str, Any]:
         return {
