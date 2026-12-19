@@ -62,7 +62,8 @@ def _parse_allowed_origins() -> list[str]:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    db_path = os.getenv("SQLITE_DB_PATH", "auditor_state.db")
+    default_db = "/tmp/auditor_state.db" if os.getenv("VERCEL") else "auditor_state.db"
+    db_path = os.getenv("SQLITE_DB_PATH", default_db)
     store = StateStore(db_path=db_path)
     store.load_presets()
 
@@ -111,17 +112,39 @@ def create_app() -> FastAPI:
         response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         return response
 
+    init_lock = threading.Lock()
+
     def get_store(request: Request) -> StateStore:
-        return request.app.state.store
+        store = getattr(request.app.state, "store", None)
+        if store is None:
+            with init_lock:
+                store = getattr(request.app.state, "store", None)
+                if store is None:
+                    default_db = "/tmp/auditor_state.db" if os.getenv("VERCEL") else "auditor_state.db"
+                    db_path = os.getenv("SQLITE_DB_PATH", default_db)
+                    store = StateStore(db_path=db_path)
+                    store.load_presets()
+                    request.app.state.store = store
+        return store
 
     def get_scraper(request: Request) -> ResilientScraper:
-        return request.app.state.scraper
+        scraper = getattr(request.app.state, "scraper", None)
+        if scraper is None:
+            with init_lock:
+                scraper = getattr(request.app.state, "scraper", None)
+                if scraper is None:
+                    scraper = ResilientScraper(max_concurrency=2)
+                    request.app.state.scraper = scraper
+        return scraper
 
     def _get_or_init_agent(request: Request) -> CROAuditAgent:
-        with request.app.state.agent_lock:
-            if request.app.state.agent is None:
-                request.app.state.agent = CROAuditAgent()
-            return request.app.state.agent
+        lock = getattr(request.app.state, "agent_lock", None) or init_lock
+        with lock:
+            agent = getattr(request.app.state, "agent", None)
+            if agent is None:
+                agent = CROAuditAgent()
+                request.app.state.agent = agent
+            return agent
 
     StoreDep = Annotated[StateStore, Depends(get_store)]
     ScraperDep = Annotated[ResilientScraper, Depends(get_scraper)]

@@ -1,10 +1,16 @@
 import asyncio
 import os
 import time
-from typing import Optional
+from typing import Any, Optional
 from urllib.parse import urljoin, urlparse
 import httpx
-from playwright.async_api import Browser, Playwright, Route, async_playwright
+try:
+    from playwright.async_api import Browser, Playwright, Route, async_playwright
+except ImportError:  # Serverless environments without Chromium (e.g. Vercel)
+    Browser = Any  # type: ignore[misc, assignment]
+    Playwright = Any  # type: ignore[misc, assignment]
+    Route = Any  # type: ignore[misc, assignment]
+    async_playwright = None  # type: ignore[assignment]
 from app.cache import StateStore, normalize_url
 from app.schemas import ScrapedPayload
 from app.scraper_utils import (
@@ -122,6 +128,8 @@ class ResilientScraper:
         return self._browser is not None and self._browser.is_connected()
 
     async def start(self) -> None:
+        if async_playwright is None:
+            return
         async with self._lifecycle_lock:
             if self.browser_ready:
                 return
@@ -196,6 +204,8 @@ class ResilientScraper:
             raise ScrapeError("Too many redirects (>5) during pre-flight check.")
 
     async def _tier1_playwright(self, url: str) -> ScrapedPayload:
+        if async_playwright is None:
+            raise ScrapeError("Tier 1 Playwright unavailable in serverless runtime.")
         if not self.browser_ready:
             try:
                 await self.start()

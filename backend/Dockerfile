@@ -6,8 +6,8 @@ WORKDIR /app
 # Create writable data directory for SQLite WAL state store
 RUN mkdir -p /data && chmod 777 /data
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt \
+COPY requirements.txt requirements-full.txt .
+RUN pip install --no-cache-dir -r requirements-full.txt \
     && playwright install chromium
 
 COPY app ./app
