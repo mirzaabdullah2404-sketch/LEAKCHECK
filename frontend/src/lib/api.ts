@@ -6,7 +6,15 @@ import type {
   PresetSummary,
 } from "@/types/audit";
 
-const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/+$/, "");
+const PRODUCTION_API_URL = "https://leakcheck-api-mu.vercel.app";
+const envApiUrl = (process.env.NEXT_PUBLIC_API_URL || "").trim();
+const API_BASE = (
+  envApiUrl && !envApiUrl.includes("hf.space")
+    ? envApiUrl
+    : process.env.NODE_ENV === "production"
+      ? PRODUCTION_API_URL
+      : "http://localhost:8000"
+).replace(/\/+$/, "");
 
 async function extractErrorMessage(res: Response): Promise<string> {
   try {
