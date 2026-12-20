@@ -162,6 +162,7 @@ def create_app() -> FastAPI:
             "status": "ok",
             "sqlite_ok": store.health_check(),
             "browser_ready": scraper.browser_ready,
+            "gemini_configured": bool(os.getenv("GEMINI_API_KEY", "").strip()),
         }
 
     @application.get("/presets")
