@@ -20,7 +20,6 @@ import { DottedWaves } from "@/components/DottedWaves";
 import { FlawList } from "@/components/FlawList";
 import { BelowCalculatorSections, HeroAndAboutIntro } from "@/components/LandingSections";
 import { MetricsCard } from "@/components/MetricsCard";
-import { ScrollProgressBar, ScrollReveal } from "@/components/ScrollReveal";
 import { fetchPresets, runAudit } from "@/lib/api";
 import {
   INDUSTRY_OPTIONS,
@@ -37,6 +36,14 @@ const LOADING_STAGES = [
 ];
 
 const ALLOWED_IMAGE_MIMES = new Set(["image/png", "image/jpeg", "image/webp"]);
+
+const NAV_LINKS = [
+  { label: "About", href: "#about" },
+  { label: "Auditor", href: "#auditor-calculator" },
+  { label: "How It Works", href: "#how-it-works" },
+  { label: "Case Studies", href: "#case-studies" },
+  { label: "Tech Stack", href: "#tech-stack" },
+];
 
 export default function HomePage() {
   const [presets, setPresets] = useState<PresetSummary[]>([]);
@@ -242,38 +249,85 @@ export default function HomePage() {
 
   return (
     <div className="relative min-h-screen text-slate-900 dark:text-slate-100">
-      <ScrollProgressBar />
       <DottedWaves theme={theme} />
 
-      {/* Floating Theme Toggle */}
-      <button
-        type="button"
-        onClick={toggleTheme}
-        aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-        className="fixed right-4 top-4 z-30 inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/40 bg-white/90 px-3.5 py-1.5 text-xs font-bold text-[#047857] shadow-[0_6px_18px_rgba(15,23,42,0.14)] backdrop-blur-md transition hover:-translate-y-0.5 hover:border-[#F97316] hover:text-[#F97316] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] dark:border-[#10B981]/50 dark:bg-slate-900/90 dark:text-[#34D399] dark:shadow-[0_6px_20px_rgba(0,0,0,0.45)] dark:hover:border-[#F97316] dark:hover:text-[#F97316]"
-      >
-        {theme === "dark" ? (
-          <>
-            <Sun className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
-            Light
-          </>
-        ) : (
-          <>
-            <Moon className="h-3.5 w-3.5 text-[#059669]" aria-hidden="true" />
-            Dark
-          </>
-        )}
-      </button>
+      {/* Sticky Website Navigation Bar */}
+      <header className="sticky top-0 z-30 border-b border-[#064E3B]/10 bg-[#F8FAFC]/80 backdrop-blur-md transition-colors dark:border-slate-800/80 dark:bg-[#060B14]/80">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+          <button
+            type="button"
+            onClick={handleReset}
+            className="text-sm font-extrabold tracking-tight text-[#064E3B] transition hover:text-[#F97316] dark:text-[#34D399] dark:hover:text-[#F97316]"
+          >
+            LEAKCHECK
+          </button>
+
+          {!activeAudit && (
+            <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="text-xs font-bold text-slate-800 transition hover:text-[#F97316] dark:text-slate-200 dark:hover:text-[#F97316]"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          )}
+
+          <div className="flex items-center gap-2.5">
+            {!activeAudit ? (
+              <a
+                href="#auditor-calculator"
+                className="hidden rounded-lg bg-[#F97316] px-3.5 py-1.5 text-xs font-bold text-white shadow-[0_4px_12px_rgba(249,115,22,0.28)] transition hover:bg-[#EA580C] sm:inline-flex"
+              >
+                Run Audit
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={handleReset}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-3 py-1.5 text-xs font-bold text-white shadow-[0_4px_12px_rgba(249,115,22,0.28)] transition hover:bg-[#EA580C]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                New Audit
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#10B981]/40 bg-white/90 px-3 py-1.5 text-xs font-bold text-[#047857] transition hover:border-[#F97316] hover:text-[#F97316] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] dark:border-[#10B981]/50 dark:bg-slate-900/90 dark:text-[#34D399] dark:hover:border-[#F97316] dark:hover:text-[#F97316]"
+            >
+              {theme === "dark" ? (
+                <>
+                  <Sun className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
+                  Light
+                </>
+              ) : (
+                <>
+                  <Moon className="h-3.5 w-3.5 text-[#059669]" aria-hidden="true" />
+                  Dark
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
 
       {/* Main */}
-      <main className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6">
+      <main className="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
         {!activeAudit ? (
-          /* STATE 1: ABOUT/HERO -> CALCULATOR & SAMPLE AUDITS -> HOW IT WORKS, CASE STUDIES & STACK */
+          /* STATE 1: FULL WEBSITE FLOW (ABOUT -> AUDITOR -> HOW IT WORKS -> CASE STUDIES -> STACK & FOOTER) */
           <>
           <HeroAndAboutIntro />
 
-          <ScrollReveal>
-            <div id="auditor-calculator" className="mx-auto max-w-2xl scroll-mt-10 space-y-8">
+          <section
+            id="auditor-calculator"
+            className="pop-in pop-delay-2 mx-auto max-w-2xl scroll-mt-20 space-y-8 py-10 sm:py-14"
+          >
             <div className="text-readability-glow space-y-1.5 text-center">
               <h2 className="text-xl font-extrabold tracking-tight text-[#064E3B] dark:text-[#34D399] sm:text-2xl">
                 Audit your landing page
@@ -513,25 +567,14 @@ export default function HomePage() {
               onRetry={() => void loadPresets()}
               onSelect={handleSelectPreset}
             />
-            </div>
-          </ScrollReveal>
-          <div className="mx-auto mt-10 max-w-5xl">
+          </section>
+          <div className="mx-auto mt-6 max-w-5xl">
             <BelowCalculatorSections />
           </div>
           </>
         ) : (
           /* STATE 2: REPORT + COLLAPSIBLE AUDIT ASSISTANT */
           <div className={`pop-in space-y-4 ${chatOpen ? "" : "mx-auto max-w-4xl"}`}>
-            <div className="flex justify-end">
-              <button
-                type="button"
-                onClick={handleReset}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                New Audit
-              </button>
-            </div>
             <div className={chatOpen ? "grid gap-6 lg:grid-cols-12" : "space-y-6"}>
               <div className={chatOpen ? "space-y-6 lg:col-span-7 xl:col-span-8" : "space-y-6"}>
                 <MetricsCard report={activeAudit.report} />

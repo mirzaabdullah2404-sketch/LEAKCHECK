@@ -147,10 +147,14 @@ export function HeroAndAboutIntro() {
   }, []);
 
   return (
-    <section ref={scopeRef} className="text-readability-glow mx-auto max-w-4xl space-y-10 pb-8">
+    <section
+      id="about"
+      ref={scopeRef}
+      className="text-readability-glow mx-auto max-w-4xl scroll-mt-20 space-y-12 py-4 sm:py-8"
+    >
       {/* Hero */}
-      <div className="space-y-4 text-center">
-        <h1 className="gsap-hero-title text-3xl font-extrabold uppercase tracking-tight text-[#F97316] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:drop-shadow-[0_2px_10px_rgba(249,115,22,0.35)] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
+      <div className="space-y-5 text-center">
+        <h1 className="gsap-hero-title text-3xl font-extrabold uppercase tracking-tight text-[#F97316] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:drop-shadow-[0_2px_10px_rgba(249,115,22,0.35)] sm:text-5xl lg:leading-[1.1]">
           Stop Guessing Why Your Paid Traffic Isn&apos;t Converting.
         </h1>
 
@@ -159,6 +163,12 @@ export function HeroAndAboutIntro() {
           inspection. Get evidence-backed diagnostics and a closed-book consultant grounded strictly
           in your report.
         </p>
+
+        <div className="gsap-hero-sub flex flex-wrap items-center justify-center gap-x-8 gap-y-2 pt-1 font-mono text-xs font-bold text-[#064E3B] dark:text-[#34D399]">
+          <span>3-Tier Live Scraper</span>
+          <span>Pure Python ROI Math</span>
+          <span>Closed-Book AI Chat</span>
+        </div>
 
         <nav
           aria-label="Jump to section"
@@ -407,12 +417,54 @@ export function BelowCalculatorSections() {
         </dl>
       </section>
 
-      {/* DISCLAIMER — Frameless Footer Note */}
-      <footer className="pb-6 text-center text-xs font-medium leading-relaxed text-slate-800 dark:text-slate-400">
-        <span className="font-bold text-[#064E3B] dark:text-[#34D399]">Note: </span>
-        LeakCheck provides automated diagnostics and financial estimates based on the numbers you
-        enter and general industry baselines. It does not edit your website, manage ad campaigns,
-        or replace legal, financial, or marketing advice.
+      {/* Website Footer & Disclaimer */}
+      <footer className="border-t border-[#064E3B]/15 pt-8 pb-6 dark:border-slate-800">
+        <div className="grid gap-6 text-xs sm:grid-cols-12">
+          <div className="space-y-1.5 sm:col-span-5">
+            <div className="text-sm font-extrabold tracking-tight text-[#064E3B] dark:text-[#34D399]">
+              LEAKCHECK
+            </div>
+            <p className="font-medium leading-relaxed text-slate-800 dark:text-slate-400">
+              Autonomous landing-page conversion and ad-spend auditor combining deterministic funnel
+              math, live scraping, and closed-book AI Q&amp;A.
+            </p>
+          </div>
+
+          <div className="space-y-1.5 sm:col-span-3">
+            <div className="font-bold text-[#064E3B] dark:text-[#34D399]">Sections</div>
+            <ul className="space-y-1 font-semibold text-slate-800 dark:text-slate-300">
+              <li>
+                <a href="#about" className="hover:text-[#F97316]">
+                  About
+                </a>
+              </li>
+              <li>
+                <a href="#auditor-calculator" className="hover:text-[#F97316]">
+                  Audit Calculator
+                </a>
+              </li>
+              <li>
+                <a href="#how-it-works" className="hover:text-[#F97316]">
+                  How It Works
+                </a>
+              </li>
+              <li>
+                <a href="#case-studies" className="hover:text-[#F97316]">
+                  Case Studies
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div className="space-y-1.5 sm:col-span-4">
+            <div className="font-bold text-[#064E3B] dark:text-[#34D399]">Note for Users</div>
+            <p className="font-medium leading-relaxed text-slate-800 dark:text-slate-400">
+              LeakCheck provides automated diagnostics and financial estimates based on your inputs
+              and general industry baselines. It does not edit your website or replace professional
+              advice.
+            </p>
+          </div>
+        </div>
       </footer>
     </div>
   );
