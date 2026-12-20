@@ -1,12 +1,9 @@
 "use client";
 
+import { useEffect, useRef, type MouseEvent } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown } from "lucide-react";
-import {
-  ParallaxHero,
-  ScrollReveal,
-  ScrollStagger,
-  ScrollStaggerItem,
-} from "@/components/ScrollReveal";
 
 const CASE_STUDIES = [
   {
@@ -14,7 +11,7 @@ const CASE_STUDIES = [
     client: "CloudFlow Analytics",
     beforeCvr: "1.4%",
     afterCvr: "3.6%",
-    saved: "$5,100/mo",
+    savedValue: 5100,
     topFix: "Moved the primary trial CTA above the fold and cut the signup form from 9 fields to 3.",
   },
   {
@@ -22,7 +19,7 @@ const CASE_STUDIES = [
     client: "Veloce Running Gear",
     beforeCvr: "1.1%",
     afterCvr: "2.7%",
-    saved: "$6,400/mo",
+    savedValue: 6400,
     topFix:
       "Cut hero media load time from 4.8s to 1.3s and placed shipping and return terms beside Add to Cart.",
   },
@@ -31,7 +28,7 @@ const CASE_STUDIES = [
     client: "Northstar Digital",
     beforeCvr: "1.25%",
     afterCvr: "4.1%",
-    saved: "$3,090/mo",
+    savedValue: 3090,
     topFix:
       "Replaced a passive portfolio headline with a clear service offer and added attributed client quotes.",
   },
@@ -94,13 +91,13 @@ const CORE_PRINCIPLES = [
 ];
 
 const TECH_STACK = [
-  { label: "Frontend", value: "Next.js, TypeScript, Tailwind CSS" },
+  { label: "Frontend", value: "Next.js, TypeScript, Tailwind CSS, GSAP" },
   {
     label: "Backend & AI",
     value: "Python, FastAPI, Pydantic v2, Google GenAI (Gemini 3.5 Flash Lite + Decision 2)",
   },
   { label: "Scraping & Media", value: "Playwright, Jina Reader, HTTPX, BeautifulSoup4, Pillow" },
-  { label: "Deployment", value: "Vercel (Frontend) and Hugging Face Spaces Docker (Backend)" },
+  { label: "Deployment", value: "Vercel (Frontend & Serverless Backend)" },
 ];
 
 const SECTION_NAV = [
@@ -112,16 +109,52 @@ const SECTION_NAV = [
   { label: "Tech Stack", href: "#tech-stack", primary: false },
 ];
 
+function handleMagneticMove(e: MouseEvent<HTMLAnchorElement>) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const el = e.currentTarget;
+  const rect = el.getBoundingClientRect();
+  const relX = (e.clientX - rect.left - rect.width / 2) * 0.22;
+  const relY = (e.clientY - rect.top - rect.height / 2) * 0.28;
+  gsap.to(el, { x: relX, y: relY, duration: 0.25, ease: "power2.out", overwrite: "auto" });
+}
+
+function handleMagneticLeave(e: MouseEvent<HTMLAnchorElement>) {
+  gsap.to(e.currentTarget, {
+    x: 0,
+    y: 0,
+    duration: 0.55,
+    ease: "elastic.out(1, 0.45)",
+    overwrite: "auto",
+  });
+}
+
 export function HeroAndAboutIntro() {
+  const scopeRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.from(".gsap-hero-title", { y: 28, opacity: 0, duration: 0.65 })
+        .from(".gsap-hero-sub", { y: 18, opacity: 0, duration: 0.5 }, "-=0.38")
+        .from(".gsap-nav-btn", { y: 14, opacity: 0, scale: 0.94, duration: 0.4, stagger: 0.055 }, "-=0.3")
+        .from(".gsap-why-block", { y: 20, opacity: 0, duration: 0.55 }, "-=0.2");
+    }, scopeRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="text-readability-glow mx-auto max-w-4xl space-y-10 pb-8">
-      {/* Hero with Scroll-Linked Parallax */}
-      <ParallaxHero className="pop-in space-y-4 text-center">
-        <h1 className="text-3xl font-extrabold uppercase tracking-tight text-[#F97316] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:drop-shadow-[0_2px_10px_rgba(249,115,22,0.35)] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
+    <section ref={scopeRef} className="text-readability-glow mx-auto max-w-4xl space-y-10 pb-8">
+      {/* Hero */}
+      <div className="space-y-4 text-center">
+        <h1 className="gsap-hero-title text-3xl font-extrabold uppercase tracking-tight text-[#F97316] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:drop-shadow-[0_2px_10px_rgba(249,115,22,0.35)] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
           Stop Guessing Why Your Paid Traffic Isn&apos;t Converting.
         </h1>
 
-        <p className="mx-auto max-w-2xl text-sm font-semibold leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-100 dark:drop-shadow-none sm:text-base">
+        <p className="gsap-hero-sub mx-auto max-w-2xl text-sm font-semibold leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-100 dark:drop-shadow-none sm:text-base">
           An AI conversion and ad-spend auditor that pairs exact funnel math with live visual page
           inspection. Get evidence-backed diagnostics and a closed-book consultant grounded strictly
           in your report.
@@ -135,10 +168,12 @@ export function HeroAndAboutIntro() {
             <a
               key={item.href}
               href={item.href}
+              onMouseMove={handleMagneticMove}
+              onMouseLeave={handleMagneticLeave}
               className={
                 item.primary
-                  ? "inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-4 py-2 text-xs font-bold text-white shadow-[0_8px_20px_rgba(249,115,22,0.30)] transition hover:-translate-y-0.5 hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
-                  : "inline-flex items-center rounded-lg border border-[#064E3B]/25 bg-white/85 px-3.5 py-2 text-xs font-bold text-[#064E3B] shadow-xs backdrop-blur-xs transition hover:-translate-y-0.5 hover:border-[#F97316] hover:bg-[#F97316] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] dark:border-[#10B981]/35 dark:bg-slate-900/85 dark:text-[#34D399] dark:hover:border-[#F97316] dark:hover:bg-[#F97316] dark:hover:text-white"
+                  ? "gsap-nav-btn inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-4 py-2 text-xs font-bold text-white shadow-[0_8px_20px_rgba(249,115,22,0.30)] transition-colors hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
+                  : "gsap-nav-btn inline-flex items-center rounded-lg border border-[#064E3B]/25 bg-white/85 px-3.5 py-2 text-xs font-bold text-[#064E3B] shadow-xs backdrop-blur-xs transition-colors hover:border-[#F97316] hover:bg-[#F97316] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] dark:border-[#10B981]/35 dark:bg-slate-900/85 dark:text-[#34D399] dark:hover:border-[#F97316] dark:hover:bg-[#F97316] dark:hover:text-white"
               }
             >
               {item.label}
@@ -146,51 +181,103 @@ export function HeroAndAboutIntro() {
             </a>
           ))}
         </nav>
-      </ParallaxHero>
+      </div>
 
-      {/* Why This Tool Exists — Scroll-Triggered Reveal */}
-      <ScrollReveal>
-        <div id="why-this-tool" className="mx-auto max-w-2xl scroll-mt-10 space-y-3 py-2 text-center">
-          <h2 className="text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl">
-            Why this tool exists
-          </h2>
-          <div className="space-y-3 text-sm font-semibold leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-100 dark:drop-shadow-none sm:text-base">
-            <p>
-              Most teams running paid ads know their monthly spend and conversion count, but not why
-              visitors leave without buying. Analytics suites bury you in charts, and open-ended AI
-              chatbots invent advice without seeing your page or running real math.
-            </p>
-            <p>
-              LeakCheck inspects your funnel numbers and your live landing page together. It flags
-              the friction points costing you conversions and puts every finding in a prioritized
-              report you can interrogate.
-            </p>
-          </div>
+      {/* Why This Tool Exists — Completely Frameless, Centered */}
+      <div
+        id="why-this-tool"
+        className="gsap-why-block mx-auto max-w-2xl scroll-mt-10 space-y-3 py-2 text-center"
+      >
+        <h2 className="text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl">
+          Why this tool exists
+        </h2>
+        <div className="space-y-3 text-sm font-semibold leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-100 dark:drop-shadow-none sm:text-base">
+          <p>
+            Most teams running paid ads know their monthly spend and conversion count, but not why
+            visitors leave without buying. Analytics suites bury you in charts, and open-ended AI
+            chatbots invent advice without seeing your page or running real math.
+          </p>
+          <p>
+            LeakCheck inspects your funnel numbers and your live landing page together. It flags
+            the friction points costing you conversions and puts every finding in a prioritized
+            report you can interrogate.
+          </p>
         </div>
-      </ScrollReveal>
+      </div>
     </section>
   );
 }
 
 export function BelowCalculatorSections() {
-  return (
-    <div className="text-readability-glow space-y-16 pt-12">
-      {/* HOW IT WORKS — Scroll-Staggered Sequence */}
-      <section id="how-it-works" aria-labelledby="how-it-works-heading" className="scroll-mt-10 space-y-5">
-        <ScrollReveal>
-          <h2
-            id="how-it-works-heading"
-            className="text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
-          >
-            How it works
-          </h2>
-        </ScrollReveal>
+  const containerRef = useRef<HTMLDivElement | null>(null);
 
-        <ScrollStagger className="space-y-5">
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      // Stagger each section's items cleanly as the user scrolls
+      const sections = gsap.utils.toArray<HTMLElement>(".gsap-scroll-section");
+      sections.forEach((sec) => {
+        const items = sec.querySelectorAll(".gsap-scroll-item");
+        gsap.from(items.length > 0 ? items : sec, {
+          y: 26,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sec,
+            start: "top 86%",
+            once: true,
+          },
+        });
+      });
+
+      // Count up monthly savings numbers in Sample Audit Outcomes on scroll
+      const counters = gsap.utils.toArray<HTMLElement>(".gsap-savings-counter");
+      counters.forEach((el) => {
+        const target = Number(el.dataset.target || "0");
+        const counterObj = { val: 0 };
+        gsap.to(counterObj, {
+          val: target,
+          duration: 1.15,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            once: true,
+          },
+          onUpdate: () => {
+            el.textContent = `$${Math.round(counterObj.val).toLocaleString()}/mo saved`;
+          },
+        });
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <div ref={containerRef} className="text-readability-glow space-y-16 pt-12">
+      {/* HOW IT WORKS — Frameless Numbered List */}
+      <section
+        id="how-it-works"
+        aria-labelledby="how-it-works-heading"
+        className="gsap-scroll-section scroll-mt-10 space-y-5"
+      >
+        <h2
+          id="how-it-works-heading"
+          className="gsap-scroll-item text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
+        >
+          How it works
+        </h2>
+
+        <ol className="space-y-5">
           {HOW_IT_WORKS.map((item) => (
-            <ScrollStaggerItem
+            <li
               key={item.step}
-              className="grid gap-2 sm:grid-cols-12 sm:gap-6"
+              className="gsap-scroll-item pop-hover grid gap-2 sm:grid-cols-12 sm:gap-6"
             >
               <div className="flex items-baseline gap-3 sm:col-span-4">
                 <span className="font-mono text-sm font-extrabold text-[#F97316]">
@@ -203,52 +290,56 @@ export function BelowCalculatorSections() {
               <p className="text-xs font-medium leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-200 dark:drop-shadow-none sm:col-span-8 sm:text-sm">
                 {item.description}
               </p>
-            </ScrollStaggerItem>
+            </li>
           ))}
-        </ScrollStagger>
+        </ol>
       </section>
 
-      {/* CORE PRINCIPLES — Scroll-Staggered 2x2 Grid */}
-      <section id="core-principles" aria-labelledby="core-principles-heading" className="scroll-mt-10 space-y-6">
-        <ScrollReveal>
-          <h2
-            id="core-principles-heading"
-            className="text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
-          >
-            Core principles
-          </h2>
-        </ScrollReveal>
+      {/* CORE PRINCIPLES — Frameless 2x2 Typographic Grid */}
+      <section
+        id="core-principles"
+        aria-labelledby="core-principles-heading"
+        className="gsap-scroll-section scroll-mt-10 space-y-6"
+      >
+        <h2
+          id="core-principles-heading"
+          className="gsap-scroll-item text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
+        >
+          Core principles
+        </h2>
 
-        <ScrollStagger className="grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-6 sm:grid-cols-2">
           {CORE_PRINCIPLES.map((principle) => (
-            <ScrollStaggerItem key={principle.title}>
+            <div key={principle.title} className="gsap-scroll-item pop-hover">
               <h3 className="text-sm font-extrabold text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-emerald-200 dark:drop-shadow-none">
                 {principle.title}
               </h3>
               <p className="mt-1.5 text-xs font-medium leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-200 dark:drop-shadow-none sm:text-sm">
                 {principle.description}
               </p>
-            </ScrollStaggerItem>
+            </div>
           ))}
-        </ScrollStagger>
+        </div>
       </section>
 
-      {/* CASE STUDIES — Scroll-Staggered Rows */}
-      <section id="case-studies" aria-labelledby="case-studies-heading" className="scroll-mt-10 space-y-5">
-        <ScrollReveal>
-          <h2
-            id="case-studies-heading"
-            className="text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
-          >
-            Sample audit outcomes
-          </h2>
-        </ScrollReveal>
+      {/* CASE STUDIES — Frameless Rows with GSAP Savings Count-Up */}
+      <section
+        id="case-studies"
+        aria-labelledby="case-studies-heading"
+        className="gsap-scroll-section scroll-mt-10 space-y-5"
+      >
+        <h2
+          id="case-studies-heading"
+          className="gsap-scroll-item text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
+        >
+          Sample audit outcomes
+        </h2>
 
-        <ScrollStagger className="space-y-6">
+        <div className="space-y-6">
           {CASE_STUDIES.map((cs) => (
-            <ScrollStaggerItem
+            <article
               key={cs.client}
-              className="grid gap-3 sm:grid-cols-12 sm:items-center sm:gap-6"
+              className="gsap-scroll-item pop-hover grid gap-3 sm:grid-cols-12 sm:items-center sm:gap-6"
             >
               <div className="sm:col-span-4">
                 <div className="text-sm font-extrabold text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-emerald-200 dark:drop-shadow-none">
@@ -264,21 +355,28 @@ export function BelowCalculatorSections() {
               </p>
 
               <div className="flex items-baseline justify-between gap-3 sm:col-span-3 sm:flex-col sm:items-end sm:gap-1">
-                <span className="font-mono text-sm font-extrabold tabular-nums text-[#F97316]">
-                  {cs.saved} saved
+                <span
+                  data-target={cs.savedValue}
+                  className="gsap-savings-counter font-mono text-sm font-extrabold tabular-nums text-[#F97316]"
+                >
+                  ${cs.savedValue.toLocaleString()}/mo saved
                 </span>
                 <span className="font-mono text-xs font-bold tabular-nums text-[#064E3B] dark:text-[#34D399]">
                   {cs.beforeCvr} to {cs.afterCvr} CVR
                 </span>
               </div>
-            </ScrollStaggerItem>
+            </article>
           ))}
-        </ScrollStagger>
+        </div>
       </section>
 
-      {/* ENGINEERING PORTFOLIO & TECH STACK — Scroll-Staggered Ledger */}
-      <section id="tech-stack" aria-labelledby="portfolio-heading" className="scroll-mt-10 space-y-5">
-        <ScrollReveal className="mx-auto max-w-2xl space-y-2 text-center">
+      {/* ENGINEERING PORTFOLIO & TECH STACK — Frameless Ledger */}
+      <section
+        id="tech-stack"
+        aria-labelledby="portfolio-heading"
+        className="gsap-scroll-section scroll-mt-10 space-y-5"
+      >
+        <div className="gsap-scroll-item mx-auto max-w-2xl space-y-2 text-center">
           <h2
             id="portfolio-heading"
             className="text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
@@ -290,34 +388,32 @@ export function BelowCalculatorSections() {
             structured multimodal output, deterministic Python tool-calling, and closed-book chat
             grounding.
           </p>
-        </ScrollReveal>
+        </div>
 
-        <ScrollStagger className="space-y-3">
+        <dl className="space-y-3">
           {TECH_STACK.map((row) => (
-            <ScrollStaggerItem
+            <div
               key={row.label}
-              className="grid gap-1 text-xs sm:grid-cols-12 sm:items-baseline sm:gap-4 sm:text-sm"
+              className="gsap-scroll-item grid gap-1 text-xs sm:grid-cols-12 sm:items-baseline sm:gap-4 sm:text-sm"
             >
-              <div className="font-extrabold text-[#064E3B] dark:text-[#34D399] sm:col-span-3">
+              <dt className="font-extrabold text-[#064E3B] dark:text-[#34D399] sm:col-span-3">
                 {row.label}
-              </div>
-              <div className="font-mono font-semibold text-slate-900 dark:text-slate-200 sm:col-span-9">
+              </dt>
+              <dd className="font-mono font-semibold text-slate-900 dark:text-slate-200 sm:col-span-9">
                 {row.value}
-              </div>
-            </ScrollStaggerItem>
+              </dd>
+            </div>
           ))}
-        </ScrollStagger>
+        </dl>
       </section>
 
-      {/* DISCLAIMER */}
-      <ScrollReveal>
-        <footer className="pb-6 text-center text-xs font-medium leading-relaxed text-slate-800 dark:text-slate-400">
-          <span className="font-bold text-[#064E3B] dark:text-[#34D399]">Note: </span>
-          LeakCheck provides automated diagnostics and financial estimates based on the numbers you
-          enter and general industry baselines. It does not edit your website, manage ad campaigns,
-          or replace legal, financial, or marketing advice.
-        </footer>
-      </ScrollReveal>
+      {/* DISCLAIMER — Frameless Footer Note */}
+      <footer className="pb-6 text-center text-xs font-medium leading-relaxed text-slate-800 dark:text-slate-400">
+        <span className="font-bold text-[#064E3B] dark:text-[#34D399]">Note: </span>
+        LeakCheck provides automated diagnostics and financial estimates based on the numbers you
+        enter and general industry baselines. It does not edit your website, manage ad campaigns,
+        or replace legal, financial, or marketing advice.
+      </footer>
     </div>
   );
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
 import { ExternalLink } from "lucide-react";
 import { formatCurrency } from "@/lib/format";
 import type { AuditReport } from "@/types/audit";
@@ -32,6 +34,50 @@ function safeExternalHref(url: string): string {
 export function MetricsCard({ report }: MetricsCardProps) {
   const fm = report.financial_metrics;
   const summaryBullets = toSummaryBullets(report.executive_summary);
+  const cardRef = useRef<HTMLElement | null>(null);
+  const scoreRef = useRef<HTMLSpanElement | null>(null);
+  const leakRef = useRef<HTMLDivElement | null>(null);
+  const barRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = gsap.context(() => {
+      if (scoreRef.current) {
+        const sObj = { val: 0 };
+        gsap.to(sObj, {
+          val: report.efficiency_score,
+          duration: 0.9,
+          ease: "power3.out",
+          onUpdate: () => {
+            if (scoreRef.current) {
+              scoreRef.current.textContent = String(Math.round(sObj.val));
+            }
+          },
+        });
+      }
+      if (leakRef.current) {
+        const lObj = { val: 0 };
+        gsap.to(lObj, {
+          val: fm.estimated_monthly_leak,
+          duration: 1.0,
+          ease: "power3.out",
+          onUpdate: () => {
+            if (leakRef.current) {
+              leakRef.current.textContent = formatCurrency(lObj.val, { wholeWhenLarge: true });
+            }
+          },
+        });
+      }
+      if (barRef.current) {
+        gsap.fromTo(
+          barRef.current,
+          { scaleX: 0, transformOrigin: "left center" },
+          { scaleX: 1, duration: 0.95, ease: "power3.out" },
+        );
+      }
+    }, cardRef);
+    return () => ctx.revert();
+  }, [report.efficiency_score, fm.estimated_monthly_leak, fm.conversion_rate]);
 
   const scoreTone =
     report.efficiency_score >= 75
@@ -46,7 +92,10 @@ export function MetricsCard({ report }: MetricsCardProps) {
       : 0;
 
   return (
-    <section className="pop-in pop-hover overflow-hidden rounded-xl border border-[#E2E8F0] bg-white/95 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/92 dark:shadow-[0_12px_30px_rgba(0,0,0,0.45)]">
+    <section
+      ref={cardRef}
+      className="pop-in pop-hover overflow-hidden rounded-xl border border-[#E2E8F0] bg-white/95 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/92 dark:shadow-[0_12px_30px_rgba(0,0,0,0.45)]"
+    >
       {/* Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] px-5 py-4 dark:border-slate-800">
         <div className="min-w-0 flex-1">
@@ -63,7 +112,7 @@ export function MetricsCard({ report }: MetricsCardProps) {
         </div>
 
         <div className={`flex items-baseline gap-1 rounded-lg border px-3 py-1.5 ${scoreTone}`}>
-          <span className="font-mono text-xl font-bold tabular-nums leading-none">
+          <span ref={scoreRef} className="font-mono text-xl font-bold tabular-nums leading-none">
             {report.efficiency_score}
           </span>
           <span className="font-mono text-xs opacity-70">/100</span>
@@ -82,7 +131,7 @@ export function MetricsCard({ report }: MetricsCardProps) {
       <div className="grid divide-y divide-[#E2E8F0] dark:divide-slate-800 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         <div className="pop-in pop-hover bg-[#FFF7ED] p-5 dark:bg-[#F97316]/10">
           <div className="text-xs font-medium text-slate-600 dark:text-slate-300">Monthly Ad Leak</div>
-          <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#F97316]">
+          <div ref={leakRef} className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#F97316]">
             {formatCurrency(fm.estimated_monthly_leak, { wholeWhenLarge: true })}
           </div>
           <div className="mt-1 text-xs text-slate-600 dark:text-slate-400">{fm.bottleneck_diagnosis}</div>
@@ -100,7 +149,8 @@ export function MetricsCard({ report }: MetricsCardProps) {
           </div>
           <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#E2E8F0] dark:bg-slate-800">
             <div
-              className={`h-full rounded-full transition-all ${
+              ref={barRef}
+              className={`h-full rounded-full ${
                 fm.conversion_rate >= fm.benchmark_rate ? "bg-[#10B981]" : "bg-[#F97316]"
               }`}
               style={{ width: `${cvrRatioPct}%` }}
