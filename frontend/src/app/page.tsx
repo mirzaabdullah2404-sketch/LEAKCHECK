@@ -20,6 +20,7 @@ import { DottedWaves } from "@/components/DottedWaves";
 import { FlawList } from "@/components/FlawList";
 import { BelowCalculatorSections, HeroAndAboutIntro } from "@/components/LandingSections";
 import { MetricsCard } from "@/components/MetricsCard";
+import { ScrollProgressBar, ScrollReveal } from "@/components/ScrollReveal";
 import { fetchPresets, runAudit } from "@/lib/api";
 import {
   INDUSTRY_OPTIONS,
@@ -241,6 +242,7 @@ export default function HomePage() {
 
   return (
     <div className="relative min-h-screen text-slate-900 dark:text-slate-100">
+      <ScrollProgressBar />
       <DottedWaves theme={theme} />
 
       {/* Floating Theme Toggle */}
@@ -270,7 +272,8 @@ export default function HomePage() {
           <>
           <HeroAndAboutIntro />
 
-          <div id="auditor-calculator" className="pop-in pop-delay-2 mx-auto max-w-2xl scroll-mt-10 space-y-8">
+          <ScrollReveal>
+            <div id="auditor-calculator" className="mx-auto max-w-2xl scroll-mt-10 space-y-8">
             <div className="text-readability-glow space-y-1.5 text-center">
               <h2 className="text-xl font-extrabold tracking-tight text-[#064E3B] dark:text-[#34D399] sm:text-2xl">
                 Audit your landing page
@@ -510,7 +513,8 @@ export default function HomePage() {
               onRetry={() => void loadPresets()}
               onSelect={handleSelectPreset}
             />
-          </div>
+            </div>
+          </ScrollReveal>
           <div className="mx-auto mt-10 max-w-5xl">
             <BelowCalculatorSections />
           </div>

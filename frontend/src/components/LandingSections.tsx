@@ -1,6 +1,12 @@
 "use client";
 
 import { ArrowDown } from "lucide-react";
+import {
+  ParallaxHero,
+  ScrollReveal,
+  ScrollStagger,
+  ScrollStaggerItem,
+} from "@/components/ScrollReveal";
 
 const CASE_STUDIES = [
   {
@@ -109,8 +115,8 @@ const SECTION_NAV = [
 export function HeroAndAboutIntro() {
   return (
     <section className="text-readability-glow mx-auto max-w-4xl space-y-10 pb-8">
-      {/* Hero */}
-      <div className="pop-in space-y-4 text-center">
+      {/* Hero with Scroll-Linked Parallax */}
+      <ParallaxHero className="pop-in space-y-4 text-center">
         <h1 className="text-3xl font-extrabold uppercase tracking-tight text-[#F97316] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:drop-shadow-[0_2px_10px_rgba(249,115,22,0.35)] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
           Stop Guessing Why Your Paid Traffic Isn&apos;t Converting.
         </h1>
@@ -140,26 +146,28 @@ export function HeroAndAboutIntro() {
             </a>
           ))}
         </nav>
-      </div>
+      </ParallaxHero>
 
-      {/* Why This Tool Exists — Completely Frameless, Centered */}
-      <div id="why-this-tool" className="pop-in pop-delay-1 mx-auto max-w-2xl scroll-mt-10 space-y-3 py-2 text-center">
-        <h2 className="text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl">
-          Why this tool exists
-        </h2>
-        <div className="space-y-3 text-sm font-semibold leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-100 dark:drop-shadow-none sm:text-base">
-          <p>
-            Most teams running paid ads know their monthly spend and conversion count, but not why
-            visitors leave without buying. Analytics suites bury you in charts, and open-ended AI
-            chatbots invent advice without seeing your page or running real math.
-          </p>
-          <p>
-            LeakCheck inspects your funnel numbers and your live landing page together. It flags
-            the friction points costing you conversions and puts every finding in a prioritized
-            report you can interrogate.
-          </p>
+      {/* Why This Tool Exists — Scroll-Triggered Reveal */}
+      <ScrollReveal>
+        <div id="why-this-tool" className="mx-auto max-w-2xl scroll-mt-10 space-y-3 py-2 text-center">
+          <h2 className="text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl">
+            Why this tool exists
+          </h2>
+          <div className="space-y-3 text-sm font-semibold leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-100 dark:drop-shadow-none sm:text-base">
+            <p>
+              Most teams running paid ads know their monthly spend and conversion count, but not why
+              visitors leave without buying. Analytics suites bury you in charts, and open-ended AI
+              chatbots invent advice without seeing your page or running real math.
+            </p>
+            <p>
+              LeakCheck inspects your funnel numbers and your live landing page together. It flags
+              the friction points costing you conversions and puts every finding in a prioritized
+              report you can interrogate.
+            </p>
+          </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }
@@ -167,20 +175,22 @@ export function HeroAndAboutIntro() {
 export function BelowCalculatorSections() {
   return (
     <div className="text-readability-glow space-y-16 pt-12">
-      {/* HOW IT WORKS — Frameless Numbered List */}
-      <section id="how-it-works" aria-labelledby="how-it-works-heading" className="pop-in scroll-mt-10 space-y-5">
-        <h2
-          id="how-it-works-heading"
-          className="text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
-        >
-          How it works
-        </h2>
+      {/* HOW IT WORKS — Scroll-Staggered Sequence */}
+      <section id="how-it-works" aria-labelledby="how-it-works-heading" className="scroll-mt-10 space-y-5">
+        <ScrollReveal>
+          <h2
+            id="how-it-works-heading"
+            className="text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
+          >
+            How it works
+          </h2>
+        </ScrollReveal>
 
-        <ol className="space-y-5">
+        <ScrollStagger className="space-y-5">
           {HOW_IT_WORKS.map((item) => (
-            <li
+            <ScrollStaggerItem
               key={item.step}
-              className="pop-hover grid gap-2 sm:grid-cols-12 sm:gap-6"
+              className="grid gap-2 sm:grid-cols-12 sm:gap-6"
             >
               <div className="flex items-baseline gap-3 sm:col-span-4">
                 <span className="font-mono text-sm font-extrabold text-[#F97316]">
@@ -193,48 +203,52 @@ export function BelowCalculatorSections() {
               <p className="text-xs font-medium leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-200 dark:drop-shadow-none sm:col-span-8 sm:text-sm">
                 {item.description}
               </p>
-            </li>
+            </ScrollStaggerItem>
           ))}
-        </ol>
+        </ScrollStagger>
       </section>
 
-      {/* CORE PRINCIPLES — Frameless 2x2 Typographic Grid */}
-      <section id="core-principles" aria-labelledby="core-principles-heading" className="pop-in pop-delay-1 scroll-mt-10 space-y-6">
-        <h2
-          id="core-principles-heading"
-          className="text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
-        >
-          Core principles
-        </h2>
+      {/* CORE PRINCIPLES — Scroll-Staggered 2x2 Grid */}
+      <section id="core-principles" aria-labelledby="core-principles-heading" className="scroll-mt-10 space-y-6">
+        <ScrollReveal>
+          <h2
+            id="core-principles-heading"
+            className="text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
+          >
+            Core principles
+          </h2>
+        </ScrollReveal>
 
-        <div className="grid gap-6 sm:grid-cols-2">
+        <ScrollStagger className="grid gap-6 sm:grid-cols-2">
           {CORE_PRINCIPLES.map((principle) => (
-            <div key={principle.title} className="pop-hover">
+            <ScrollStaggerItem key={principle.title}>
               <h3 className="text-sm font-extrabold text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-emerald-200 dark:drop-shadow-none">
                 {principle.title}
               </h3>
               <p className="mt-1.5 text-xs font-medium leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-200 dark:drop-shadow-none sm:text-sm">
                 {principle.description}
               </p>
-            </div>
+            </ScrollStaggerItem>
           ))}
-        </div>
+        </ScrollStagger>
       </section>
 
-      {/* CASE STUDIES — Frameless Rows */}
-      <section id="case-studies" aria-labelledby="case-studies-heading" className="pop-in pop-delay-2 scroll-mt-10 space-y-5">
-        <h2
-          id="case-studies-heading"
-          className="text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
-        >
-          Sample audit outcomes
-        </h2>
+      {/* CASE STUDIES — Scroll-Staggered Rows */}
+      <section id="case-studies" aria-labelledby="case-studies-heading" className="scroll-mt-10 space-y-5">
+        <ScrollReveal>
+          <h2
+            id="case-studies-heading"
+            className="text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
+          >
+            Sample audit outcomes
+          </h2>
+        </ScrollReveal>
 
-        <div className="space-y-6">
+        <ScrollStagger className="space-y-6">
           {CASE_STUDIES.map((cs) => (
-            <article
+            <ScrollStaggerItem
               key={cs.client}
-              className="pop-hover grid gap-3 sm:grid-cols-12 sm:items-center sm:gap-6"
+              className="grid gap-3 sm:grid-cols-12 sm:items-center sm:gap-6"
             >
               <div className="sm:col-span-4">
                 <div className="text-sm font-extrabold text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-emerald-200 dark:drop-shadow-none">
@@ -257,14 +271,14 @@ export function BelowCalculatorSections() {
                   {cs.beforeCvr} to {cs.afterCvr} CVR
                 </span>
               </div>
-            </article>
+            </ScrollStaggerItem>
           ))}
-        </div>
+        </ScrollStagger>
       </section>
 
-      {/* ENGINEERING PORTFOLIO & TECH STACK — Frameless Ledger */}
-      <section id="tech-stack" aria-labelledby="portfolio-heading" className="pop-in pop-delay-3 scroll-mt-10 space-y-5">
-        <div className="mx-auto max-w-2xl space-y-2 text-center">
+      {/* ENGINEERING PORTFOLIO & TECH STACK — Scroll-Staggered Ledger */}
+      <section id="tech-stack" aria-labelledby="portfolio-heading" className="scroll-mt-10 space-y-5">
+        <ScrollReveal className="mx-auto max-w-2xl space-y-2 text-center">
           <h2
             id="portfolio-heading"
             className="text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
@@ -276,32 +290,34 @@ export function BelowCalculatorSections() {
             structured multimodal output, deterministic Python tool-calling, and closed-book chat
             grounding.
           </p>
-        </div>
+        </ScrollReveal>
 
-        <dl className="space-y-3">
+        <ScrollStagger className="space-y-3">
           {TECH_STACK.map((row) => (
-            <div
+            <ScrollStaggerItem
               key={row.label}
               className="grid gap-1 text-xs sm:grid-cols-12 sm:items-baseline sm:gap-4 sm:text-sm"
             >
-              <dt className="font-extrabold text-[#064E3B] dark:text-[#34D399] sm:col-span-3">
+              <div className="font-extrabold text-[#064E3B] dark:text-[#34D399] sm:col-span-3">
                 {row.label}
-              </dt>
-              <dd className="font-mono font-semibold text-slate-900 dark:text-slate-200 sm:col-span-9">
+              </div>
+              <div className="font-mono font-semibold text-slate-900 dark:text-slate-200 sm:col-span-9">
                 {row.value}
-              </dd>
-            </div>
+              </div>
+            </ScrollStaggerItem>
           ))}
-        </dl>
+        </ScrollStagger>
       </section>
 
-      {/* DISCLAIMER — Frameless Footer Note */}
-      <footer className="pb-6 text-center text-xs font-medium leading-relaxed text-slate-800 dark:text-slate-400">
-        <span className="font-bold text-[#064E3B] dark:text-[#34D399]">Note: </span>
-        LeakCheck provides automated diagnostics and financial estimates based on the numbers you
-        enter and general industry baselines. It does not edit your website, manage ad campaigns,
-        or replace legal, financial, or marketing advice.
-      </footer>
+      {/* DISCLAIMER */}
+      <ScrollReveal>
+        <footer className="pb-6 text-center text-xs font-medium leading-relaxed text-slate-800 dark:text-slate-400">
+          <span className="font-bold text-[#064E3B] dark:text-[#34D399]">Note: </span>
+          LeakCheck provides automated diagnostics and financial estimates based on the numbers you
+          enter and general industry baselines. It does not edit your website, manage ad campaigns,
+          or replace legal, financial, or marketing advice.
+        </footer>
+      </ScrollReveal>
     </div>
   );
 }
