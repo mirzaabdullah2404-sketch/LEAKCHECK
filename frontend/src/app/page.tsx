@@ -16,7 +16,6 @@ import {
 } from "lucide-react";
 import { ConsultantChat } from "@/components/ConsultantChat";
 import { DemoPresets } from "@/components/DemoPresets";
-import { DottedWaves } from "@/components/DottedWaves";
 import { FlawList } from "@/components/FlawList";
 import { BelowCalculatorSections, HeroAndAboutIntro } from "@/components/LandingSections";
 import { MetricsCard } from "@/components/MetricsCard";
@@ -79,12 +78,7 @@ export default function HomePage() {
     } catch {
       saved = null;
     }
-    const initial: "light" | "dark" =
-      saved === "dark" || saved === "light"
-        ? saved
-        : window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light";
+    const initial: "light" | "dark" = saved === "dark" ? "dark" : "light";
     setTheme(initial);
     document.documentElement.classList.toggle("dark", initial === "dark");
   }, []);
@@ -286,9 +280,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="relative min-h-screen text-slate-900 dark:text-slate-100">
-      <DottedWaves theme={theme} />
-
+    <div className="relative min-h-screen bg-white text-slate-900 dark:bg-[#060B14] dark:text-slate-100">
       {/* Cruelx-style Sticky 3-Zone Navigation Bar */}
       <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/88 backdrop-blur-md transition-colors dark:border-slate-800/80 dark:bg-[#060B14]/88">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
