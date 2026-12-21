@@ -265,11 +265,13 @@ export function BelowCalculatorSections() {
       });
     }, containerRef);
 
-    // Refresh ScrollTrigger when async presets load and shift document height above us
+    // Refresh ScrollTrigger positions when async presets load and shift layout height
     const ro = new ResizeObserver(() => {
       ScrollTrigger.refresh();
     });
-    ro.observe(document.body);
+    if (document.body) {
+      ro.observe(document.body);
+    }
 
     return () => {
       ro.disconnect();

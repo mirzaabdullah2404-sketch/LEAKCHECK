@@ -202,11 +202,10 @@ class StateStore:
                 (session_id, report.model_dump_json(), screenshot_base64, now, now + ttl_seconds),
             )
 
-    def _sign_preset_nonce(self, preset_id: str, nonce: str) -> str:
-        secret = (os.getenv("SESSION_HMAC_SECRET") or os.getenv("GEMINI_API_KEY") or "leakcheck-preset-key").encode(
-            "utf-8"
-        )
-        return hmac.new(secret, f"{preset_id}:{nonce}".encode("utf-8"), hashlib.sha256).hexdigest()[:16]
+    def _preset_sig(self, preset_id: str, nonce: str) -> str:
+        secret = (os.getenv("GEMINI_API_KEY", "").strip() or "leakcheck-local-preset-key").encode("utf-8")
+        msg = f"{preset_id}:{nonce}".encode("utf-8")
+        return hmac.new(secret, msg, hashlib.sha256).hexdigest()[:16]
 
     def get_session(self, session_id: str) -> Optional[tuple[AuditReport, Optional[str]]]:
         now = time.time()
@@ -218,15 +217,13 @@ class StateStore:
             if row and row["expires_at"] > now:
                 return AuditReport.model_validate_json(row["report_json"]), row["screenshot_base64"]
 
-        # Stateless HMAC-verified fallback for minted preset sessions across serverless containers
+        # Stateless HMAC-verified preset fallback across serverless containers / cold starts
         if session_id.startswith("preset:"):
             parts = session_id.split(":", 2)
             if len(parts) == 3 and parts[1] in self._preset_templates and "." in parts[2]:
-                preset_id = parts[1]
                 nonce, sig = parts[2].rsplit(".", 1)
-                expected = self._sign_preset_nonce(preset_id, nonce)
-                if nonce and hmac.compare_digest(sig, expected):
-                    preset = self._preset_templates[preset_id]
+                if nonce and hmac.compare_digest(sig, self._preset_sig(parts[1], nonce)):
+                    preset = self._preset_templates[parts[1]]
                     return preset.report, preset.screenshot_base64
         return None
 
@@ -292,8 +289,8 @@ class StateStore:
     def get_presets(self) -> list[PresetSummary]:
         minted: list[PresetSummary] = []
         for preset in self._preset_templates.values():
-            nonce = uuid.uuid4().hex[:16]
-            sig = self._sign_preset_nonce(preset.preset_id, nonce)
+            nonce = uuid.uuid4().hex[:12]
+            sig = self._preset_sig(preset.preset_id, nonce)
             session_id = f"preset:{preset.preset_id}:{nonce}.{sig}"
             minted.append(preset.model_copy(update={"session_id": session_id}))
         return minted

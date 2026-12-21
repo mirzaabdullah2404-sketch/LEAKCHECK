@@ -43,8 +43,9 @@ export function ConsultantChat({
   ];
 
   useEffect(() => {
-    if (!isOpen || !listRef.current) return;
-    listRef.current.scrollTop = listRef.current.scrollHeight;
+    if (isOpen && listRef.current) {
+      listRef.current.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
+    }
   }, [messages.length, sending, isOpen]);
 
   async function submitQuery(query: string, options?: { isRetry?: boolean }) {
@@ -184,26 +185,26 @@ export function ConsultantChat({
               )}
 
               {msg.toolUsed && msg.simulation && (
-                <div className="mt-3 rounded-lg border border-[#10B981]/30 bg-[#ECFDF5]/60 p-3 dark:bg-emerald-950/60">
+                <div className="mt-3 rounded-lg border border-[#10B981]/30 bg-[#ECFDF5]/60 p-3 dark:border-[#10B981]/35 dark:bg-emerald-950/60">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-[#059669] dark:text-[#34D399]">
                     What-If Projection
                   </div>
                   <div className="mt-2 grid grid-cols-2 gap-2.5 text-xs">
                     <div>
                       <span className="text-slate-500 dark:text-slate-400">Conversions</span>
-                      <div className="font-mono font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+                      <div className="font-mono font-semibold tabular-nums text-slate-900 dark:text-white">
                         {msg.simulation.projected_conversions}
                       </div>
                     </div>
                     <div>
                       <span className="text-slate-500 dark:text-slate-400">CPA</span>
-                      <div className="font-mono font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+                      <div className="font-mono font-semibold tabular-nums text-slate-900 dark:text-white">
                         {formatCurrency(msg.simulation.projected_cpa)}
                       </div>
                     </div>
                     <div>
                       <span className="text-slate-500 dark:text-slate-400">Monthly Leak</span>
-                      <div className="font-mono font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+                      <div className="font-mono font-semibold tabular-nums text-slate-900 dark:text-white">
                         {formatCurrency(msg.simulation.projected_monthly_leak)}
                       </div>
                     </div>

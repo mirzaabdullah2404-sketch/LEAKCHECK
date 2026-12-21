@@ -37,6 +37,9 @@ export function MetricsCard({ report }: MetricsCardProps) {
   const [copied, setCopied] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
   const cardRef = useRef<HTMLElement | null>(null);
+  const scoreRef = useRef<HTMLSpanElement | null>(null);
+  const leakRef = useRef<HTMLDivElement | null>(null);
+  const barRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     return () => {
@@ -45,9 +48,6 @@ export function MetricsCard({ report }: MetricsCardProps) {
       }
     };
   }, []);
-  const scoreRef = useRef<HTMLSpanElement | null>(null);
-  const leakRef = useRef<HTMLDivElement | null>(null);
-  const barRef = useRef<HTMLDivElement | null>(null);
 
   async function handleCopyReport() {
     const lines = [

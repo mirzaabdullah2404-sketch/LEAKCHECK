@@ -14,6 +14,7 @@ except ImportError:  # Serverless environments without Chromium (e.g. Vercel)
 from app.cache import StateStore, normalize_url
 from app.schemas import ScrapedPayload
 from app.scraper_utils import (
+    MAX_MANUAL_IMAGE_BYTES,
     NonBusinessPageError,
     SSRFError,
     assert_business_url,
@@ -339,11 +340,12 @@ class ResilientScraper:
         )
 
     async def _fetch_serverless_screenshot(self, url: str) -> Optional[str]:
-        """Best-effort free desktop screenshot via Microlink with SSRF & byte-cap guards."""
+        """Best-effort free desktop screenshot via Microlink when Playwright is unavailable."""
         if self._http_transport is not None:
             return None
         if os.getenv("DISABLE_REMOTE_SCREENSHOT", "").strip().lower() == "true":
             return None
+        max_img_bytes = MAX_MANUAL_IMAGE_BYTES * 2
         try:
             async with httpx.AsyncClient(timeout=5.0, follow_redirects=False) as client:
                 meta_resp = await client.get(
@@ -358,20 +360,18 @@ class ResilientScraper:
                 ss_url = ss_obj.get("url") if isinstance(ss_obj, dict) else None
                 if not ss_url or not isinstance(ss_url, str):
                     return None
-
-                current_ss = ss_url
-                raw_bytes = b""
+                current_ss_url = ss_url
+                raw_bytes: Optional[bytes] = None
                 for _ in range(MAX_REDIRECT_HOPS + 1):
-                    await asyncio.to_thread(assert_public_url, current_ss)
-                    async with client.stream("GET", current_ss) as img_resp:
+                    await asyncio.to_thread(assert_public_url, current_ss_url)
+                    async with client.stream("GET", current_ss_url) as img_resp:
                         if img_resp.is_redirect and img_resp.headers.get("location"):
-                            current_ss = urljoin(current_ss, img_resp.headers["location"])
+                            current_ss_url = urljoin(current_ss_url, img_resp.headers["location"])
                             continue
                         if img_resp.status_code != 200:
                             return None
                         chunks: list[bytes] = []
                         total = 0
-                        max_img_bytes = 6 * 1024 * 1024
                         async for chunk in img_resp.aiter_bytes():
                             total += len(chunk)
                             if total > max_img_bytes:

@@ -251,14 +251,14 @@ def build_cro_section_inventory(
 
 
 def _balanced_truncate(prefix: str, body: str, max_chars: int) -> str:
-    """Keep full prefix (capped <=45% of budget) + top 70% and bottom 30% of body."""
+    """Keep prefix (capped at 45% of budget) + top 70% and bottom 30% of body so lower-page sections stay visible."""
     combined = f"{prefix}\n\n{body}" if prefix else body
     if len(combined) <= max_chars:
         return combined
-    marker = "\n[...MIDDLE TRUNCATED...]\n"
     max_prefix = int(max_chars * 0.45)
     if prefix and len(prefix) > max_prefix:
-        prefix = prefix[: max(0, max_prefix - 12)].rstrip() + "\n[TRIMMED]"
+        prefix = prefix[:max_prefix].rstrip()
+    marker = "\n[...MIDDLE TRUNCATED...]\n"
     remaining = max_chars - len(prefix) - (2 if prefix else 0) - len(marker)
     if remaining <= 80:
         suffix = "\n[TRUNCATED]"
@@ -330,15 +330,15 @@ def prune_html_to_text(html: str, max_chars: int = 5500) -> str:
     body_text = soup.body.get_text(" ", strip=True) if soup.body else soup.get_text(" ", strip=True)
     body_text = " ".join(body_text.split())
 
-    # Scan main content (excluding nav/header/footer chrome) for CRO sections to avoid bare nav-link false positives
-    content_soup = BeautifulSoup(str(soup.body or soup), "lxml")
-    for chrome in content_soup(["nav", "header", "footer"]):
+    # Exclude bare header/nav/footer links when computing section presence to prevent false YES flags
+    main_soup = BeautifulSoup(str(soup.body or soup), "lxml")
+    for chrome in main_soup(["nav", "header", "footer"]):
         chrome.decompose()
-    main_content_text = " ".join(content_soup.get_text(" ", strip=True).split())
-    inventory_text = main_content_text if len(main_content_text) >= 120 else body_text
+    main_text = " ".join(main_soup.get_text(" ", strip=True).split())
+    inventory_source = main_text if len(main_text) >= 100 else body_text
 
     inventory = build_cro_section_inventory(
-        inventory_text,
+        inventory_source,
         cta_count=len(unique_ctas),
         form_field_count=len(unique_fields),
         has_blockquotes=has_blockquotes,

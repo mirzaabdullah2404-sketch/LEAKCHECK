@@ -122,3 +122,20 @@ def test_presets_mint_isolated_per_visitor_sessions(tmp_path):
     store.append_chat_turn(sess_a, "user", "Visitor A private question")
     assert len(store.get_chat_history(sess_a)) == 1
     assert len(store.get_chat_history(sess_b)) == 0
+
+
+def test_preset_stateless_hmac_survives_fresh_store_and_rejects_forgery(tmp_path):
+    store_a = StateStore(str(tmp_path / "a.db"))
+    presets = store_a.load_presets()
+    signed_id = presets[0].session_id
+
+    # Simulate a different Vercel serverless instance with a fresh empty /tmp SQLite DB
+    store_b = StateStore(str(tmp_path / "b.db"))
+    store_b.load_presets()
+    recovered = store_b.get_session(signed_id)
+    assert recovered is not None
+    assert recovered[0].url == presets[0].report.url
+
+    # Forged preset IDs must still be rejected
+    assert store_b.get_session("preset:saas-crm:forged-attacker-id") is None
+    assert store_b.get_session("preset:saas-crm:abcdef123456.0000000000000000") is None

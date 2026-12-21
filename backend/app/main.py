@@ -1,6 +1,5 @@
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
-import asyncio
 import logging
 import os
 import threading
@@ -43,22 +42,27 @@ class _SlidingWindowLimiter:
                 retry_after = max(1, int(self.window_seconds - (now - bucket[0])) + 1)
                 return False, retry_after
             bucket.append(now)
-            # Evict stale keys periodically to bound RAM in warm serverless containers
+            # Evict stale keys periodically to bound memory in warm serverless containers
             if len(self._hits) > 500:
-                stale = [k for k, dq in self._hits.items() if not dq or dq[-1] <= cutoff]
-                for k in stale:
+                stale_keys = [k for k, q in self._hits.items() if not q or q[-1] <= cutoff]
+                for k in stale_keys:
                     self._hits.pop(k, None)
             return True, 0
 
 
 def _client_ip(request: Request) -> str:
-    for header in ("x-vercel-forwarded-for", "x-real-ip", "x-forwarded-for"):
-        raw = request.headers.get(header, "").strip()
-        if raw:
-            # Prefer rightmost proxy-appended IP on x-forwarded-for, or direct edge header
-            parts = [p.strip() for p in raw.split(",") if p.strip()]
-            if parts:
-                return parts[-1] if header == "x-forwarded-for" else parts[0]
+    vercel_ip = request.headers.get("x-vercel-forwarded-for", "").strip()
+    if vercel_ip:
+        return vercel_ip.split(",", 1)[0].strip()
+    real_ip = request.headers.get("x-real-ip", "").strip()
+    if real_ip:
+        return real_ip
+    forwarded = request.headers.get("x-forwarded-for", "").strip()
+    if forwarded:
+        # Rightmost hop added by trusted reverse proxy resists leftmost spoofed XFF headers
+        last_ip = forwarded.split(",")[-1].strip()
+        if last_ip:
+            return last_ip
     return request.client.host if request.client else "unknown"
 
 
@@ -101,7 +105,7 @@ def create_app() -> FastAPI:
         CORSMiddleware,
         allow_origins=_parse_allowed_origins(),
         allow_origin_regex=os.getenv(
-            "ALLOWED_ORIGIN_REGEX", r"^https://leakcheck(-[a-zA-Z0-9-]+)?\.vercel\.app$"
+            "ALLOWED_ORIGIN_REGEX", r"^https://leakcheck(?:-[a-zA-Z0-9-]+)?\.vercel\.app$"
         ),
         allow_credentials=False,
         allow_methods=["GET", "POST", "OPTIONS"],
@@ -231,8 +235,9 @@ def create_app() -> FastAPI:
                 headers={"Retry-After": str(retry_after)},
             )
         try:
-            # Verify session exists asynchronously before initializing/calling AI so missing sessions always return 404
-            session = await asyncio.to_thread(store.get_session, payload.session_id)
+            # Verify session exists before initializing/calling AI so missing sessions always return 404
+            import asyncio as _asyncio
+            session = await _asyncio.to_thread(store.get_session, payload.session_id)
             if session is None:
                 raise SessionNotFoundError(
                     f"Session '{payload.session_id}' was not found or has expired."

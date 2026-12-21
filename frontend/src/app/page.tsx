@@ -76,7 +76,7 @@ export default function HomePage() {
     try {
       saved = window.localStorage.getItem("leakcheck-theme");
     } catch {
-      // Restricted storage context
+      saved = null;
     }
     const initial: "light" | "dark" =
       saved === "dark" || saved === "light"
@@ -95,7 +95,7 @@ export default function HomePage() {
       try {
         window.localStorage.setItem("leakcheck-theme", next);
       } catch {
-        // Ignore restricted storage errors
+        // Ignore restricted storage contexts
       }
       return next;
     });
@@ -161,43 +161,37 @@ export default function HomePage() {
       clearScreenshot();
       return;
     }
-    // Client-side resize & compress to WebP/JPEG so base64 always stays well under Vercel's 4.5 MB edge cap
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result !== "string") return;
-      const img = new Image();
+      const img = new window.Image();
       img.onload = () => {
-        try {
-          const maxWidth = 1280;
-          const maxHeight = 2000;
-          const scale = Math.min(1, maxWidth / img.width);
-          const targetW = Math.max(1, Math.round(img.width * scale));
-          const targetH = Math.min(maxHeight, Math.max(1, Math.round(img.height * scale)));
-          const canvas = document.createElement("canvas");
-          canvas.width = targetW;
-          canvas.height = targetH;
-          const ctx = canvas.getContext("2d");
-          if (!ctx) throw new Error("Canvas unavailable");
-          ctx.drawImage(img, 0, 0, targetW, targetH, 0, 0, targetW, targetH);
-          let compressed = canvas.toDataURL("image/webp", 0.8);
-          if (!compressed.startsWith("data:image/webp")) {
-            compressed = canvas.toDataURL("image/jpeg", 0.8);
-          }
-          if (compressed.length > 3_500_000) {
-            setError("Compressed screenshot is still too large. Try a smaller image.");
-            clearScreenshot();
-            return;
-          }
-          setManualScreenshot(compressed);
-          setScreenshotName(file.name);
-          setError(null);
-        } catch {
-          setError("Could not process screenshot image. Try another file.");
+        const maxW = 1280;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.min(2000, Math.round(img.height * scale)));
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          setError("Could not process screenshot image.");
           clearScreenshot();
+          return;
         }
+        ctx.drawImage(img, 0, 0, w, h);
+        const compressed = canvas.toDataURL("image/webp", 0.78);
+        if (compressed.length > 3_500_000) {
+          setError("Compressed screenshot exceeds 3.5 MB serverless limit. Try a smaller crop.");
+          clearScreenshot();
+          return;
+        }
+        setManualScreenshot(compressed);
+        setScreenshotName(file.name);
+        setError(null);
       };
       img.onerror = () => {
-        setError("Could not decode screenshot image. Try another file.");
+        setError("Could not decode screenshot file. Try another image.");
         clearScreenshot();
       };
       img.src = reader.result;
@@ -387,6 +381,7 @@ export default function HomePage() {
                 className="pointer-events-none absolute -inset-x-6 -inset-y-4 -z-10 rounded-3xl bg-radial from-[#10B981]/18 via-[#FFF7ED]/35 to-transparent blur-2xl dark:from-[#10B981]/20 dark:via-[#F97316]/10"
               />
               <form onSubmit={handleAuditSubmit} className="space-y-5">
+              <fieldset disabled={submitting} className="space-y-5 disabled:opacity-75">
               <div>
                 <label
                   className="text-readability-glow block text-sm font-bold tracking-tight text-[#064E3B] dark:text-[#34D399]"
@@ -540,6 +535,7 @@ export default function HomePage() {
                   </div>
                 )}
               </div>
+              </fieldset>
 
               {error && (
                 <div
