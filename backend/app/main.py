@@ -1,5 +1,6 @@
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
+import asyncio
 import logging
 import os
 import threading
@@ -42,15 +43,22 @@ class _SlidingWindowLimiter:
                 retry_after = max(1, int(self.window_seconds - (now - bucket[0])) + 1)
                 return False, retry_after
             bucket.append(now)
+            # Evict stale keys periodically to bound RAM in warm serverless containers
+            if len(self._hits) > 500:
+                stale = [k for k, dq in self._hits.items() if not dq or dq[-1] <= cutoff]
+                for k in stale:
+                    self._hits.pop(k, None)
             return True, 0
 
 
 def _client_ip(request: Request) -> str:
-    forwarded = request.headers.get("x-forwarded-for", "").strip()
-    if forwarded:
-        first_ip = forwarded.split(",", 1)[0].strip()
-        if first_ip:
-            return first_ip
+    for header in ("x-vercel-forwarded-for", "x-real-ip", "x-forwarded-for"):
+        raw = request.headers.get(header, "").strip()
+        if raw:
+            # Prefer rightmost proxy-appended IP on x-forwarded-for, or direct edge header
+            parts = [p.strip() for p in raw.split(",") if p.strip()]
+            if parts:
+                return parts[-1] if header == "x-forwarded-for" else parts[0]
     return request.client.host if request.client else "unknown"
 
 
@@ -63,7 +71,7 @@ def _parse_allowed_origins() -> list[str]:
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     default_db = "/tmp/auditor_state.db" if os.getenv("VERCEL") else "auditor_state.db"
-    db_path = os.getenv("SQLITE_DB_PATH", default_db)
+    db_path = os.getenv("SQLITE_DB_PATH", "").strip() or default_db
     store = StateStore(db_path=db_path)
     store.load_presets()
 
@@ -93,7 +101,7 @@ def create_app() -> FastAPI:
         CORSMiddleware,
         allow_origins=_parse_allowed_origins(),
         allow_origin_regex=os.getenv(
-            "ALLOWED_ORIGIN_REGEX", r"^https://[a-zA-Z0-9-]+\.vercel\.app$"
+            "ALLOWED_ORIGIN_REGEX", r"^https://leakcheck(-[a-zA-Z0-9-]+)?\.vercel\.app$"
         ),
         allow_credentials=False,
         allow_methods=["GET", "POST", "OPTIONS"],
@@ -124,7 +132,7 @@ def create_app() -> FastAPI:
                 store = getattr(request.app.state, "store", None)
                 if store is None:
                     default_db = "/tmp/auditor_state.db" if os.getenv("VERCEL") else "auditor_state.db"
-                    db_path = os.getenv("SQLITE_DB_PATH", default_db)
+                    db_path = os.getenv("SQLITE_DB_PATH", "").strip() or default_db
                     store = StateStore(db_path=db_path)
                     store.load_presets()
                     request.app.state.store = store
@@ -223,8 +231,8 @@ def create_app() -> FastAPI:
                 headers={"Retry-After": str(retry_after)},
             )
         try:
-            # Verify session exists before initializing/calling AI so missing sessions always return 404
-            session = store.get_session(payload.session_id)
+            # Verify session exists asynchronously before initializing/calling AI so missing sessions always return 404
+            session = await asyncio.to_thread(store.get_session, payload.session_id)
             if session is None:
                 raise SessionNotFoundError(
                     f"Session '{payload.session_id}' was not found or has expired."

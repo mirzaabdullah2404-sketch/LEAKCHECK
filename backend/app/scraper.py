@@ -321,7 +321,8 @@ class ResilientScraper:
 
         # Post-process outside browser semaphore so Chromium slot is immediately freed
         pruned = await asyncio.to_thread(prune_html_to_text, html)
-        if detect_bot_block(status, title, pruned):
+        visible_only = pruned.split("VISIBLE COPY:\n", 1)[-1]
+        if detect_bot_block(status, title, visible_only):
             raise ScrapeError(f"Tier 1 blocked or empty DOM (status={status}, title={title!r})")
 
         webp_b64 = await asyncio.to_thread(compress_image_to_webp_base64, raw_png)
@@ -338,26 +339,49 @@ class ResilientScraper:
         )
 
     async def _fetch_serverless_screenshot(self, url: str) -> Optional[str]:
-        """Best-effort free desktop screenshot via Microlink when Playwright is unavailable."""
+        """Best-effort free desktop screenshot via Microlink with SSRF & byte-cap guards."""
         if self._http_transport is not None:
             return None
         if os.getenv("DISABLE_REMOTE_SCREENSHOT", "").strip().lower() == "true":
             return None
         try:
-            async with httpx.AsyncClient(timeout=8.0, follow_redirects=True) as client:
+            async with httpx.AsyncClient(timeout=5.0, follow_redirects=False) as client:
                 meta_resp = await client.get(
                     "https://api.microlink.io/",
                     params={"url": url, "screenshot": "true", "meta": "false"},
                 )
                 if meta_resp.status_code != 200:
                     return None
-                ss_url = meta_resp.json().get("data", {}).get("screenshot", {}).get("url")
+                meta_json = meta_resp.json()
+                data_obj = meta_json.get("data") if isinstance(meta_json, dict) else None
+                ss_obj = data_obj.get("screenshot") if isinstance(data_obj, dict) else None
+                ss_url = ss_obj.get("url") if isinstance(ss_obj, dict) else None
                 if not ss_url or not isinstance(ss_url, str):
                     return None
-                img_resp = await client.get(ss_url)
-                if img_resp.status_code != 200 or not img_resp.content:
+
+                current_ss = ss_url
+                raw_bytes = b""
+                for _ in range(MAX_REDIRECT_HOPS + 1):
+                    await asyncio.to_thread(assert_public_url, current_ss)
+                    async with client.stream("GET", current_ss) as img_resp:
+                        if img_resp.is_redirect and img_resp.headers.get("location"):
+                            current_ss = urljoin(current_ss, img_resp.headers["location"])
+                            continue
+                        if img_resp.status_code != 200:
+                            return None
+                        chunks: list[bytes] = []
+                        total = 0
+                        max_img_bytes = 6 * 1024 * 1024
+                        async for chunk in img_resp.aiter_bytes():
+                            total += len(chunk)
+                            if total > max_img_bytes:
+                                return None
+                            chunks.append(chunk)
+                        raw_bytes = b"".join(chunks)
+                        break
+                if not raw_bytes:
                     return None
-                return await asyncio.to_thread(compress_image_to_webp_base64, img_resp.content)
+                return await asyncio.to_thread(compress_image_to_webp_base64, raw_bytes)
         except Exception:
             return None
 
@@ -370,21 +394,28 @@ class ResilientScraper:
 
         target = f"https://r.jina.ai/{url}"
         ss_task = asyncio.create_task(self._fetch_serverless_screenshot(url))
-        async with self._new_http_client(timeout=12.0, headers=headers) as client:
+        try:
+            async with self._new_http_client(timeout=12.0, headers=headers) as client:
+                try:
+                    async with client.stream("GET", target) as resp:
+                        status = resp.status_code
+                        text = (await _read_bounded_text(resp, MAX_TIER2_BYTES)).strip()
+                except httpx.RequestError as exc:
+                    raise ScrapeError(f"Tier 2 Jina request error: {exc}") from exc
+
+            if detect_bot_block(status, "", text):
+                raise ScrapeError(f"Tier 2 Jina returned blocked/empty content (status={status})")
+
+            pruned = await asyncio.to_thread(prune_markdown_with_inventory, text)
             try:
-                async with client.stream("GET", target) as resp:
-                    status = resp.status_code
-                    text = (await _read_bounded_text(resp, MAX_TIER2_BYTES)).strip()
-            except httpx.RequestError as exc:
+                webp_b64 = await asyncio.wait_for(asyncio.shield(ss_task), timeout=2.5)
+            except (asyncio.TimeoutError, Exception):
+                webp_b64 = None
+        finally:
+            if not ss_task.done():
                 ss_task.cancel()
-                raise ScrapeError(f"Tier 2 Jina request error: {exc}") from exc
+                await asyncio.gather(ss_task, return_exceptions=True)
 
-        if detect_bot_block(status, "", text):
-            ss_task.cancel()
-            raise ScrapeError(f"Tier 2 Jina returned blocked/empty content (status={status})")
-
-        pruned = await asyncio.to_thread(prune_markdown_with_inventory, text)
-        webp_b64 = await ss_task
         elapsed_ms = int((time.perf_counter() - t0) * 1000)
         return ScrapedPayload(
             url=url,
@@ -423,7 +454,8 @@ class ResilientScraper:
                 raise ScrapeError("Tier 3 HTTPX exceeded max redirects (>5).")
 
         pruned = await asyncio.to_thread(prune_html_to_text, html)
-        if detect_bot_block(status, "", pruned):
+        visible_only = pruned.split("VISIBLE COPY:\n", 1)[-1]
+        if detect_bot_block(status, "", visible_only):
             raise ScrapeError(f"Tier 3 HTTPX returned blocked/empty content (status={status})")
 
         elapsed_ms = int((time.perf_counter() - t0) * 1000)
@@ -496,7 +528,7 @@ async def scrape_with_cache(
 
     if payload is None:
         if not force_refresh and canonical_url in scraper._inflight_scrapes:
-            payload = await scraper._inflight_scrapes[canonical_url]
+            payload = await asyncio.shield(scraper._inflight_scrapes[canonical_url])
             cached = True
         else:
             task = asyncio.create_task(scraper.scrape(canonical_url))
@@ -510,7 +542,7 @@ async def scrape_with_cache(
 
             ttl = (
                 PLAYWRIGHT_CACHE_TTL_SECONDS
-                if payload.source_tier == "playwright"
+                if payload.visual_available
                 else FALLBACK_CACHE_TTL_SECONDS
             )
             await asyncio.to_thread(store.set_cached_scrape, canonical_url, payload, ttl)

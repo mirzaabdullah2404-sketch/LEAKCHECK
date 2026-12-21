@@ -259,13 +259,22 @@ export function BelowCalculatorSections() {
             once: true,
           },
           onUpdate: () => {
-            el.textContent = `$${Math.round(counterObj.val).toLocaleString()}/mo saved`;
+            el.textContent = `$${Math.round(counterObj.val).toLocaleString("en-US")}/mo saved`;
           },
         });
       });
     }, containerRef);
 
-    return () => ctx.revert();
+    // Refresh ScrollTrigger when async presets load and shift document height above us
+    const ro = new ResizeObserver(() => {
+      ScrollTrigger.refresh();
+    });
+    ro.observe(document.body);
+
+    return () => {
+      ro.disconnect();
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -369,7 +378,7 @@ export function BelowCalculatorSections() {
                   data-target={cs.savedValue}
                   className="gsap-savings-counter font-mono text-sm font-extrabold tabular-nums text-[#F97316]"
                 >
-                  ${cs.savedValue.toLocaleString()}/mo saved
+                  ${cs.savedValue.toLocaleString("en-US")}/mo saved
                 </span>
                 <span className="font-mono text-xs font-bold tabular-nums text-[#064E3B] dark:text-[#34D399]">
                   {cs.beforeCvr} to {cs.afterCvr} CVR

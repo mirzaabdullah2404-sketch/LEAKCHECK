@@ -179,9 +179,9 @@ def detect_bot_block(status_code: int, title: str, text: str) -> bool:
 
 
 _TESTIMONIAL_RE = re.compile(
-    r"\b(testimonials?|what our (clients?|customers?) say|client (reviews?|stories|feedback)|"
-    r"customer (reviews?|stories)|trusted by|loved by|case stud(y|ies)|verified reviews?|"
-    r"clutch|trustpilot|g2\.com|capterra|★★★★★|5/5 stars?|4\.\d\s*/\s*5)\b",
+    r"(?:★★★★★|\b(?:testimonials?|what our (?:clients?|customers?) say|client (?:reviews?|stories|feedback)|"
+    r"customer (?:reviews?|stories)|trusted by|loved by|case stud(?:y|ies)|verified reviews?|"
+    r"clutch|trustpilot|g2\.com|capterra|5/5 stars?|4\.\d\s*/\s*5)\b)",
     re.IGNORECASE,
 )
 _QUOTE_ATTRIBUTION_RE = re.compile(
@@ -251,11 +251,14 @@ def build_cro_section_inventory(
 
 
 def _balanced_truncate(prefix: str, body: str, max_chars: int) -> str:
-    """Keep full prefix + top 70% and bottom 30% of body so lower-page sections stay visible."""
+    """Keep full prefix (capped <=45% of budget) + top 70% and bottom 30% of body."""
     combined = f"{prefix}\n\n{body}" if prefix else body
     if len(combined) <= max_chars:
         return combined
     marker = "\n[...MIDDLE TRUNCATED...]\n"
+    max_prefix = int(max_chars * 0.45)
+    if prefix and len(prefix) > max_prefix:
+        prefix = prefix[: max(0, max_prefix - 12)].rstrip() + "\n[TRIMMED]"
     remaining = max_chars - len(prefix) - (2 if prefix else 0) - len(marker)
     if remaining <= 80:
         suffix = "\n[TRUNCATED]"
@@ -327,8 +330,15 @@ def prune_html_to_text(html: str, max_chars: int = 5500) -> str:
     body_text = soup.body.get_text(" ", strip=True) if soup.body else soup.get_text(" ", strip=True)
     body_text = " ".join(body_text.split())
 
+    # Scan main content (excluding nav/header/footer chrome) for CRO sections to avoid bare nav-link false positives
+    content_soup = BeautifulSoup(str(soup.body or soup), "lxml")
+    for chrome in content_soup(["nav", "header", "footer"]):
+        chrome.decompose()
+    main_content_text = " ".join(content_soup.get_text(" ", strip=True).split())
+    inventory_text = main_content_text if len(main_content_text) >= 120 else body_text
+
     inventory = build_cro_section_inventory(
-        body_text,
+        inventory_text,
         cta_count=len(unique_ctas),
         form_field_count=len(unique_fields),
         has_blockquotes=has_blockquotes,

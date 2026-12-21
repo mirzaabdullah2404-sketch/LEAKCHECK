@@ -72,7 +72,12 @@ export default function HomePage() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("leakcheck-theme");
+    let saved: string | null = null;
+    try {
+      saved = window.localStorage.getItem("leakcheck-theme");
+    } catch {
+      // Restricted storage context
+    }
     const initial: "light" | "dark" =
       saved === "dark" || saved === "light"
         ? saved
@@ -87,7 +92,11 @@ export default function HomePage() {
     setTheme((prev) => {
       const next = prev === "dark" ? "light" : "dark";
       document.documentElement.classList.toggle("dark", next === "dark");
-      window.localStorage.setItem("leakcheck-theme", next);
+      try {
+        window.localStorage.setItem("leakcheck-theme", next);
+      } catch {
+        // Ignore restricted storage errors
+      }
       return next;
     });
   }
@@ -147,18 +156,51 @@ export default function HomePage() {
       clearScreenshot();
       return;
     }
-    if (file.size > 5 * 1024 * 1024) {
-      setError("Screenshot file must be under 5 MB.");
+    if (file.size > 10 * 1024 * 1024) {
+      setError("Screenshot file must be under 10 MB.");
       clearScreenshot();
       return;
     }
+    // Client-side resize & compress to WebP/JPEG so base64 always stays well under Vercel's 4.5 MB edge cap
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === "string") {
-        setManualScreenshot(reader.result);
-        setScreenshotName(file.name);
-        setError(null);
-      }
+      if (typeof reader.result !== "string") return;
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const maxWidth = 1280;
+          const maxHeight = 2000;
+          const scale = Math.min(1, maxWidth / img.width);
+          const targetW = Math.max(1, Math.round(img.width * scale));
+          const targetH = Math.min(maxHeight, Math.max(1, Math.round(img.height * scale)));
+          const canvas = document.createElement("canvas");
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) throw new Error("Canvas unavailable");
+          ctx.drawImage(img, 0, 0, targetW, targetH, 0, 0, targetW, targetH);
+          let compressed = canvas.toDataURL("image/webp", 0.8);
+          if (!compressed.startsWith("data:image/webp")) {
+            compressed = canvas.toDataURL("image/jpeg", 0.8);
+          }
+          if (compressed.length > 3_500_000) {
+            setError("Compressed screenshot is still too large. Try a smaller image.");
+            clearScreenshot();
+            return;
+          }
+          setManualScreenshot(compressed);
+          setScreenshotName(file.name);
+          setError(null);
+        } catch {
+          setError("Could not process screenshot image. Try another file.");
+          clearScreenshot();
+        }
+      };
+      img.onerror = () => {
+        setError("Could not decode screenshot image. Try another file.");
+        clearScreenshot();
+      };
+      img.src = reader.result;
     };
     reader.onerror = () => {
       setError("Could not read screenshot file. Try another image.");
@@ -173,6 +215,7 @@ export default function HomePage() {
 
   async function handleAuditSubmit(e: FormEvent) {
     e.preventDefault();
+    if (submitting) return;
     setError(null);
 
     const parsedSpend = Number(adSpend);

@@ -35,7 +35,16 @@ export function MetricsCard({ report }: MetricsCardProps) {
   const fm = report.financial_metrics;
   const summaryBullets = toSummaryBullets(report.executive_summary);
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
   const cardRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
   const scoreRef = useRef<HTMLSpanElement | null>(null);
   const leakRef = useRef<HTMLDivElement | null>(null);
   const barRef = useRef<HTMLDivElement | null>(null);
@@ -57,7 +66,10 @@ export function MetricsCard({ report }: MetricsCardProps) {
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 2000);
     } catch {
       // Clipboard blocked in non-HTTPS context
     }

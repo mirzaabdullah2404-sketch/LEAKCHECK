@@ -34,7 +34,7 @@ export function ConsultantChat({
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [failedQuery, setFailedQuery] = useState<string | null>(null);
-  const bottomRef = useRef<HTMLDivElement | null>(null);
+  const listRef = useRef<HTMLDivElement | null>(null);
 
   const starterChips = [
     `What if conversion rate hits ${benchmarkRate}%?`,
@@ -43,8 +43,9 @@ export function ConsultantChat({
   ];
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [messages.length, sending]);
+    if (!isOpen || !listRef.current) return;
+    listRef.current.scrollTop = listRef.current.scrollHeight;
+  }, [messages.length, sending, isOpen]);
 
   async function submitQuery(query: string, options?: { isRetry?: boolean }) {
     const isRetry = Boolean(options?.isRetry);
@@ -136,7 +137,7 @@ export function ConsultantChat({
       {/* Messages + Input (hidden when collapsed, state preserved) */}
       {isOpen && (
         <>
-          <div className="flex-1 space-y-3 overflow-y-auto p-4">
+          <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto p-4">
         {messages.length === 0 && (
           <div className="space-y-2 pt-1">
             <p className="text-xs font-medium text-[#64748B]">Try asking:</p>
@@ -170,7 +171,7 @@ export function ConsultantChat({
               }`}
             >
               {msg.refused && (
-                <div className="mb-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-amber-800">
+                <div className="mb-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-amber-800 dark:text-amber-300">
                   <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
                   Not in this report
                 </div>
@@ -183,35 +184,35 @@ export function ConsultantChat({
               )}
 
               {msg.toolUsed && msg.simulation && (
-                <div className="mt-3 rounded-lg border border-[#10B981]/30 bg-[#ECFDF5]/60 p-3">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#059669]">
+                <div className="mt-3 rounded-lg border border-[#10B981]/30 bg-[#ECFDF5]/60 p-3 dark:bg-emerald-950/60">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#059669] dark:text-[#34D399]">
                     What-If Projection
                   </div>
                   <div className="mt-2 grid grid-cols-2 gap-2.5 text-xs">
                     <div>
-                      <span className="text-slate-500">Conversions</span>
-                      <div className="font-mono font-semibold tabular-nums text-slate-900">
+                      <span className="text-slate-500 dark:text-slate-400">Conversions</span>
+                      <div className="font-mono font-semibold tabular-nums text-slate-900 dark:text-slate-100">
                         {msg.simulation.projected_conversions}
                       </div>
                     </div>
                     <div>
-                      <span className="text-slate-500">CPA</span>
-                      <div className="font-mono font-semibold tabular-nums text-slate-900">
+                      <span className="text-slate-500 dark:text-slate-400">CPA</span>
+                      <div className="font-mono font-semibold tabular-nums text-slate-900 dark:text-slate-100">
                         {formatCurrency(msg.simulation.projected_cpa)}
                       </div>
                     </div>
                     <div>
-                      <span className="text-slate-500">Monthly Leak</span>
-                      <div className="font-mono font-semibold tabular-nums text-slate-900">
+                      <span className="text-slate-500 dark:text-slate-400">Monthly Leak</span>
+                      <div className="font-mono font-semibold tabular-nums text-slate-900 dark:text-slate-100">
                         {formatCurrency(msg.simulation.projected_monthly_leak)}
                       </div>
                     </div>
                     <div>
-                      <span className="text-slate-500">Monthly Savings</span>
+                      <span className="text-slate-500 dark:text-slate-400">Monthly Savings</span>
                       <div
                         className={`font-mono font-semibold tabular-nums ${
                           msg.simulation.monthly_savings_vs_current >= 0
-                            ? "text-[#059669]"
+                            ? "text-[#059669] dark:text-[#34D399]"
                             : "text-[#F97316]"
                         }`}
                       >
@@ -219,7 +220,7 @@ export function ConsultantChat({
                       </div>
                     </div>
                   </div>
-                  <div className="mt-2 border-t border-[#E2E8F0] pt-1.5 font-mono text-[10px] text-slate-500">
+                  <div className="mt-2 border-t border-[#E2E8F0] pt-1.5 font-mono text-[10px] text-slate-500 dark:border-slate-700 dark:text-slate-400">
                     {msg.simulation.assumptions_summary}
                   </div>
                 </div>
@@ -229,8 +230,8 @@ export function ConsultantChat({
         ))}
 
         {sending && (
-          <div className="inline-flex items-center gap-2 rounded-lg border border-stone-200 bg-stone-50 px-3 py-2 text-xs text-stone-600">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-zinc-900" />
+          <div className="inline-flex items-center gap-2 rounded-lg border border-stone-200 bg-stone-50 px-3 py-2 text-xs text-stone-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#059669] dark:bg-[#34D399]" />
             Checking report…
           </div>
         )}
@@ -238,14 +239,14 @@ export function ConsultantChat({
         {error && (
           <div
             role="alert"
-            className="flex items-center justify-between gap-2 rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-xs text-orange-900"
+            className="flex items-center justify-between gap-2 rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-xs text-orange-900 dark:border-[#F97316]/40 dark:bg-[#F97316]/15 dark:text-orange-200"
           >
             <span>{error}</span>
             {failedQuery && (
               <button
                 type="button"
                 onClick={() => void submitQuery(failedQuery, { isRetry: true })}
-                className="inline-flex shrink-0 items-center gap-1 rounded bg-white px-2 py-1 font-semibold text-orange-900 ring-1 ring-orange-300 hover:bg-orange-100"
+                className="inline-flex shrink-0 items-center gap-1 rounded bg-white px-2 py-1 font-semibold text-orange-900 ring-1 ring-orange-300 hover:bg-orange-100 dark:bg-slate-900 dark:text-orange-200 dark:ring-[#F97316]/40 dark:hover:bg-slate-800"
               >
                 <RefreshCw className="h-3 w-3" aria-hidden="true" />
                 Retry
@@ -253,8 +254,6 @@ export function ConsultantChat({
             )}
           </div>
         )}
-
-        <div ref={bottomRef} />
       </div>
 
           {/* Input Bar */}
