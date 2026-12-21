@@ -130,7 +130,7 @@ export function MetricsCard({ report }: MetricsCardProps) {
   return (
     <section
       ref={cardRef}
-      className="pop-in pop-hover overflow-hidden rounded-xl border border-[#E2E8F0] bg-white/95 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/92 dark:shadow-[0_12px_30px_rgba(0,0,0,0.45)]"
+      className="pop-in lc-card-shadow overflow-hidden rounded-2xl border border-slate-200/90 bg-white/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/95"
     >
       {/* Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] px-5 py-4 dark:border-slate-800">
@@ -151,7 +151,7 @@ export function MetricsCard({ report }: MetricsCardProps) {
           <button
             type="button"
             onClick={() => void handleCopyReport()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-semibold text-[#064E3B] transition hover:border-[#F97316] hover:text-[#F97316] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] dark:border-slate-700 dark:bg-slate-800 dark:text-[#34D399] dark:hover:border-[#F97316] dark:hover:text-[#F97316]"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-slate-200 bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-semibold text-[#064E3B] transition hover:border-[#F97316] hover:text-[#F97316] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-800 dark:text-[#34D399] dark:hover:border-[#F97316] dark:hover:text-[#F97316]"
           >
             {copied ? (
               <>
@@ -184,26 +184,26 @@ export function MetricsCard({ report }: MetricsCardProps) {
       )}
 
       {/* Primary KPI Strip */}
-      <div className="grid divide-y divide-[#E2E8F0] dark:divide-slate-800 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        <div className="pop-in pop-hover bg-[#FFF7ED] p-5 dark:bg-[#F97316]/10">
-          <div className="text-xs font-medium text-slate-600 dark:text-slate-300">Monthly Ad Leak</div>
+      <div className="grid divide-y divide-slate-200 dark:divide-slate-800 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="pop-in bg-[#FFF7ED] p-5 dark:bg-[#F97316]/10">
+          <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">Monthly ad leak</div>
           <div ref={leakRef} className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#F97316]">
             {formatCurrency(fm.estimated_monthly_leak, { wholeWhenLarge: true })}
           </div>
-          <div className="mt-1 text-xs text-slate-600 dark:text-slate-400">{fm.bottleneck_diagnosis}</div>
+          <div className="mt-1 text-xs text-slate-700 dark:text-slate-400">{fm.bottleneck_diagnosis}</div>
         </div>
 
-        <div className="pop-in pop-delay-1 pop-hover p-5">
-          <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Conversion Rate</div>
+        <div className="pop-in pop-delay-1 p-5">
+          <div className="text-xs font-semibold text-slate-600 dark:text-slate-400">Conversion rate</div>
           <div className="mt-1 flex items-baseline gap-2">
             <span className="font-mono text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
               {fm.conversion_rate}%
             </span>
-            <span className="font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400">
+            <span className="font-mono text-xs tabular-nums text-slate-600 dark:text-slate-400">
               Target: {fm.benchmark_rate}%
             </span>
           </div>
-          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#E2E8F0] dark:bg-slate-800">
+          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
             <div
               ref={barRef}
               className={`h-full rounded-full ${
@@ -214,21 +214,21 @@ export function MetricsCard({ report }: MetricsCardProps) {
           </div>
         </div>
 
-        <div className="pop-in pop-delay-2 pop-hover p-5">
-          <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Actual CPA</div>
+        <div className="pop-in pop-delay-2 p-5">
+          <div className="text-xs font-semibold text-slate-600 dark:text-slate-400">Actual CPA</div>
           <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
             {formatCurrency(fm.cpa)}
           </div>
-          <div className="mt-1 font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400">
+          <div className="mt-1 font-mono text-xs tabular-nums text-slate-600 dark:text-slate-400">
             Target {formatCurrency(fm.benchmark_cpa)} · CPC {formatCurrency(fm.cpc)}
           </div>
         </div>
       </div>
 
       {/* Scannable Bullet Takeaways */}
-      <div className="border-t border-[#E2E8F0] px-5 py-4 dark:border-slate-800">
-        <div className="text-xs font-bold uppercase tracking-wider text-[#064E3B] dark:text-[#34D399]">
-          Key Takeaways
+      <div className="border-t border-slate-200 px-5 py-4 dark:border-slate-800">
+        <div className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#059669] dark:text-[#34D399]">
+          Key takeaways
         </div>
 
         <ul className="mt-2.5 space-y-2">

@@ -134,7 +134,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pop-in {
+  .pop-in,
+  .lc-float-a,
+  .lc-float-b {
     animation: none;
   }
   .pop-hover:hover {

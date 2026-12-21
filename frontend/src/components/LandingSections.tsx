@@ -17,15 +17,15 @@ import {
 
 const FIVE_CHECKS = [
   {
-    title: "Funnel Math",
+    title: "Funnel math",
     description:
-      "Exact CPA, conversion rate, industry benchmark gap, and monthly wasted ad spend computed in pure Python.",
+      "Exact CPA, conversion rate, industry benchmark gap, and monthly wasted ad spend computed in Python.",
     icon: Calculator,
     edge: true,
     tint: "bg-[#ECFDF5] text-[#059669] dark:bg-emerald-950/70 dark:text-[#34D399]",
   },
   {
-    title: "Above-the-Fold",
+    title: "Above the fold",
     description:
       "Headline clarity, value proposition specificity, and primary CTA visibility before the first scroll.",
     icon: LayoutTemplate,
@@ -33,7 +33,7 @@ const FIVE_CHECKS = [
     tint: "bg-[#FFF7ED] text-[#EA580C] dark:bg-orange-950/60 dark:text-[#FB923C]",
   },
   {
-    title: "Visual Hierarchy",
+    title: "Visual hierarchy",
     description:
       "Layout scanability, contrast, form friction, and visual focus inspected directly from your live screenshot.",
     icon: Eye,
@@ -41,7 +41,7 @@ const FIVE_CHECKS = [
     tint: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200",
   },
   {
-    title: "Trust & Proof",
+    title: "Trust and proof",
     description:
       "Testimonials, client logos, ratings, and risk-reversal placement audited across the entire page.",
     icon: ShieldCheck,
@@ -49,9 +49,9 @@ const FIVE_CHECKS = [
     tint: "bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300",
   },
   {
-    title: "Closed-Book Q&A",
+    title: "Closed-book Q&A",
     description:
-      "Interrogate your active audit report and simulate deterministic what-if ROI scenarios without AI hallucinations.",
+      "Interrogate your active audit report and simulate deterministic what-if ROI scenarios without invented numbers.",
     icon: MessageSquareText,
     edge: false,
     tint: "bg-[#ECFDF5] text-[#059669] dark:bg-emerald-950/70 dark:text-[#34D399]",
@@ -233,10 +233,10 @@ export function HeroAndAboutIntro() {
               </a>
             </div>
 
-            <p className="gsap-hero-cta text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-              Nothing to install. No ad-account logins required.
-              <br className="hidden sm:inline" /> Free instant audit with deterministic Python math
-              &amp; closed-book AI chat.
+            <p className="gsap-hero-cta text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              Nothing to install and no ad-account logins.
+              <br className="hidden sm:inline" /> Python computes the funnel math. Gemini audits the
+              live page.
             </p>
           </div>
 
@@ -310,11 +310,11 @@ export function HeroAndAboutIntro() {
             </span>
           </div>
           <h2 className="mt-2 text-base font-bold tracking-tight text-slate-900 group-hover:text-[#059669] dark:text-white dark:group-hover:text-[#34D399]">
-            Exact Ad-Spend Leak
+            Exact ad-spend leak
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
             Calculates CPA, conversion rate, industry benchmark gap, and monthly wasted spend in
-            pure code — never AI-estimated.
+            Python. The AI never estimates your numbers.
           </p>
         </a>
 
@@ -332,11 +332,11 @@ export function HeroAndAboutIntro() {
             </span>
           </div>
           <h2 className="mt-2 text-base font-bold tracking-tight text-slate-900 group-hover:text-[#EA580C] dark:text-white dark:group-hover:text-[#FB923C]">
-            Live Visual &amp; Copy Audit
+            Live visual and copy audit
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-            Inspects your live screenshot and full-page copy side by side, attaching a concrete
-            evidence-backed fix to every finding.
+            Inspects your live screenshot and page copy side by side. Every finding cites visible
+            page evidence and includes a specific fix.
           </p>
         </a>
       </div>
@@ -543,7 +543,7 @@ export function BelowCalculatorSections() {
                     </p>
                   </div>
                   <span className="rounded-full bg-[#ECFDF5] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#059669] dark:bg-emerald-950 dark:text-[#34D399]">
-                    {cs.beforeCvr} → {cs.afterCvr}
+                    {cs.beforeCvr} to {cs.afterCvr}
                   </span>
                 </div>
 
@@ -594,7 +594,7 @@ export function BelowCalculatorSections() {
             Frequently asked.
           </h2>
           <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            Everything you need to know about how LeakCheck audits pages and calculates ROI.
+            Direct answers on scraping, funnel math, and closed-book chat.
           </p>
         </div>
 
@@ -614,7 +614,7 @@ export function BelowCalculatorSections() {
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-slate-900 transition hover:text-[#059669] dark:text-slate-100 dark:hover:text-[#34D399]"
+                  className="flex min-h-[52px] w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-slate-900 transition hover:text-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F97316] dark:text-slate-100 dark:hover:text-[#34D399]"
                 >
                   <span>{item.q}</span>
                   <ChevronDown
@@ -695,8 +695,8 @@ export function BelowCalculatorSections() {
               Leak<span className="text-[#F97316]">Check</span>
             </div>
             <p className="max-w-xs leading-relaxed text-slate-600 dark:text-slate-400">
-              AI-powered conversion and ad-spend auditor pairing deterministic Python math, live
-              visual scraping, and closed-book consultant Q&amp;A.
+              Conversion and ad-spend auditor built on Python funnel math, live page capture, and
+              closed-book Q&amp;A.
             </p>
           </div>
 

@@ -49,14 +49,14 @@ export function FlawList({ flaws }: FlawListProps) {
 
   return (
     <section className="pop-in pop-delay-1 space-y-3">
-      <div className="text-readability-glow flex items-center gap-2">
-        <h2 className="text-sm font-bold tracking-tight text-[#064E3B] dark:text-[#34D399]">
-          Issues to Fix ({sorted.length})
+      <div className="flex items-center gap-2">
+        <h2 className="text-sm font-bold tracking-tight text-slate-900 dark:text-white">
+          Issues to fix ({sorted.length})
         </h2>
-        <span className="text-xs font-medium text-slate-700 dark:text-slate-400">· High to Low</span>
+        <span className="font-mono text-xs font-medium text-slate-600 dark:text-slate-400">· High to low</span>
       </div>
 
-      <div className="pop-hover overflow-hidden rounded-xl border border-[#E2E8F0] bg-white/95 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/92 dark:shadow-[0_12px_30px_rgba(0,0,0,0.45)]">
+      <div className="lc-card-shadow overflow-hidden rounded-2xl border border-slate-200/90 bg-white/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/95">
         {sorted.length > 0 ? (
           <ul className="divide-y divide-[#E2E8F0] dark:divide-slate-800">
             {sorted.map((flaw, idx) => (
@@ -90,8 +90,8 @@ export function FlawList({ flaws }: FlawListProps) {
                     ) : (
                       <div className="pop-in space-y-2.5 pt-1 text-xs">
                         <div>
-                          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-slate-400">
-                            Direct Page Evidence
+                          <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                            Direct page evidence
                           </div>
                           <blockquote className="mt-1 border-l-2 border-[#CBD5E1] pl-3 leading-relaxed text-[#0F172A] dark:border-slate-700 dark:text-slate-200">
                             {flaw.evidence}
@@ -99,17 +99,17 @@ export function FlawList({ flaws }: FlawListProps) {
                         </div>
 
                         <div>
-                          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-slate-400">
-                            Full Conversion Impact
+                          <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                            Full conversion impact
                           </div>
                           <p className="mt-1 leading-relaxed text-[#0F172A] dark:text-slate-200">
                             {flaw.impact_explanation}
                           </p>
                         </div>
 
-                        <div className="rounded-md border border-[#10B981]/25 bg-[#ECFDF5] px-3 py-2 text-emerald-950 dark:border-[#10B981]/30 dark:bg-emerald-950/60 dark:text-emerald-100">
-                          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#059669] dark:text-[#34D399]">
-                            Recommended Fix
+                        <div className="rounded-xl border border-[#10B981]/25 bg-[#ECFDF5] px-3.5 py-2.5 text-emerald-950 dark:border-[#10B981]/30 dark:bg-emerald-950/60 dark:text-emerald-100">
+                          <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#059669] dark:text-[#34D399]">
+                            Recommended fix
                           </div>
                           <p className="mt-1 leading-relaxed">{flaw.recommended_fix}</p>
                         </div>
@@ -135,7 +135,7 @@ export function FlawList({ flaws }: FlawListProps) {
               <span className="text-[#059669] dark:text-[#34D399]">
                 {expanded ? "Showing full details for all points" : "Want to go in depth?"}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-md bg-[#F97316] px-2.5 py-1 text-[11px] font-semibold text-white">
+              <span className="inline-flex min-h-[34px] items-center gap-1 rounded-full bg-[#F97316] px-3 py-1 text-[11px] font-semibold text-white">
                 {expanded ? (
                   <>
                     Hide details <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />

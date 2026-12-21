@@ -43,7 +43,7 @@ export function DemoPresets({
       >
         <div className="flex items-center gap-2">
           <AlertCircle className="h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
-          <span>Audit API unreachable — couldn&apos;t load sample audits ({error}).</span>
+          <span>Audit API unreachable. Could not load sample audits ({error}).</span>
         </div>
         <button
           type="button"
@@ -68,7 +68,7 @@ export function DemoPresets({
           <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
           Try a sample audit
         </span>
-        <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+        <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
           Instant demo · no URL needed
         </span>
       </div>

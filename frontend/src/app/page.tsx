@@ -319,7 +319,7 @@ export default function HomePage() {
               type="button"
               onClick={toggleTheme}
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 transition hover:border-[#10B981] hover:text-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-[#10B981] dark:hover:text-[#34D399]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 transition hover:border-[#10B981] hover:text-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-[#10B981] dark:hover:text-[#34D399] sm:min-h-[38px] sm:px-3.5"
             >
               {theme === "dark" ? (
                 <>
@@ -337,7 +337,7 @@ export default function HomePage() {
             {!activeAudit ? (
               <a
                 href="#auditor-calculator"
-                className="lc-orange-glow hidden h-9 items-center rounded-full bg-[#F97316] px-4 text-sm font-semibold text-white transition hover:bg-[#EA580C] sm:inline-flex"
+                className="lc-orange-glow hidden min-h-[38px] items-center rounded-full bg-[#F97316] px-4 text-sm font-semibold text-white transition hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2 sm:inline-flex"
               >
                 Start free
               </a>
@@ -345,10 +345,10 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="lc-orange-glow inline-flex h-9 items-center gap-1.5 rounded-full bg-[#F97316] px-4 text-sm font-semibold text-white transition hover:bg-[#EA580C]"
+                className="lc-orange-glow inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#F97316] px-4 text-sm font-semibold text-white transition hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2 sm:min-h-[38px]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                New Audit
+                New audit
               </button>
             )}
           </div>
@@ -385,12 +385,12 @@ export default function HomePage() {
               <form onSubmit={handleAuditSubmit} className="space-y-5">
               <fieldset disabled={submitting} className="space-y-5 disabled:opacity-75">
               <div>
-                <label
-                  className="block text-xs font-bold uppercase tracking-[0.12em] text-slate-700 dark:text-slate-300"
-                  htmlFor="audit-url"
-                >
-                  Landing Page URL
-                </label>
+                  <label
+                    className="block text-xs font-bold uppercase tracking-[0.12em] text-slate-700 dark:text-slate-300"
+                    htmlFor="audit-url"
+                  >
+                    Landing page URL
+                  </label>
                 <input
                   id="audit-url"
                   type="text"
