@@ -2,7 +2,9 @@ import base64
 import binascii
 import io
 import ipaddress
+import re
 import socket
+from typing import Optional
 from urllib.parse import urlparse
 from bs4 import BeautifulSoup
 from PIL import Image, UnidentifiedImageError
@@ -176,7 +178,101 @@ def detect_bot_block(status_code: int, title: str, text: str) -> bool:
     return False
 
 
-def prune_html_to_text(html: str, max_chars: int = 3500) -> str:
+_TESTIMONIAL_RE = re.compile(
+    r"\b(testimonials?|what our (clients?|customers?) say|client (reviews?|stories|feedback)|"
+    r"customer (reviews?|stories)|trusted by|loved by|case stud(y|ies)|verified reviews?|"
+    r"clutch|trustpilot|g2\.com|capterra|★★★★★|5/5 stars?|4\.\d\s*/\s*5)\b",
+    re.IGNORECASE,
+)
+_QUOTE_ATTRIBUTION_RE = re.compile(
+    r"[\"“][^\"”]{25,220}[\"”]\s*(?:[-—–]\s*[A-Z][a-z]+)",
+)
+_PRICING_RE = re.compile(
+    r"(\$\s?\d+(?:,\d{3})*(?:\.\d{2})?\s*(?:/\s*(?:mo|month|yr|year|user|seat))|"
+    r"\b(pricing|plans?\s*&\s*pricing|starter plan|pro plan|enterprise plan|monthly billing|annual billing)\b)",
+    re.IGNORECASE,
+)
+_FAQ_RE = re.compile(
+    r"\b(frequently asked questions?|faqs?|common questions?)\b",
+    re.IGNORECASE,
+)
+_GUARANTEE_RE = re.compile(
+    r"\b(free trial|14-day|7-day|30-day|money[- ]back|no credit card|cancel anytime|"
+    r"risk[- ]free|satisfaction guarantee|book a free|schedule a free)\b",
+    re.IGNORECASE,
+)
+
+
+def build_cro_section_inventory(
+    full_text: str,
+    *,
+    cta_count: Optional[int] = None,
+    form_field_count: Optional[int] = None,
+    has_blockquotes: bool = False,
+) -> str:
+    """Scan 100% of untruncated page text so Gemini never falsely claims existing sections are missing."""
+    words = full_text.split()
+    word_count = len(words)
+
+    testi_matches = _TESTIMONIAL_RE.findall(full_text)
+    quote_match = _QUOTE_ATTRIBUTION_RE.search(full_text)
+    has_testimonials = bool(testi_matches or quote_match or has_blockquotes)
+    testi_detail = ""
+    if quote_match:
+        snippet = " ".join(quote_match.group(0).split())[:110]
+        testi_detail = f" (found quote: {snippet})"
+    elif testi_matches:
+        unique_hits = list(
+            dict.fromkeys(
+                (m[0] if isinstance(m, tuple) else m).strip() for m in testi_matches if (m[0] if isinstance(m, tuple) else m).strip()
+            )
+        )[:3]
+        testi_detail = f" (matched: {', '.join(unique_hits)})"
+    elif has_blockquotes:
+        testi_detail = " (found <blockquote> elements)"
+
+    has_pricing = bool(_PRICING_RE.search(full_text))
+    has_faq = bool(_FAQ_RE.search(full_text))
+    has_guarantee = bool(_GUARANTEE_RE.search(full_text))
+
+    lines = [
+        "FULL-PAGE CRO SECTION INVENTORY (100% of page scanned before truncation):",
+        f"- Testimonials / Reviews / Social Proof Present: {'YES' + testi_detail if has_testimonials else 'NO'}",
+        f"- Pricing / Plans Present: {'YES' if has_pricing else 'NO'}",
+        f"- FAQ Section Present: {'YES' if has_faq else 'NO'}",
+        f"- Free Trial / Guarantee / Risk-Reversal Present: {'YES' if has_guarantee else 'NO'}",
+        (
+            f"- Page Stats: {word_count} words"
+            + (f" | {cta_count} CTAs/links" if cta_count is not None else "")
+            + (f" | {form_field_count} form fields" if form_field_count is not None else "")
+        ),
+    ]
+    return "\n".join(lines)
+
+
+def _balanced_truncate(prefix: str, body: str, max_chars: int) -> str:
+    """Keep full prefix + top 70% and bottom 30% of body so lower-page sections stay visible."""
+    combined = f"{prefix}\n\n{body}" if prefix else body
+    if len(combined) <= max_chars:
+        return combined
+    marker = "\n[...MIDDLE TRUNCATED...]\n"
+    remaining = max_chars - len(prefix) - (2 if prefix else 0) - len(marker)
+    if remaining <= 80:
+        suffix = "\n[TRUNCATED]"
+        return combined[: max(0, max_chars - len(suffix))] + suffix
+    head_len = int(remaining * 0.70)
+    tail_len = remaining - head_len
+    sliced_body = body[:head_len].rstrip() + marker + body[-tail_len:].lstrip()
+    return f"{prefix}\n\n{sliced_body}" if prefix else sliced_body
+
+
+def prune_markdown_with_inventory(raw_text: str, max_chars: int = 5500) -> str:
+    cleaned = raw_text.strip()
+    inventory = build_cro_section_inventory(cleaned)
+    return _balanced_truncate(inventory, f"VISIBLE COPY:\n{cleaned}", max_chars)
+
+
+def prune_html_to_text(html: str, max_chars: int = 5500) -> str:
     soup = BeautifulSoup(html, "lxml")
 
     for tag in soup(["script", "style", "svg", "noscript", "iframe", "canvas", "template"]):
@@ -186,6 +282,8 @@ def prune_html_to_text(html: str, max_chars: int = 3500) -> str:
         '[style*="display:none"], [style*="display: none"], [hidden], [aria-hidden="true"]'
     ):
         hidden.decompose()
+
+    has_blockquotes = bool(soup.find("blockquote"))
 
     sections: list[str] = []
     if soup.title:
@@ -203,16 +301,16 @@ def prune_html_to_text(html: str, max_chars: int = 3500) -> str:
         if h.get_text(strip=True)
     ]
     if headings:
-        sections.append("HEADINGS:\n" + "\n".join(headings[:20]))
+        sections.append("HEADINGS:\n" + "\n".join(headings[:25]))
 
     ctas: list[str] = []
     for el in soup.find_all(["button", "a"]):
         txt = el.get_text(" ", strip=True)
         if 2 <= len(txt) <= 60:
             ctas.append(txt)
-    if ctas:
-        unique_ctas = list(dict.fromkeys(ctas))[:25]
-        sections.append("BUTTONS & LINKS:\n" + " | ".join(unique_ctas))
+    unique_ctas = list(dict.fromkeys(ctas))
+    if unique_ctas:
+        sections.append("BUTTONS & LINKS:\n" + " | ".join(unique_ctas[:25]))
 
     form_fields: list[str] = []
     for inp in soup.find_all(["input", "select", "textarea"]):
@@ -222,19 +320,22 @@ def prune_html_to_text(html: str, max_chars: int = 3500) -> str:
         label = inp.get("placeholder") or inp.get("aria-label") or inp.get("name") or inp_type
         if label:
             form_fields.append(str(label).strip())
-    if form_fields:
-        sections.append("FORM FIELDS:\n" + " | ".join(list(dict.fromkeys(form_fields))[:15]))
+    unique_fields = list(dict.fromkeys(form_fields))
+    if unique_fields:
+        sections.append("FORM FIELDS:\n" + " | ".join(unique_fields[:15]))
 
     body_text = soup.body.get_text(" ", strip=True) if soup.body else soup.get_text(" ", strip=True)
     body_text = " ".join(body_text.split())
-    sections.append("VISIBLE COPY:\n" + body_text)
 
-    combined = "\n\n".join(sections)
-    suffix = "\n[TRUNCATED]"
-    if len(combined) > max_chars:
-        cut = max(0, max_chars - len(suffix))
-        combined = combined[:cut] + suffix
-    return combined
+    inventory = build_cro_section_inventory(
+        body_text,
+        cta_count=len(unique_ctas),
+        form_field_count=len(unique_fields),
+        has_blockquotes=has_blockquotes,
+    )
+    sections.insert(0, inventory)
+    prefix = "\n\n".join(sections)
+    return _balanced_truncate(prefix, "VISIBLE COPY:\n" + body_text, max_chars)
 
 
 def compress_image_to_webp_base64(

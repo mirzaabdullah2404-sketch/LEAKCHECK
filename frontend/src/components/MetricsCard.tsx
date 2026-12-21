@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { ExternalLink } from "lucide-react";
+import { Check, Copy, ExternalLink } from "lucide-react";
 import { formatCurrency } from "@/lib/format";
 import type { AuditReport } from "@/types/audit";
 
@@ -34,10 +34,34 @@ function safeExternalHref(url: string): string {
 export function MetricsCard({ report }: MetricsCardProps) {
   const fm = report.financial_metrics;
   const summaryBullets = toSummaryBullets(report.executive_summary);
+  const [copied, setCopied] = useState(false);
   const cardRef = useRef<HTMLElement | null>(null);
   const scoreRef = useRef<HTMLSpanElement | null>(null);
   const leakRef = useRef<HTMLDivElement | null>(null);
   const barRef = useRef<HTMLDivElement | null>(null);
+
+  async function handleCopyReport() {
+    const lines = [
+      `# LeakCheck Audit — ${report.url}`,
+      `Efficiency Score: ${report.efficiency_score}/100 | Monthly Ad Leak: ${formatCurrency(fm.estimated_monthly_leak, { wholeWhenLarge: true })} | CVR: ${fm.conversion_rate}% (Target ${fm.benchmark_rate}%) | CPA: ${formatCurrency(fm.cpa)}`,
+      "",
+      "## Key Takeaways",
+      ...summaryBullets.map((b) => `- ${b}`),
+      "",
+      "## Prioritized Issues",
+      ...report.flaws.map(
+        (f, i) =>
+          `${i + 1}. [${f.severity}] ${f.title} (${f.category})\n   - Evidence: ${f.evidence}\n   - Impact: ${f.impact_explanation}\n   - Fix: ${f.recommended_fix}`,
+      ),
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard blocked in non-HTTPS context
+    }
+  }
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -111,12 +135,32 @@ export function MetricsCard({ report }: MetricsCardProps) {
           </a>
         </div>
 
-        <div className={`flex items-baseline gap-1 rounded-lg border px-3 py-1.5 ${scoreTone}`}>
-          <span ref={scoreRef} className="font-mono text-xl font-bold tabular-nums leading-none">
-            {report.efficiency_score}
-          </span>
-          <span className="font-mono text-xs opacity-70">/100</span>
-          <span className="ml-1 text-[11px] font-semibold">Efficiency</span>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => void handleCopyReport()}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-semibold text-[#064E3B] transition hover:border-[#F97316] hover:text-[#F97316] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] dark:border-slate-700 dark:bg-slate-800 dark:text-[#34D399] dark:hover:border-[#F97316] dark:hover:text-[#F97316]"
+          >
+            {copied ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-[#059669]" aria-hidden="true" />
+                Copied
+              </>
+            ) : (
+              <>
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                Copy
+              </>
+            )}
+          </button>
+
+          <div className={`flex items-baseline gap-1 rounded-lg border px-3 py-1.5 ${scoreTone}`}>
+            <span ref={scoreRef} className="font-mono text-xl font-bold tabular-nums leading-none">
+              {report.efficiency_score}
+            </span>
+            <span className="font-mono text-xs opacity-70">/100</span>
+            <span className="ml-1 text-[11px] font-semibold">Efficiency</span>
+          </div>
         </div>
       </div>
 

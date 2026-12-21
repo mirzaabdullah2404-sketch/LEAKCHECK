@@ -148,7 +148,7 @@ async def test_tier2_jina_with_api_key_truncation_and_request_error(monkeypatch)
     assert captured_auth[0] == "Bearer test-jina-token"
     assert res.source_tier == "jina"
     assert len(res.pruned_dom_text) <= 5500
-    assert res.pruned_dom_text.endswith("[TRUNCATED]")
+    assert "[...MIDDLE TRUNCATED...]" in res.pruned_dom_text or res.pruned_dom_text.endswith("[TRUNCATED]")
 
     with pytest.raises(ScrapeError, match="Tier 2 Jina request error"):
         await scraper._tier2_jina("https://fail.example.com")

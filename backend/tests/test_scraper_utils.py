@@ -87,7 +87,7 @@ def test_prune_html_strips_scripts_hidden_and_respects_exact_budget():
     long_html = f"<html><body><h1>Title</h1><p>{'word ' * 3000}</p></body></html>"
     capped = prune_html_to_text(long_html, max_chars=500)
     assert len(capped) <= 500
-    assert capped.endswith("[TRUNCATED]")
+    assert "[...MIDDLE TRUNCATED...]" in capped or capped.endswith("[TRUNCATED]")
 
 
 def test_compress_image_safety_and_extreme_aspect_ratio():

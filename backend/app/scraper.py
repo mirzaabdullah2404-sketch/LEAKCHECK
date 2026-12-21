@@ -22,6 +22,7 @@ from app.scraper_utils import (
     compress_image_to_webp_base64,
     detect_bot_block,
     prune_html_to_text,
+    prune_markdown_with_inventory,
 )
 
 
@@ -336,6 +337,30 @@ class ResilientScraper:
             warnings=[],
         )
 
+    async def _fetch_serverless_screenshot(self, url: str) -> Optional[str]:
+        """Best-effort free desktop screenshot via Microlink when Playwright is unavailable."""
+        if self._http_transport is not None:
+            return None
+        if os.getenv("DISABLE_REMOTE_SCREENSHOT", "").strip().lower() == "true":
+            return None
+        try:
+            async with httpx.AsyncClient(timeout=8.0, follow_redirects=True) as client:
+                meta_resp = await client.get(
+                    "https://api.microlink.io/",
+                    params={"url": url, "screenshot": "true", "meta": "false"},
+                )
+                if meta_resp.status_code != 200:
+                    return None
+                ss_url = meta_resp.json().get("data", {}).get("screenshot", {}).get("url")
+                if not ss_url or not isinstance(ss_url, str):
+                    return None
+                img_resp = await client.get(ss_url)
+                if img_resp.status_code != 200 or not img_resp.content:
+                    return None
+                return await asyncio.to_thread(compress_image_to_webp_base64, img_resp.content)
+        except Exception:
+            return None
+
     async def _tier2_jina(self, url: str) -> ScrapedPayload:
         t0 = time.perf_counter()
         headers = {"Accept": "text/plain", "User-Agent": DEFAULT_USER_AGENT}
@@ -344,30 +369,32 @@ class ResilientScraper:
             headers["Authorization"] = f"Bearer {jina_key}"
 
         target = f"https://r.jina.ai/{url}"
+        ss_task = asyncio.create_task(self._fetch_serverless_screenshot(url))
         async with self._new_http_client(timeout=12.0, headers=headers) as client:
             try:
                 async with client.stream("GET", target) as resp:
                     status = resp.status_code
                     text = (await _read_bounded_text(resp, MAX_TIER2_BYTES)).strip()
             except httpx.RequestError as exc:
+                ss_task.cancel()
                 raise ScrapeError(f"Tier 2 Jina request error: {exc}") from exc
 
         if detect_bot_block(status, "", text):
+            ss_task.cancel()
             raise ScrapeError(f"Tier 2 Jina returned blocked/empty content (status={status})")
 
-        suffix = "\n[TRUNCATED]"
-        if len(text) > 5500:
-            text = text[: 5500 - len(suffix)] + suffix
+        pruned = await asyncio.to_thread(prune_markdown_with_inventory, text)
+        webp_b64 = await ss_task
         elapsed_ms = int((time.perf_counter() - t0) * 1000)
         return ScrapedPayload(
             url=url,
             final_url=url,
-            pruned_dom_text=text,
-            compressed_webp_base64=None,
+            pruned_dom_text=pruned,
+            compressed_webp_base64=webp_b64,
             load_time_ms=elapsed_ms,
             source_tier="jina",
-            visual_available=False,
-            warnings=["Visual inspection unavailable (Tier 2 text fallback)"],
+            visual_available=bool(webp_b64),
+            warnings=[] if webp_b64 else ["Visual inspection unavailable (Tier 2 text fallback)"],
         )
 
     async def _tier3_httpx(self, url: str) -> ScrapedPayload:

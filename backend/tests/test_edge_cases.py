@@ -362,3 +362,24 @@ async def test_decision_2_gates_short_circuit_non_business_and_out_of_scope():
     assert chat_resp.refused is True
     assert chat_resp.tool_used is False
     fake_client.models.generate_content.assert_not_called()
+
+
+def test_full_page_cro_inventory_detects_bottom_testimonials_on_long_page():
+    from app.scraper_utils import prune_html_to_text
+
+    filler = "<p>" + ("Product feature details and architecture overview. " * 250) + "</p>"
+    long_html = (
+        "<html><head><title>Acme Cloud</title></head><body>"
+        "<h1>Ship Faster With Acme</h1>"
+        "<a href='/signup'>Start Free Trial</a>"
+        f"{filler}"
+        "<section id='reviews'><h2>What Our Clients Say</h2>"
+        "<blockquote>\"Acme doubled our pipeline in 30 days.\" — Sarah Chen, VP Growth</blockquote>"
+        "</section></body></html>"
+    )
+    assert len(long_html) > 12000
+    pruned = prune_html_to_text(long_html, max_chars=5500)
+    assert len(pruned) <= 5500
+    assert "FULL-PAGE CRO SECTION INVENTORY" in pruned
+    assert "Testimonials / Reviews / Social Proof Present: YES" in pruned
+    assert "Sarah Chen" in pruned
