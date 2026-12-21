@@ -32,6 +32,37 @@
   --ink-muted: #94a3b8;
 }
 
+/* Cruelx-inspired ambient shadows & subtle floating motion */
+.lc-card-shadow {
+  box-shadow: 0 8px 36px -16px rgba(15, 23, 42, 0.14);
+}
+
+.dark .lc-card-shadow {
+  box-shadow: 0 12px 40px -14px rgba(0, 0, 0, 0.55);
+}
+
+.lc-orange-glow {
+  box-shadow: 0 8px 28px -8px rgba(249, 115, 22, 0.45);
+}
+
+@keyframes lcFloatA {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes lcFloatB {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(5px); }
+}
+
+.lc-float-a {
+  animation: lcFloatA 5.2s ease-in-out infinite;
+}
+
+.lc-float-b {
+  animation: lcFloatB 6.1s ease-in-out infinite;
+}
+
 html {
   background-color: var(--canvas);
   color: var(--ink);

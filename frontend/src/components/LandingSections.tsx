@@ -1,9 +1,101 @@
 "use client";
 
-import { useEffect, useRef, type MouseEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDown } from "lucide-react";
+import {
+  ArrowRight,
+  Calculator,
+  ChevronDown,
+  Eye,
+  Gauge,
+  LayoutTemplate,
+  MessageSquareText,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+
+const FIVE_CHECKS = [
+  {
+    title: "Funnel Math",
+    description:
+      "Exact CPA, conversion rate, industry benchmark gap, and monthly wasted ad spend computed in pure Python.",
+    icon: Calculator,
+    edge: true,
+    tint: "bg-[#ECFDF5] text-[#059669] dark:bg-emerald-950/70 dark:text-[#34D399]",
+  },
+  {
+    title: "Above-the-Fold",
+    description:
+      "Headline clarity, value proposition specificity, and primary CTA visibility before the first scroll.",
+    icon: LayoutTemplate,
+    edge: false,
+    tint: "bg-[#FFF7ED] text-[#EA580C] dark:bg-orange-950/60 dark:text-[#FB923C]",
+  },
+  {
+    title: "Visual Hierarchy",
+    description:
+      "Layout scanability, contrast, form friction, and visual focus inspected directly from your live screenshot.",
+    icon: Eye,
+    edge: false,
+    tint: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200",
+  },
+  {
+    title: "Trust & Proof",
+    description:
+      "Testimonials, client logos, ratings, and risk-reversal placement audited across the entire page.",
+    icon: ShieldCheck,
+    edge: false,
+    tint: "bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300",
+  },
+  {
+    title: "Closed-Book Q&A",
+    description:
+      "Interrogate your active audit report and simulate deterministic what-if ROI scenarios without AI hallucinations.",
+    icon: MessageSquareText,
+    edge: false,
+    tint: "bg-[#ECFDF5] text-[#059669] dark:bg-emerald-950/70 dark:text-[#34D399]",
+  },
+];
+
+const HOW_IT_WORKS = [
+  {
+    step: "01",
+    title: "Enter your funnel numbers",
+    description:
+      "Drop in your landing page URL, monthly ad spend, visitors, conversions, and industry. No ad-account OAuth or tracking pixels.",
+  },
+  {
+    step: "02",
+    title: "Live 3-tier page capture",
+    description:
+      "LeakCheck visits your live URL, dismisses cookie banners, measures load time, inventories CRO sections, and captures a desktop screenshot.",
+  },
+  {
+    step: "03",
+    title: "Deterministic Python math",
+    description:
+      "Pure Python computes your CPA, CVR gap, and monthly ad-spend leak. The language model never invents or guesses financial figures.",
+  },
+  {
+    step: "04",
+    title: "Multimodal visual audit",
+    description:
+      "Gemini inspects your screenshot and pruned copy side by side, tying every high, medium, and low flaw to visible evidence.",
+  },
+  {
+    step: "05",
+    title: "Closed-book ROI consultant",
+    description:
+      "Ask follow-up questions or test what-if conversion lifts in chat. Every projection calls a deterministic simulation tool.",
+  },
+  {
+    step: "06",
+    title: "No accounts, zero site access",
+    description:
+      "Read-only external inspection. Your CMS, ad accounts, and site code stay completely untouched and private.",
+  },
+];
 
 const CASE_STUDIES = [
   {
@@ -12,7 +104,8 @@ const CASE_STUDIES = [
     beforeCvr: "1.4%",
     afterCvr: "3.6%",
     savedValue: 5100,
-    topFix: "Moved the primary trial CTA above the fold and cut the signup form from 9 fields to 3.",
+    vague: "Improve your hero section and reduce friction on signup.",
+    fix: "Moved the primary trial CTA above the fold and cut the signup form from 9 fields to 3.",
   },
   {
     industry: "E-Commerce",
@@ -20,8 +113,8 @@ const CASE_STUDIES = [
     beforeCvr: "1.1%",
     afterCvr: "2.7%",
     savedValue: 6400,
-    topFix:
-      "Cut hero media load time from 4.8s to 1.3s and placed shipping and return terms beside Add to Cart.",
+    vague: "Make your product page faster and build more buyer trust.",
+    fix: "Cut hero media load time from 4.8s to 1.3s and placed shipping and return terms beside Add to Cart.",
   },
   {
     industry: "B2B Agency",
@@ -29,104 +122,48 @@ const CASE_STUDIES = [
     beforeCvr: "1.25%",
     afterCvr: "4.1%",
     savedValue: 3090,
-    topFix:
-      "Replaced a passive portfolio headline with a clear service offer and added attributed client quotes.",
+    vague: "Clarify your messaging and add more social proof.",
+    fix: "Replaced a passive portfolio headline with a clear service offer and added attributed client quotes.",
   },
 ];
 
-const HOW_IT_WORKS = [
+const FAQ_ITEMS = [
   {
-    step: "1",
-    title: "Enter your funnel numbers",
-    description:
-      "Provide your landing page URL, monthly ad spend, visitor count, total conversions, and industry. No ad-account logins or integrations required.",
+    q: "How is LeakCheck different from asking a generic AI chatbot?",
+    a: "Generic chatbots guess without seeing your live layout or running verified math. LeakCheck scrapes your actual page, captures a desktop screenshot, computes CPA and wasted ad spend deterministically in Python, and binds its Q&A consultant strictly to your generated report.",
   },
   {
-    step: "2",
-    title: "Capture the live page",
-    description:
-      "A 3-tier scraper visits your URL, dismisses cookie popups, measures load time, prunes the DOM copy, and captures a desktop screenshot. If a site blocks headless browsers, it falls back automatically.",
+    q: "Do I need to install a script or connect my Google/Meta Ads account?",
+    a: "No. Nothing to install, no OAuth logins, and no CMS access. Just paste your public landing page URL and enter your monthly spend, visitors, and conversions.",
   },
   {
-    step: "3",
-    title: "Compute the funnel math in Python",
-    description:
-      "Pure Python calculates your Cost Per Acquisition, conversion rate, industry benchmark gap, and monthly ad-spend leak. The AI never invents financial figures.",
+    q: "What if my website blocks automated scrapers?",
+    a: "LeakCheck runs a 3-tier fallback pipeline (Playwright, Jina Reader + serverless screenshot, and HTTPX) and also lets you attach a manual screenshot in Advanced Options so anti-bot walls never stop your audit.",
   },
   {
-    step: "4",
-    title: "Audit the page against the numbers",
-    description:
-      "A multimodal model inspects the screenshot and pruned copy side by side. Every high, medium, and low issue cites visible layout elements or exact text from the page.",
-  },
-  {
-    step: "5",
-    title: "Interrogate the report",
-    description:
-      "Use the closed-book chat to ask follow-up questions or run what-if ROI scenarios. The consultant reads only your active report and calls a deterministic math tool for projections.",
-  },
-];
-
-const CORE_PRINCIPLES = [
-  {
-    title: "Math first, AI second",
-    description:
-      "Language models spot UX and copy friction well, but fail at arithmetic. Every financial metric and ROI projection runs in pure Python.",
-  },
-  {
-    title: "Evidence over opinions",
-    description:
-      "Each flagged flaw points to quoted copy or a visible UI element captured from your live page.",
-  },
-  {
-    title: "Closed-book grounding",
-    description:
-      "The consultant answers strictly from your audit report. When a question falls outside the report, it refuses instead of guessing.",
-  },
-  {
-    title: "No accounts, no site access",
-    description:
-      "LeakCheck requires no logins, tracking pixels, CMS access, or ad-platform OAuth. Your site stays untouched.",
+    q: "How does the closed-book What-If consultant work?",
+    a: "The consultant only reads your active audit report. If you ask an out-of-scope question, a fast decision gate refuses cleanly instead of hallucinating. When you ask a what-if question like 'What if CVR reaches 3%?', it invokes a Python math tool for exact savings.",
   },
 ];
 
 const TECH_STACK = [
-  { label: "Frontend", value: "Next.js, TypeScript, Tailwind CSS, GSAP" },
+  { label: "Frontend", value: "Next.js 16 · TypeScript · Tailwind CSS · GSAP" },
   {
     label: "Backend & AI",
-    value: "Python, FastAPI, Pydantic v2, Google GenAI (Gemini 3.5 Flash Lite + Decision 2)",
+    value: "Python · FastAPI · Pydantic v2 · Gemini 3.5 Flash Lite + Decision 2",
   },
-  { label: "Scraping & Media", value: "Playwright, Jina Reader, HTTPX, BeautifulSoup4, Pillow" },
-  { label: "Deployment", value: "Vercel (Frontend & Serverless Backend)" },
+  { label: "Scraping & Media", value: "Playwright · Jina Reader · HTTPX · BeautifulSoup4 · Pillow" },
+  { label: "Deployment", value: "Vercel (Frontend & Serverless API)" },
 ];
 
-const SECTION_NAV = [
-  { label: "Audit Calculator", href: "#auditor-calculator", primary: true },
-  { label: "Why This Tool", href: "#why-this-tool", primary: false },
-  { label: "How It Works", href: "#how-it-works", primary: false },
-  { label: "Core Principles", href: "#core-principles", primary: false },
-  { label: "Case Studies", href: "#case-studies", primary: false },
-  { label: "Tech Stack", href: "#tech-stack", primary: false },
+const DIAGRAM_NODES = [
+  { label: "Live Screenshot", pos: "top-2 left-1/2 -translate-x-1/2", dot: "bg-[#10B981]", float: "lc-float-a" },
+  { label: "Funnel Math", pos: "top-[24%] right-1 sm:right-2", dot: "bg-[#F97316]", float: "lc-float-b" },
+  { label: "Social Proof", pos: "bottom-[24%] right-0 sm:right-1", dot: "bg-[#F59E0B]", float: "lc-float-a" },
+  { label: "What-If AI", pos: "bottom-2 left-1/2 -translate-x-1/2", dot: "bg-[#F97316]", float: "lc-float-b" },
+  { label: "Load Speed", pos: "bottom-[24%] left-0 sm:left-1", dot: "bg-[#10B981]", float: "lc-float-a" },
+  { label: "Copy & CTA", pos: "top-[24%] left-1 sm:left-2", dot: "bg-[#059669]", float: "lc-float-b" },
 ];
-
-function handleMagneticMove(e: MouseEvent<HTMLAnchorElement>) {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const el = e.currentTarget;
-  const rect = el.getBoundingClientRect();
-  const relX = (e.clientX - rect.left - rect.width / 2) * 0.22;
-  const relY = (e.clientY - rect.top - rect.height / 2) * 0.28;
-  gsap.to(el, { x: relX, y: relY, duration: 0.25, ease: "power2.out", overwrite: "auto" });
-}
-
-function handleMagneticLeave(e: MouseEvent<HTMLAnchorElement>) {
-  gsap.to(e.currentTarget, {
-    x: 0,
-    y: 0,
-    duration: 0.55,
-    ease: "elastic.out(1, 0.45)",
-    overwrite: "auto",
-  });
-}
 
 export function HeroAndAboutIntro() {
   const scopeRef = useRef<HTMLElement | null>(null);
@@ -137,82 +174,171 @@ export function HeroAndAboutIntro() {
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.from(".gsap-hero-title", { y: 28, opacity: 0, duration: 0.65 })
-        .from(".gsap-hero-sub", { y: 18, opacity: 0, duration: 0.5 }, "-=0.38")
-        .from(".gsap-nav-btn", { y: 14, opacity: 0, scale: 0.94, duration: 0.4, stagger: 0.055 }, "-=0.3")
-        .from(".gsap-why-block", { y: 20, opacity: 0, duration: 0.55 }, "-=0.2");
+      tl.from(".gsap-hero-pill", { y: 12, opacity: 0, duration: 0.4 })
+        .from(".gsap-hero-title", { y: 24, opacity: 0, duration: 0.55 }, "-=0.2")
+        .from(".gsap-hero-sub", { y: 16, opacity: 0, duration: 0.45 }, "-=0.3")
+        .from(".gsap-hero-cta", { y: 14, opacity: 0, duration: 0.4 }, "-=0.25")
+        .from(".gsap-hero-diagram", { scale: 0.94, opacity: 0, duration: 0.55 }, "-=0.45")
+        .from(".gsap-hero-card", { y: 20, opacity: 0, duration: 0.45, stagger: 0.1 }, "-=0.25");
     }, scopeRef);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section
-      id="about"
-      ref={scopeRef}
-      className="text-readability-glow mx-auto max-w-4xl scroll-mt-20 space-y-12 py-4 sm:py-8"
-    >
-      {/* Hero */}
-      <div className="space-y-5 text-center">
-        <h1 className="gsap-hero-title text-3xl font-extrabold uppercase tracking-tight text-[#F97316] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:drop-shadow-[0_2px_10px_rgba(249,115,22,0.35)] sm:text-5xl lg:leading-[1.1]">
-          Stop Guessing Why Your Paid Traffic Isn&apos;t Converting.
-        </h1>
+    <section id="about" ref={scopeRef} className="scroll-mt-24 pt-2 pb-6">
+      {/* Cruelx-style rounded gradient hero container in LeakCheck's Emerald + Orange palette */}
+      <div className="lc-card-shadow relative overflow-hidden rounded-[24px] border border-[#059669]/15 bg-gradient-to-br from-[#ECFDF5]/95 via-white/95 to-[#FFF7ED]/95 px-6 pt-8 pb-20 sm:px-10 sm:pt-12 sm:pb-24 lg:px-14 dark:border-slate-800/90 dark:from-[#06231B]/92 dark:via-[#0B1220]/95 dark:to-[#221107]/92">
+        {/* Subtle diagonal light beam */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-1/4 h-[140%] w-64 rotate-18 bg-gradient-to-b from-white/60 via-[#10B981]/10 to-transparent blur-2xl dark:from-[#10B981]/10 dark:via-[#F97316]/8"
+        />
 
-        <p className="gsap-hero-sub mx-auto max-w-2xl text-sm font-semibold leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-100 dark:drop-shadow-none sm:text-base">
-          An AI conversion and ad-spend auditor that pairs exact funnel math with live visual page
-          inspection. Get evidence-backed diagnostics and a closed-book consultant grounded strictly
-          in your report.
-        </p>
+        <div className="relative grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+          {/* Left Copy Column */}
+          <div className="space-y-5 lg:col-span-7">
+            <div className="gsap-hero-pill inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/95 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-slate-700 shadow-xs dark:border-slate-700/80 dark:bg-slate-900/90 dark:text-slate-200">
+              <span className="h-2 w-2 rounded-full bg-[#10B981]" aria-hidden="true" />
+              Ad-Spend Math &amp; Live Page Audit
+            </div>
 
-        <div className="gsap-hero-sub flex flex-wrap items-center justify-center gap-x-8 gap-y-2 pt-1 font-mono text-xs font-bold text-[#064E3B] dark:text-[#34D399]">
-          <span>3-Tier Live Scraper</span>
-          <span>Pure Python ROI Math</span>
-          <span>Closed-Book AI Chat</span>
-        </div>
+            <h1 className="gsap-hero-title text-balance text-3xl font-extrabold leading-[1.04] tracking-[-0.035em] text-slate-950 dark:text-white sm:text-5xl lg:text-[52px]">
+              Stop guessing why traffic leaks.
+              <span className="mt-1 block text-[#F97316]">Know what to fix first.</span>
+            </h1>
 
-        <nav
-          aria-label="Jump to section"
-          className="flex flex-wrap items-center justify-center gap-2 pt-2"
-        >
-          {SECTION_NAV.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onMouseMove={handleMagneticMove}
-              onMouseLeave={handleMagneticLeave}
-              className={
-                item.primary
-                  ? "gsap-nav-btn inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-4 py-2 text-xs font-bold text-white shadow-[0_8px_20px_rgba(249,115,22,0.30)] transition-colors hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
-                  : "gsap-nav-btn inline-flex items-center rounded-lg border border-[#064E3B]/25 bg-white/85 px-3.5 py-2 text-xs font-bold text-[#064E3B] shadow-xs backdrop-blur-xs transition-colors hover:border-[#F97316] hover:bg-[#F97316] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] dark:border-[#10B981]/35 dark:bg-slate-900/85 dark:text-[#34D399] dark:hover:border-[#F97316] dark:hover:bg-[#F97316] dark:hover:text-white"
-              }
+            <p className="gsap-hero-sub max-w-xl text-base leading-[1.6] text-slate-600 dark:text-slate-300 sm:text-[17px]">
+              LeakCheck pairs deterministic Python funnel math with live visual landing-page
+              inspection. See your exact monthly wasted ad spend, evidence-backed conversion flaws,
+              and test what-if ROI scenarios in seconds.
+            </p>
+
+            <div className="gsap-hero-cta flex flex-wrap items-center gap-4 pt-1">
+              <a
+                href="#auditor-calculator"
+                className="lc-orange-glow inline-flex items-center justify-center rounded-full bg-[#F97316] px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
+              >
+                Analyze my website
+              </a>
+              <a
+                href="#five-checks"
+                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 transition hover:text-[#059669] dark:text-slate-100 dark:hover:text-[#34D399]"
+              >
+                See what we check
+                <ArrowRight
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
+
+            <p className="gsap-hero-cta text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+              Nothing to install. No ad-account logins required.
+              <br className="hidden sm:inline" /> Free instant audit with deterministic Python math
+              &amp; closed-book AI chat.
+            </p>
+          </div>
+
+          {/* Right Hexagonal Pipeline Radar Diagram (Cruelx signature visual in Emerald + Orange) */}
+          <div className="gsap-hero-diagram relative mx-auto flex h-[280px] w-full max-w-[380px] items-center justify-center sm:h-[320px] lg:col-span-5">
+            <svg
+              viewBox="0 0 320 320"
+              aria-hidden="true"
+              className="h-[240px] w-[240px] text-slate-300/80 dark:text-slate-700/80 sm:h-[270px] sm:w-[270px]"
             >
-              {item.label}
-              {item.primary && <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />}
-            </a>
-          ))}
-        </nav>
+              {/* Outer hexagon */}
+              <polygon
+                points="160,24 278,92 278,228 160,296 42,228 42,92"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.25"
+              />
+              {/* Mid hexagon */}
+              <polygon
+                points="160,68 240,114 240,206 160,252 80,206 80,114"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1"
+                strokeDasharray="3 3"
+              />
+              {/* Inner hexagon */}
+              <polygon
+                points="160,112 202,136 202,184 160,208 118,184 118,136"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1"
+              />
+              {/* Spokes */}
+              <line x1="160" y1="24" x2="160" y2="296" stroke="currentColor" strokeWidth="1" />
+              <line x1="42" y1="92" x2="278" y2="228" stroke="currentColor" strokeWidth="1" />
+              <line x1="278" y1="92" x2="42" y2="228" stroke="currentColor" strokeWidth="1" />
+            </svg>
+
+            {/* Center Glowing Emblem */}
+            <div className="absolute flex h-14 w-14 items-center justify-center rounded-full border border-[#10B981]/30 bg-white shadow-[0_8px_30px_rgba(16,185,129,0.28)] dark:border-[#10B981]/40 dark:bg-slate-900">
+              <Sparkles className="h-6 w-6 text-[#F97316]" aria-hidden="true" />
+            </div>
+
+            {/* 6 Floating Pill Nodes */}
+            {DIAGRAM_NODES.map((node) => (
+              <div
+                key={node.label}
+                className={`absolute ${node.pos} ${node.float} inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/95 px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-[0_6px_20px_-6px_rgba(15,23,42,0.18)] backdrop-blur-xs dark:border-slate-700/90 dark:bg-slate-900/95 dark:text-slate-100`}
+              >
+                <span className={`h-2 w-2 rounded-full ${node.dot}`} aria-hidden="true" />
+                {node.label}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
-      {/* Why This Tool Exists — Completely Frameless, Centered */}
-      <div
-        id="why-this-tool"
-        className="gsap-why-block mx-auto max-w-2xl scroll-mt-10 space-y-3 py-2 text-center"
-      >
-        <h2 className="text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl">
-          Why this tool exists
-        </h2>
-        <div className="space-y-3 text-sm font-semibold leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-100 dark:drop-shadow-none sm:text-base">
-          <p>
-            Most teams running paid ads know their monthly spend and conversion count, but not why
-            visitors leave without buying. Analytics suites bury you in charts, and open-ended AI
-            chatbots invent advice without seeing your page or running real math.
+      {/* Overlapping Dual Summary Cards (bridging Hero into Auditor Calculator) */}
+      <div className="relative z-10 mx-auto -mt-12 grid max-w-4xl gap-4 px-2 sm:grid-cols-2 sm:px-6">
+        <a
+          href="#auditor-calculator"
+          className="gsap-hero-card lc-card-shadow group rounded-2xl border border-slate-200/90 bg-white/95 p-5 backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-[#10B981] dark:border-slate-800 dark:bg-slate-900/95 dark:hover:border-[#10B981]"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#059669] dark:text-[#34D399]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
+              Deterministic Math
+            </span>
+            <span className="rounded-full bg-[#ECFDF5] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#059669] dark:bg-emerald-950/80 dark:text-[#34D399]">
+              Python Engine
+            </span>
+          </div>
+          <h2 className="mt-2 text-base font-bold tracking-tight text-slate-900 group-hover:text-[#059669] dark:text-white dark:group-hover:text-[#34D399]">
+            Exact Ad-Spend Leak
+          </h2>
+          <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+            Calculates CPA, conversion rate, industry benchmark gap, and monthly wasted spend in
+            pure code — never AI-estimated.
           </p>
-          <p>
-            LeakCheck inspects your funnel numbers and your live landing page together. It flags
-            the friction points costing you conversions and puts every finding in a prioritized
-            report you can interrogate.
+        </a>
+
+        <a
+          href="#auditor-calculator"
+          className="gsap-hero-card lc-card-shadow group rounded-2xl border border-slate-200/90 bg-white/95 p-5 backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-[#F97316] dark:border-slate-800 dark:bg-slate-900/95 dark:hover:border-[#F97316]"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#EA580C] dark:text-[#FB923C]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" aria-hidden="true" />
+              What Buyers See
+            </span>
+            <span className="rounded-full bg-[#FFF7ED] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#EA580C] dark:bg-orange-950/70 dark:text-[#FB923C]">
+              Free Report
+            </span>
+          </div>
+          <h2 className="mt-2 text-base font-bold tracking-tight text-slate-900 group-hover:text-[#EA580C] dark:text-white dark:group-hover:text-[#FB923C]">
+            Live Visual &amp; Copy Audit
+          </h2>
+          <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+            Inspects your live screenshot and full-page copy side by side, attaching a concrete
+            evidence-backed fix to every finding.
           </p>
-        </div>
+        </a>
       </div>
     </section>
   );
@@ -220,21 +346,21 @@ export function HeroAndAboutIntro() {
 
 export function BelowCalculatorSections() {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const [openFaq, setOpenFaq] = useState<number>(0);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
-      // Stagger each section's items cleanly as the user scrolls
       const sections = gsap.utils.toArray<HTMLElement>(".gsap-scroll-section");
       sections.forEach((sec) => {
         const items = sec.querySelectorAll(".gsap-scroll-item");
         gsap.from(items.length > 0 ? items : sec, {
-          y: 26,
+          y: 22,
           opacity: 0,
-          duration: 0.6,
-          stagger: 0.08,
+          duration: 0.55,
+          stagger: 0.06,
           ease: "power3.out",
           scrollTrigger: {
             trigger: sec,
@@ -244,14 +370,13 @@ export function BelowCalculatorSections() {
         });
       });
 
-      // Count up monthly savings numbers in Sample Audit Outcomes on scroll
       const counters = gsap.utils.toArray<HTMLElement>(".gsap-savings-counter");
       counters.forEach((el) => {
         const target = Number(el.dataset.target || "0");
         const counterObj = { val: 0 };
         gsap.to(counterObj, {
           val: target,
-          duration: 1.15,
+          duration: 1.1,
           ease: "power2.out",
           scrollTrigger: {
             trigger: el,
@@ -265,7 +390,6 @@ export function BelowCalculatorSections() {
       });
     }, containerRef);
 
-    // Refresh ScrollTrigger positions when async presets load and shift layout height
     const ro = new ResizeObserver(() => {
       ScrollTrigger.refresh();
     });
@@ -280,110 +404,171 @@ export function BelowCalculatorSections() {
   }, []);
 
   return (
-    <div ref={containerRef} className="text-readability-glow space-y-16 pt-12">
-      {/* HOW IT WORKS — Frameless Numbered List */}
+    <div ref={containerRef} className="space-y-20 pt-10">
+      {/* 5 CHECKS. ONE COMPLETE AUDIT. (Cruelx 5-Card Row) */}
+      <section
+        id="five-checks"
+        aria-labelledby="five-checks-heading"
+        className="gsap-scroll-section scroll-mt-24 space-y-8"
+      >
+        <div className="gsap-scroll-item space-y-3">
+          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/95 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#059669] shadow-xs dark:border-slate-800 dark:bg-slate-900/90 dark:text-[#34D399]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
+            The Conversion Audit
+          </span>
+          <h2
+            id="five-checks-heading"
+            className="text-3xl font-extrabold tracking-[-0.03em] text-slate-950 dark:text-white sm:text-4xl"
+          >
+            5 checks. <span className="text-[#F97316]">One complete audit.</span>
+          </h2>
+          <p className="max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+            LeakCheck inspects the 5 areas that decide whether paid visitors trust your offer and
+            convert. Every finding arrives with visible page evidence.
+          </p>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {FIVE_CHECKS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className={`gsap-scroll-item lc-card-shadow flex flex-col justify-between rounded-2xl border p-5 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 ${
+                  item.edge
+                    ? "border-[#10B981]/60 bg-white/95 dark:border-[#10B981]/50 dark:bg-slate-900/95"
+                    : "border-slate-200/90 bg-white/95 dark:border-slate-800 dark:bg-slate-900/90"
+                }`}
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <div
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${item.tint}`}
+                    >
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    {item.edge && (
+                      <span className="rounded-full bg-[#ECFDF5] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#059669] dark:bg-emerald-950 dark:text-[#34D399]">
+                        Our Edge
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="mt-4 text-sm font-bold tracking-tight text-slate-950 dark:text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* NOT A GUESS. A METHOD. (Cruelx Tinted Rounded Panel + 3x2 White Card Grid) */}
       <section
         id="how-it-works"
         aria-labelledby="how-it-works-heading"
-        className="gsap-scroll-section scroll-mt-10 space-y-5"
+        className="gsap-scroll-section scroll-mt-24 rounded-[24px] border border-[#059669]/15 bg-gradient-to-br from-[#ECFDF5]/80 via-[#F8FAFC]/95 to-[#FFF7ED]/80 p-6 sm:p-10 dark:border-slate-800 dark:from-[#062119]/80 dark:via-[#0B1220]/95 dark:to-[#211007]/80"
       >
-        <h2
-          id="how-it-works-heading"
-          className="gsap-scroll-item text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
-        >
-          How it works
-        </h2>
+        <div className="gsap-scroll-item space-y-3">
+          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/95 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#EA580C] shadow-xs dark:border-slate-800 dark:bg-slate-900/90 dark:text-[#FB923C]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" aria-hidden="true" />
+            How It Works
+          </span>
+          <h2
+            id="how-it-works-heading"
+            className="text-3xl font-extrabold tracking-[-0.03em] text-slate-950 dark:text-white sm:text-4xl"
+          >
+            Not a guess. <span className="text-[#059669] dark:text-[#34D399]">A method.</span>
+          </h2>
+          <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+            Most analytics tools drown you in charts while generic AI chatbots hallucinate advice.
+            LeakCheck separates deterministic math from multimodal UX inspection.
+          </p>
+        </div>
 
-        <ol className="space-y-5">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {HOW_IT_WORKS.map((item) => (
-            <li
+            <div
               key={item.step}
-              className="gsap-scroll-item pop-hover grid gap-2 sm:grid-cols-12 sm:gap-6"
+              className="gsap-scroll-item lc-card-shadow rounded-2xl border border-slate-200/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/95"
             >
-              <div className="flex items-baseline gap-3 sm:col-span-4">
-                <span className="font-mono text-sm font-extrabold text-[#F97316]">
-                  {item.step}.
-                </span>
-                <h3 className="text-sm font-bold text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-emerald-200 dark:drop-shadow-none">
-                  {item.title}
-                </h3>
-              </div>
-              <p className="text-xs font-medium leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-200 dark:drop-shadow-none sm:col-span-8 sm:text-sm">
-                {item.description}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* CORE PRINCIPLES — Frameless 2x2 Typographic Grid */}
-      <section
-        id="core-principles"
-        aria-labelledby="core-principles-heading"
-        className="gsap-scroll-section scroll-mt-10 space-y-6"
-      >
-        <h2
-          id="core-principles-heading"
-          className="gsap-scroll-item text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
-        >
-          Core principles
-        </h2>
-
-        <div className="grid gap-6 sm:grid-cols-2">
-          {CORE_PRINCIPLES.map((principle) => (
-            <div key={principle.title} className="gsap-scroll-item pop-hover">
-              <h3 className="text-sm font-extrabold text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-emerald-200 dark:drop-shadow-none">
-                {principle.title}
+              <span className="font-mono text-xs font-bold text-[#F97316]">{item.step}</span>
+              <h3 className="mt-2 text-sm font-bold tracking-tight text-slate-950 dark:text-white">
+                {item.title}
               </h3>
-              <p className="mt-1.5 text-xs font-medium leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-200 dark:drop-shadow-none sm:text-sm">
-                {principle.description}
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                {item.description}
               </p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* CASE STUDIES — Frameless Rows with GSAP Savings Count-Up */}
+      {/* CLEAR FIXES, NOT VAGUE ADVICE. (Sample Audit Outcomes + Savings Count-up) */}
       <section
         id="case-studies"
         aria-labelledby="case-studies-heading"
-        className="gsap-scroll-section scroll-mt-10 space-y-5"
+        className="gsap-scroll-section scroll-mt-24 space-y-8"
       >
-        <h2
-          id="case-studies-heading"
-          className="gsap-scroll-item text-center text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
-        >
-          Sample audit outcomes
-        </h2>
+        <div className="gsap-scroll-item space-y-3">
+          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/95 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#059669] shadow-xs dark:border-slate-800 dark:bg-slate-900/90 dark:text-[#34D399]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
+            Sample Audit Outcomes
+          </span>
+          <h2
+            id="case-studies-heading"
+            className="text-3xl font-extrabold tracking-[-0.03em] text-slate-950 dark:text-white sm:text-4xl"
+          >
+            Clear fixes, <span className="text-[#F97316]">not vague advice.</span>
+          </h2>
+        </div>
 
-        <div className="space-y-6">
+        <div className="grid gap-4 lg:grid-cols-3">
           {CASE_STUDIES.map((cs) => (
             <article
               key={cs.client}
-              className="gsap-scroll-item pop-hover grid gap-3 sm:grid-cols-12 sm:items-center sm:gap-6"
+              className="gsap-scroll-item lc-card-shadow flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white/95 p-5 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/95"
             >
-              <div className="sm:col-span-4">
-                <div className="text-sm font-extrabold text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-emerald-200 dark:drop-shadow-none">
-                  {cs.client}
+              <div className="space-y-4">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 className="text-sm font-bold text-slate-950 dark:text-white">
+                      {cs.client}
+                    </h3>
+                    <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                      {cs.industry}
+                    </p>
+                  </div>
+                  <span className="rounded-full bg-[#ECFDF5] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#059669] dark:bg-emerald-950 dark:text-[#34D399]">
+                    {cs.beforeCvr} → {cs.afterCvr}
+                  </span>
                 </div>
-                <div className="mt-0.5 text-xs font-semibold text-slate-700 dark:text-slate-400">
-                  {cs.industry}
+
+                {/* Crossed-out vague advice vs clear fix (Cruelx signature comparison) */}
+                <div className="space-y-2.5 text-xs">
+                  <div className="flex items-start gap-2 rounded-xl bg-red-50/70 px-3 py-2 text-slate-500 line-through dark:bg-red-950/25 dark:text-slate-400">
+                    <span className="font-mono font-bold text-red-500 no-underline">×</span>
+                    <span>{cs.vague}</span>
+                  </div>
+                  <div className="flex items-start gap-2 rounded-xl bg-[#ECFDF5]/80 px-3 py-2.5 font-medium text-slate-800 dark:bg-emerald-950/40 dark:text-slate-100">
+                    <span className="font-mono font-bold text-[#059669] dark:text-[#34D399]">✓</span>
+                    <span>{cs.fix}</span>
+                  </div>
                 </div>
               </div>
 
-              <p className="text-xs font-medium leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-200 dark:drop-shadow-none sm:col-span-5 sm:text-sm">
-                {cs.topFix}
-              </p>
-
-              <div className="flex items-baseline justify-between gap-3 sm:col-span-3 sm:flex-col sm:items-end sm:gap-1">
+              <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3 dark:border-slate-800">
+                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  Projected recovery
+                </span>
                 <span
                   data-target={cs.savedValue}
                   className="gsap-savings-counter font-mono text-sm font-extrabold tabular-nums text-[#F97316]"
                 >
                   ${cs.savedValue.toLocaleString("en-US")}/mo saved
-                </span>
-                <span className="font-mono text-xs font-bold tabular-nums text-[#064E3B] dark:text-[#34D399]">
-                  {cs.beforeCvr} to {cs.afterCvr} CVR
                 </span>
               </div>
             </article>
@@ -391,67 +576,143 @@ export function BelowCalculatorSections() {
         </div>
       </section>
 
-      {/* ENGINEERING PORTFOLIO & TECH STACK — Frameless Ledger */}
+      {/* FREQUENTLY ASKED (Cruelx 2-Column Asymmetric Accordion with Orange Active Accent) */}
       <section
-        id="tech-stack"
-        aria-labelledby="portfolio-heading"
-        className="gsap-scroll-section scroll-mt-10 space-y-5"
+        id="faq"
+        aria-labelledby="faq-heading"
+        className="gsap-scroll-section scroll-mt-24 grid gap-8 lg:grid-cols-12"
       >
-        <div className="gsap-scroll-item mx-auto max-w-2xl space-y-2 text-center">
+        <div className="gsap-scroll-item space-y-3 lg:col-span-4">
+          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/95 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-slate-700 shadow-xs dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" aria-hidden="true" />
+            Questions
+          </span>
           <h2
-            id="portfolio-heading"
-            className="text-xl font-extrabold uppercase tracking-tight text-[#064E3B] drop-shadow-[0_1px_0_rgba(255,255,255,0.95)] dark:text-[#34D399] dark:drop-shadow-none sm:text-2xl"
+            id="faq-heading"
+            className="text-3xl font-extrabold tracking-[-0.03em] text-slate-950 dark:text-white"
           >
-            Built as an engineering portfolio project
+            Frequently asked.
           </h2>
-          <p className="text-sm font-medium leading-relaxed text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:text-slate-200 dark:drop-shadow-none">
-            LeakCheck is a full-stack agentic AI project built around resilient web scraping,
-            structured multimodal output, deterministic Python tool-calling, and closed-book chat
-            grounding.
+          <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            Everything you need to know about how LeakCheck audits pages and calculates ROI.
           </p>
         </div>
 
-        <dl className="space-y-3">
-          {TECH_STACK.map((row) => (
-            <div
-              key={row.label}
-              className="gsap-scroll-item grid gap-1 text-xs sm:grid-cols-12 sm:items-baseline sm:gap-4 sm:text-sm"
-            >
-              <dt className="font-extrabold text-[#064E3B] dark:text-[#34D399] sm:col-span-3">
-                {row.label}
-              </dt>
-              <dd className="font-mono font-semibold text-slate-900 dark:text-slate-200 sm:col-span-9">
-                {row.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <div className="space-y-3 lg:col-span-8">
+          {FAQ_ITEMS.map((item, idx) => {
+            const isOpen = openFaq === idx;
+            return (
+              <div
+                key={item.q}
+                className={`gsap-scroll-item lc-card-shadow overflow-hidden rounded-2xl border bg-white/95 transition dark:bg-slate-900/95 ${
+                  isOpen
+                    ? "border-slate-200 border-l-4 border-l-[#F97316] dark:border-slate-700 dark:border-l-[#F97316]"
+                    : "border-slate-200/90 dark:border-slate-800"
+                }`}
+              >
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-slate-900 transition hover:text-[#059669] dark:text-slate-100 dark:hover:text-[#34D399]"
+                >
+                  <span>{item.q}</span>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 ${
+                      isOpen ? "rotate-180 text-[#F97316]" : ""
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+                {isOpen && (
+                  <div className="px-5 pb-4 text-xs leading-relaxed text-slate-600 dark:text-slate-300 sm:text-sm">
+                    {item.a}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </section>
 
-      {/* Website Footer & Disclaimer */}
-      <footer className="border-t border-[#064E3B]/15 pt-8 pb-6 dark:border-slate-800">
-        <div className="grid gap-6 text-xs sm:grid-cols-12">
-          <div className="space-y-1.5 sm:col-span-5">
-            <div className="text-sm font-extrabold tracking-tight text-[#064E3B] dark:text-[#34D399]">
-              LEAKCHECK
+      {/* DARK OBSIDIAN FINAL CTA BANNER (Cruelx High-Contrast Anchor in Emerald + Orange) */}
+      <section
+        id="tech-stack"
+        className="gsap-scroll-section relative overflow-hidden rounded-[24px] border border-slate-800 bg-gradient-to-br from-[#060B14] via-[#0B1726] to-[#06281E] px-6 py-12 text-center text-white shadow-[0_20px_50px_-18px_rgba(6,11,20,0.65)] sm:px-12 sm:py-16"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 right-1/4 h-72 w-72 rounded-full bg-[#F97316]/15 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-[#10B981]/15 blur-3xl"
+        />
+
+        <div className="relative mx-auto max-w-2xl space-y-4">
+          <h2 className="text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">
+            Start with the <span className="text-[#F97316]">free audit.</span>
+          </h2>
+          <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
+            No credit card. Under 10 seconds to calculate your ad-spend leak and pinpoint the exact
+            conversion fixes to ship first.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <a
+              href="#auditor-calculator"
+              className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-slate-100"
+            >
+              Analyze my website
+            </a>
+            <a
+              href="#how-it-works"
+              className="inline-flex items-center justify-center rounded-full border border-slate-600/80 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:border-[#10B981] hover:bg-[#10B981]/15"
+            >
+              Review the method
+            </a>
+          </div>
+        </div>
+
+        {/* Compact Tech Stack Strip inside the dark anchor */}
+        <div className="relative mx-auto mt-10 grid max-w-4xl gap-3 border-t border-slate-800/90 pt-8 text-left sm:grid-cols-2 lg:grid-cols-4">
+          {TECH_STACK.map((row) => (
+            <div key={row.label} className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#34D399]">
+                <Gauge className="h-3 w-3" aria-hidden="true" />
+                {row.label}
+              </div>
+              <p className="font-mono text-[11px] leading-relaxed text-slate-300">{row.value}</p>
             </div>
-            <p className="font-medium leading-relaxed text-slate-800 dark:text-slate-400">
-              Autonomous landing-page conversion and ad-spend auditor combining deterministic funnel
-              math, live scraping, and closed-book AI Q&amp;A.
+          ))}
+        </div>
+      </section>
+
+      {/* CLEAN 4-COLUMN FOOTER */}
+      <footer className="border-t border-slate-200/90 pt-10 pb-8 dark:border-slate-800">
+        <div className="grid gap-8 text-xs sm:grid-cols-12">
+          <div className="space-y-2 sm:col-span-5">
+            <div className="text-base font-extrabold tracking-tight text-slate-950 dark:text-white">
+              Leak<span className="text-[#F97316]">Check</span>
+            </div>
+            <p className="max-w-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              AI-powered conversion and ad-spend auditor pairing deterministic Python math, live
+              visual scraping, and closed-book consultant Q&amp;A.
             </p>
           </div>
 
-          <div className="space-y-1.5 sm:col-span-3">
-            <div className="font-bold text-[#064E3B] dark:text-[#34D399]">Sections</div>
-            <ul className="space-y-1 font-semibold text-slate-800 dark:text-slate-300">
+          <div className="space-y-2 sm:col-span-3">
+            <div className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-slate-900 dark:text-slate-200">
+              Product
+            </div>
+            <ul className="space-y-1.5 font-medium text-slate-600 dark:text-slate-400">
               <li>
-                <a href="#about" className="hover:text-[#F97316]">
-                  About
+                <a href="#auditor-calculator" className="hover:text-[#F97316]">
+                  Live Audit Calculator
                 </a>
               </li>
               <li>
-                <a href="#auditor-calculator" className="hover:text-[#F97316]">
-                  Audit Calculator
+                <a href="#five-checks" className="hover:text-[#F97316]">
+                  5-Point Audit
                 </a>
               </li>
               <li>
@@ -461,20 +722,26 @@ export function BelowCalculatorSections() {
               </li>
               <li>
                 <a href="#case-studies" className="hover:text-[#F97316]">
-                  Case Studies
+                  Sample Outcomes
                 </a>
               </li>
             </ul>
           </div>
 
-          <div className="space-y-1.5 sm:col-span-4">
-            <div className="font-bold text-[#064E3B] dark:text-[#34D399]">Note for Users</div>
-            <p className="font-medium leading-relaxed text-slate-800 dark:text-slate-400">
-              LeakCheck provides automated diagnostics and financial estimates based on your inputs
-              and general industry baselines. It does not edit your website or replace professional
-              advice.
+          <div className="space-y-2 sm:col-span-4">
+            <div className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-slate-900 dark:text-slate-200">
+              Note for Users
+            </div>
+            <p className="leading-relaxed text-slate-600 dark:text-slate-400">
+              LeakCheck provides automated diagnostic analysis and financial estimates based on your
+              inputs and general industry baselines. It does not edit your website or replace
+              professional advice.
             </p>
           </div>
+        </div>
+
+        <div className="mt-8 border-t border-slate-200/80 pt-5 font-mono text-[11px] text-slate-500 dark:border-slate-800/80 dark:text-slate-500">
+          © 2026 LeakCheck · Built with Next.js, FastAPI, Gemini &amp; Python.
         </div>
       </footer>
     </div>
