@@ -390,16 +390,26 @@ export function HomeSections() {
         aria-labelledby="what-it-provides-heading"
         className="gsap-scroll-section space-y-8 py-4"
       >
-        <div className="gsap-scroll-item space-y-3">
-          <h2
+        <div className="space-y-3">
+          <BlurHighlight
+            as="h2"
             id="what-it-provides-heading"
             className="text-3xl font-extrabold tracking-[-0.03em] text-slate-950 dark:text-white sm:text-4xl"
-          >
-            A full report. <span className="text-[#059669] dark:text-[#34D399]">Not a vague score.</span>
-          </h2>
-          <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-            Every run outputs three concrete deliverables you can act on immediately.
-          </p>
+            segments={[
+              { text: "A full report. " },
+              { text: "Not a vague score.", highlight: "emerald" },
+            ]}
+          />
+          <BlurHighlight
+            as="p"
+            baseDelay={0.18}
+            className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base"
+            segments={[
+              { text: "Every run outputs " },
+              { text: "three concrete deliverables", highlight: "orange" },
+              { text: " you can act on immediately." },
+            ]}
+          />
         </div>
 
         <div className="grid gap-8 lg:grid-cols-3">
