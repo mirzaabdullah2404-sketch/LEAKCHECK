@@ -218,6 +218,7 @@ body {
   transform: translateY(-2px) scale(1.008);
 }
 
+/* Reduced motion: disable sliding transform transition */
 @media (prefers-reduced-motion: reduce) {
   .pop-in,
   .lc-float-a,
@@ -226,8 +227,8 @@ body {
   .lc-live-dot {
     animation: none;
   }
-  .lc-flip-inner {
-    transition: none;
+  .lc-slide-track {
+    transition: none !important;
   }
   .lc-bbox-reveal {
     animation-name: lcFadeOnly;
