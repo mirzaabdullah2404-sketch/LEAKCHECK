@@ -255,11 +255,12 @@ export function HomeSections() {
       sections.forEach((sec) => {
         const items = sec.querySelectorAll(".gsap-scroll-item");
         gsap.from(items.length > 0 ? items : sec, {
-          y: 20,
+          y: 24,
+          scale: 0.93,
           opacity: 0,
-          duration: 0.5,
-          stagger: 0.06,
-          ease: "power3.out",
+          duration: 0.55,
+          stagger: 0.065,
+          ease: "back.out(1.35)",
           scrollTrigger: {
             trigger: sec,
             start: "top 88%",
@@ -311,56 +312,64 @@ export function HomeSections() {
           </p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {AUDIT_CHECKS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                className={`gsap-scroll-item lc-card-shadow group flex flex-col justify-between rounded-2xl border p-5 transition-[transform,border-color,box-shadow] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1.5 hover:scale-[1.015] ${item.hoverAccent} ${
-                  item.edge
-                    ? "border-[#10B981]/60 bg-white dark:border-[#10B981]/50 dark:bg-slate-900"
-                    : "border-slate-200/90 bg-white dark:border-slate-800 dark:bg-slate-900"
-                }`}
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <div
-                      className={`inline-flex h-10 w-10 items-center justify-center rounded-xl transition-transform duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 ${item.tint}`}
-                    >
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    {item.edge && (
-                      <span className="rounded-full bg-[#ECFDF5] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#059669] dark:bg-emerald-950 dark:text-[#34D399]">
-                        Our Edge
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="mt-4 text-sm font-bold tracking-tight text-slate-950 transition-colors group-hover:text-[#059669] dark:text-white dark:group-hover:text-[#34D399]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                    {item.description}
-                  </p>
-                  <ul className="mt-3 space-y-1.5 text-[11px] text-slate-700 dark:text-slate-300">
-                    {item.checks.map((chk) => (
-                      <li key={chk} className="flex items-start gap-1.5">
-                        <span
-                          aria-hidden="true"
-                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#10B981]"
-                        />
-                        <span>{chk}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+        <div className="relative">
+          {/* Soft emerald-to-orange gradient glow behind the 6 check cards */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-6 top-1/2 h-[82%] -translate-y-1/2 rounded-full bg-radial from-[#10B981]/32 via-[#F97316]/24 to-transparent blur-3xl dark:from-[#10B981]/24 dark:via-[#F97316]/18"
+          />
 
-                <div className="mt-4 border-t border-slate-100 pt-2.5 font-mono text-[10px] font-semibold text-[#059669] dark:border-slate-800 dark:text-[#34D399]">
-                  {item.output}
+          <div className="relative z-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {AUDIT_CHECKS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className={`gsap-scroll-item lc-card-shadow group flex flex-col justify-between rounded-2xl border p-5 transition-[transform,border-color,box-shadow] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-2 hover:scale-[1.025] ${item.hoverAccent} ${
+                    item.edge
+                      ? "border-[#10B981]/60 bg-white/95 dark:border-[#10B981]/50 dark:bg-slate-900/95"
+                      : "border-slate-200/90 bg-white/95 dark:border-slate-800 dark:bg-slate-900/95"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <div
+                        className={`inline-flex h-10 w-10 items-center justify-center rounded-xl transition-transform duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 ${item.tint}`}
+                      >
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      {item.edge && (
+                        <span className="rounded-full bg-[#ECFDF5] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#059669] dark:bg-emerald-950 dark:text-[#34D399]">
+                          Our Edge
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="mt-4 text-sm font-bold tracking-tight text-slate-950 transition-colors group-hover:text-[#059669] dark:text-white dark:group-hover:text-[#34D399]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                      {item.description}
+                    </p>
+                    <ul className="mt-3 space-y-1.5 text-[11px] text-slate-700 dark:text-slate-300">
+                      {item.checks.map((chk) => (
+                        <li key={chk} className="flex items-start gap-1.5">
+                          <span
+                            aria-hidden="true"
+                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#10B981]"
+                          />
+                          <span>{chk}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-4 border-t border-slate-100 pt-2.5 font-mono text-[10px] font-semibold text-[#059669] dark:border-slate-800 dark:text-[#34D399]">
+                    {item.output}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
 
         <div className="gsap-scroll-item grid gap-4 py-2 text-center sm:grid-cols-3">
@@ -534,11 +543,12 @@ export function HowItWorksSections() {
       sections.forEach((sec) => {
         const items = sec.querySelectorAll(".gsap-scroll-item");
         gsap.from(items.length > 0 ? items : sec, {
-          y: 20,
+          y: 24,
+          scale: 0.93,
           opacity: 0,
-          duration: 0.5,
-          stagger: 0.06,
-          ease: "power3.out",
+          duration: 0.55,
+          stagger: 0.065,
+          ease: "back.out(1.35)",
           scrollTrigger: {
             trigger: sec,
             start: "top 88%",
