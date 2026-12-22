@@ -326,11 +326,7 @@ export function HomeSections() {
 
                 <div
                   tabIndex={0}
-                  className={`lc-card-shadow relative z-10 flex h-full cursor-pointer flex-col justify-between rounded-2xl border p-5 transition-[transform,border-color,box-shadow] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-2 group-hover:scale-[1.03] focus-visible:-translate-y-2 focus-visible:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${item.hoverAccent} ${
-                    item.edge
-                      ? "border-[#10B981]/60 bg-white dark:border-[#10B981]/50 dark:bg-slate-900"
-                      : "border-slate-200/90 bg-white dark:border-slate-800 dark:bg-slate-900"
-                  }`}
+                  className={`relative z-10 flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 transition-[transform,border-color,box-shadow] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-2 group-hover:scale-[1.03] focus-visible:-translate-y-2 focus-visible:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] dark:border-slate-800 dark:bg-slate-900 ${item.hoverAccent}`}
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -384,10 +380,10 @@ export function HomeSections() {
         </div>
       </section>
 
-      {/* 3. WHAT IT PROVIDES (DELIVERABLES) */}
+      {/* 3. WHAT IT PROVIDES (DELIVERABLES — Frameless) */}
       <section
         aria-labelledby="what-it-provides-heading"
-        className="gsap-scroll-section rounded-[24px] border border-[#059669]/15 bg-gradient-to-br from-[#ECFDF5]/70 via-white to-[#FFF7ED]/70 p-6 sm:p-10 dark:border-slate-800 dark:from-[#062119]/80 dark:via-[#0B1220] dark:to-[#211007]/80"
+        className="gsap-scroll-section space-y-8 py-4"
       >
         <div className="gsap-scroll-item space-y-3">
           <h2
@@ -401,12 +397,9 @@ export function HomeSections() {
           </p>
         </div>
 
-        <div className="mt-8 grid gap-4 lg:grid-cols-3">
+        <div className="grid gap-8 lg:grid-cols-3">
           {WHAT_IT_PROVIDES.map((card) => (
-            <div
-              key={card.title}
-              className="gsap-scroll-item lc-card-shadow rounded-2xl border border-slate-200/80 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
-            >
+            <div key={card.title} className="gsap-scroll-item">
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#F97316]">
                 {card.badge}
               </span>
