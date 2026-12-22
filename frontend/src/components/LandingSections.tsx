@@ -5,7 +5,6 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
-  ArrowRight,
   Calculator,
   CheckCircle2,
   ChevronDown,
@@ -15,7 +14,7 @@ import {
   MessageSquareText,
   ShieldCheck,
 } from "lucide-react";
-import { HeroAuditScanner } from "@/components/HeroAuditScanner";
+import { HeroFanOpening } from "@/components/HeroFanOpening";
 
 const FIVE_CHECKS = [
   {
@@ -196,14 +195,6 @@ export function HomeSections() {
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.from(".gsap-hero-pill", { y: 12, opacity: 0, duration: 0.35 })
-        .from(".gsap-hero-title", { y: 22, opacity: 0, duration: 0.5 }, "-=0.2")
-        .from(".gsap-hero-sub", { y: 14, opacity: 0, duration: 0.4 }, "-=0.28")
-        .from(".gsap-hero-cta", { y: 12, opacity: 0, duration: 0.38 }, "-=0.22")
-        .from(".gsap-hero-diagram", { scale: 0.94, opacity: 0, duration: 0.5 }, "-=0.4")
-        .from(".gsap-hero-card", { y: 18, opacity: 0, duration: 0.4, stagger: 0.08 }, "-=0.2");
-
       const sections = gsap.utils.toArray<HTMLElement>(".gsap-scroll-section");
       sections.forEach((sec) => {
         const items = sec.querySelectorAll(".gsap-scroll-item");
@@ -246,64 +237,14 @@ export function HomeSections() {
 
   return (
     <div ref={scopeRef} className="space-y-20 pb-16">
-      {/* 1. TAGLINE HERO + CIRCULAR SCREEN SHOWCASE + 2-PILLAR CARDS */}
-      <section className="pt-2">
-        <div className="relative px-2 pt-4 pb-10 sm:px-4 sm:pt-8 sm:pb-14">
-          <div className="relative grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="space-y-5 lg:col-span-7">
-              <div className="gsap-hero-pill inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/95 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-slate-700 shadow-xs dark:border-slate-700/80 dark:bg-slate-900/90 dark:text-slate-200">
-                <span className="h-2 w-2 rounded-full bg-[#10B981]" aria-hidden="true" />
-                Ad-Spend Math &amp; Live Page Audit
-              </div>
+      {/* 1. PALLET ROSS-STYLE OPENING HERO (WORD REVEAL + 5-CARD FAN ARC) */}
+      <HeroFanOpening />
 
-              <h1 className="gsap-hero-title text-balance text-3xl font-extrabold leading-[1.04] tracking-[-0.035em] text-slate-950 dark:text-white sm:text-5xl lg:text-[52px]">
-                Stop guessing why traffic leaks.
-                <span className="mt-1 block text-[#F97316]">Know what to fix first.</span>
-              </h1>
-
-              <p className="gsap-hero-sub max-w-xl text-base leading-[1.6] text-slate-600 dark:text-slate-300 sm:text-[17px]">
-                LeakCheck pairs deterministic Python funnel math with live visual landing-page
-                inspection. See your exact monthly wasted ad spend, evidence-backed conversion
-                flaws, and test what-if ROI scenarios in seconds.
-              </p>
-
-              <div className="gsap-hero-cta flex flex-wrap items-center gap-4 pt-1">
-                <Link
-                  href="/audit"
-                  className="lc-orange-glow inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#F97316] px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
-                >
-                  Analyze my website
-                </Link>
-                <Link
-                  href="/how-it-works"
-                  className="group inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-slate-900 transition hover:text-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] dark:text-slate-100 dark:hover:text-[#34D399]"
-                >
-                  See how it works
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </div>
-
-              <p className="gsap-hero-cta text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                Nothing to install and no ad-account logins.
-                <br className="hidden sm:inline" /> Python computes the funnel math. Gemini audits
-                the live page.
-              </p>
-            </div>
-
-            <div className="gsap-hero-diagram w-full lg:col-span-5">
-              <HeroAuditScanner />
-            </div>
-          </div>
-        </div>
-
-        {/* 2-pillar summary cards */}
-        <div className="relative z-10 mx-auto mt-4 grid max-w-4xl gap-4 px-2 sm:grid-cols-2 sm:px-6">
+      {/* 2-pillar summary cards */}
+      <div className="relative z-10 mx-auto -mt-10 grid max-w-4xl gap-4 px-2 sm:grid-cols-2 sm:px-6">
           <Link
             href="/audit"
-            className="gsap-hero-card lc-card-shadow group rounded-2xl border border-slate-200/90 bg-white p-5 transition duration-200 hover:-translate-y-0.5 hover:border-[#10B981] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-[#10B981]"
+            className="lc-card-shadow group rounded-2xl border border-slate-200/90 bg-white p-5 transition duration-200 hover:-translate-y-0.5 hover:border-[#10B981] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-[#10B981]"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#059669] dark:text-[#34D399]">
@@ -325,7 +266,7 @@ export function HomeSections() {
 
           <Link
             href="/audit"
-            className="gsap-hero-card lc-card-shadow group rounded-2xl border border-slate-200/90 bg-white p-5 transition duration-200 hover:-translate-y-0.5 hover:border-[#F97316] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-[#F97316]"
+            className="lc-card-shadow group rounded-2xl border border-slate-200/90 bg-white p-5 transition duration-200 hover:-translate-y-0.5 hover:border-[#F97316] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-[#F97316]"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#EA580C] dark:text-[#FB923C]">
@@ -344,8 +285,7 @@ export function HomeSections() {
               page evidence and includes a specific fix.
             </p>
           </Link>
-        </div>
-      </section>
+      </div>
 
       {/* 2. WHAT IT DOES (5 CHECKS) */}
       <section aria-labelledby="five-checks-heading" className="gsap-scroll-section space-y-8">

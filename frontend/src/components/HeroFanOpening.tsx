@@ -1,0 +1,239 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import Link from "next/link";
+import gsap from "gsap";
+import { ArrowRight, Calculator, CheckCircle2, Eye, ShieldCheck, TrendingUp } from "lucide-react";
+
+const LINE_1_WORDS = ["Stop", "guessing", "why", "traffic", "leaks."];
+const LINE_2_WORDS = ["Know", "what", "to", "fix", "first."];
+
+export function HeroFanOpening() {
+  const scopeRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+      // Beat 1: Word-by-word headline reveal (Pallet Ross left-to-right fade)
+      tl.fromTo(
+        ".pr-word",
+        { opacity: 0.08, y: 12 },
+        { opacity: 1, y: 0, duration: 0.42, stagger: 0.055 },
+        0.05,
+      );
+
+      // Beat 1b: Center card pops in tilted clockwise (~14deg) then straightens to 0deg
+      tl.fromTo(
+        ".pr-card-center",
+        { opacity: 0, scale: 0.82, rotate: 14, y: 24 },
+        { opacity: 1, scale: 1, rotate: 0, y: 0, duration: 0.65, ease: "power3.out" },
+        0.2,
+      );
+
+      // Beat 2: Other 4 cards fan horizontally outward from the center deck into a symmetrical arc
+      tl.fromTo(
+        ".pr-card-l2",
+        { opacity: 0, x: 180, y: 16, rotate: 0, scale: 0.88 },
+        { opacity: 1, x: 0, y: 22, rotate: -11, scale: 1, duration: 0.7, ease: "power3.out" },
+        0.72,
+      );
+      tl.fromTo(
+        ".pr-card-l1",
+        { opacity: 0, x: 95, y: 12, rotate: 0, scale: 0.92 },
+        { opacity: 1, x: 0, y: 8, rotate: -5.5, scale: 1, duration: 0.68, ease: "power3.out" },
+        0.76,
+      );
+      tl.fromTo(
+        ".pr-card-r1",
+        { opacity: 0, x: -95, y: 12, rotate: 0, scale: 0.92 },
+        { opacity: 1, x: 0, y: 8, rotate: 5.5, scale: 1, duration: 0.68, ease: "power3.out" },
+        0.76,
+      );
+      tl.fromTo(
+        ".pr-card-r2",
+        { opacity: 0, x: -180, y: 16, rotate: 0, scale: 0.88 },
+        { opacity: 1, x: 0, y: 22, rotate: 11, scale: 1, duration: 0.7, ease: "power3.out" },
+        0.72,
+      );
+
+      // Beat 3: Floating shoulder pills pop in above the fanned arc
+      tl.fromTo(
+        ".pr-pill-badge",
+        { opacity: 0, scale: 0.82, y: 10 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.45, stagger: 0.1, ease: "back.out(1.7)" },
+        1.25,
+      );
+
+      // Beat 4: Subcopy and centered CTA row rise in cleanly
+      tl.fromTo(
+        ".pr-cta-row",
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.45, stagger: 0.08 },
+        1.15,
+      );
+    }, scopeRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      ref={scopeRef}
+      className="relative flex flex-col items-center pt-4 pb-8 text-center sm:pt-8 sm:pb-12"
+    >
+      {/* Centered 2-Line Word-by-Word Headline */}
+      <h1 className="mx-auto max-w-3xl text-balance text-4xl font-extrabold leading-[1.06] tracking-[-0.035em] text-slate-950 dark:text-white sm:text-6xl">
+        <span className="inline-flex flex-wrap justify-center gap-x-[0.26em]">
+          {LINE_1_WORDS.map((word, idx) => (
+            <span key={`l1-${idx}`} className="pr-word inline-block">
+              {word}
+            </span>
+          ))}
+        </span>
+        <span className="mt-1 inline-flex flex-wrap justify-center gap-x-[0.26em] text-[#F97316]">
+          {LINE_2_WORDS.map((word, idx) => (
+            <span key={`l2-${idx}`} className="pr-word inline-block">
+              {word}
+            </span>
+          ))}
+        </span>
+      </h1>
+
+      {/* 5-Card Fanned Horizontal Arc with Floating Shoulder Pills */}
+      <div className="relative mx-auto mt-10 mb-8 w-full max-w-4xl px-2 sm:mt-12 sm:mb-10">
+        {/* Left Floating Pill (Pallet Ross @cooplin position) */}
+        <div className="pr-pill-badge pointer-events-none absolute -top-5 left-[10%] z-30 hidden rounded-full bg-[#059669] px-3 py-1 font-mono text-[11px] font-bold text-white shadow-[0_8px_20px_rgba(5,150,105,0.35)] sm:inline-flex">
+          Python Math
+        </div>
+
+        {/* Right Floating Pill (Pallet Ross @andrea position) */}
+        <div className="pr-pill-badge pointer-events-none absolute -top-4 right-[10%] z-30 hidden rounded-full bg-[#F97316] px-3 py-1 font-mono text-[11px] font-bold text-white shadow-[0_8px_20px_rgba(249,115,22,0.35)] sm:inline-flex">
+          Live Visual Audit
+        </div>
+
+        {/* 5-Card Arc Deck */}
+        <div className="flex items-center justify-center py-4">
+          {/* Card 1: Far Left (-11deg) — Funnel Math */}
+          <div className="pr-card-l2 relative z-10 -mr-6 hidden h-44 w-40 shrink-0 flex-col justify-between rounded-2xl border border-[#10B981]/30 bg-gradient-to-br from-[#ECFDF5] to-white p-4 text-left shadow-[0_14px_30px_-10px_rgba(15,23,42,0.16)] md:flex dark:border-[#10B981]/35 dark:from-[#06281E] dark:to-slate-900">
+            <div className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#059669] text-white">
+              <Calculator className="h-4 w-4" aria-hidden="true" />
+            </div>
+            <div>
+              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#059669] dark:text-[#34D399]">
+                Monthly leak
+              </div>
+              <div className="mt-0.5 font-mono text-lg font-extrabold text-slate-950 dark:text-white">
+                -$3,400
+              </div>
+              <div className="text-[10px] font-medium text-slate-600 dark:text-slate-400">
+                1.2% vs 3.0% CVR
+              </div>
+            </div>
+          </div>
+
+          {/* Card 2: Inner Left (-5.5deg) — CTA & Copy */}
+          <div className="pr-card-l1 relative z-20 -mr-5 hidden h-48 w-44 shrink-0 flex-col justify-between rounded-2xl border border-[#F97316]/30 bg-gradient-to-br from-[#FFF7ED] to-white p-4 text-left shadow-[0_16px_34px_-10px_rgba(249,115,22,0.2)] sm:flex dark:border-[#F97316]/35 dark:from-[#2A1408] dark:to-slate-900">
+            <div className="flex items-center justify-between">
+              <div className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#F97316] text-white">
+                <Eye className="h-4 w-4" aria-hidden="true" />
+              </div>
+              <span className="rounded-full bg-[#F97316]/15 px-2 py-0.5 font-mono text-[9px] font-bold text-[#EA580C] dark:text-[#FB923C]">
+                HIGH
+              </span>
+            </div>
+            <div>
+              <div className="text-xs font-extrabold text-slate-950 dark:text-white">
+                Above-the-fold CTA friction
+              </div>
+              <div className="mt-1 text-[10px] leading-snug text-slate-600 dark:text-slate-400">
+                Quoted directly from live page copy.
+              </div>
+            </div>
+          </div>
+
+          {/* Card 3: Center (0deg) — Real Desktop Capture */}
+          <div className="pr-card-center relative z-30 flex h-52 w-56 shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-2.5 text-left shadow-[0_22px_48px_-12px_rgba(15,23,42,0.24)] sm:h-56 sm:w-60 dark:border-slate-700 dark:bg-slate-900">
+            <div className="flex items-center justify-between px-1 pb-1.5 font-mono text-[9px] font-bold text-slate-600 dark:text-slate-300">
+              <span>cal.com</span>
+              <span className="text-[#059669] dark:text-[#34D399]">LIVE CAPTURE</span>
+            </div>
+            <div className="flex-1 overflow-hidden rounded-xl border border-slate-100 dark:border-slate-800">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/demo-site.webp"
+                alt="Real desktop capture audited by LeakCheck"
+                width={800}
+                height={500}
+                className="h-full w-full object-cover object-top"
+              />
+            </div>
+            <div className="mt-2 flex items-center justify-between px-1 font-mono text-[9px] font-bold">
+              <span className="text-slate-600 dark:text-slate-400">5 checks · 4.2s</span>
+              <span className="text-[#F97316]">Score 48/100</span>
+            </div>
+          </div>
+
+          {/* Card 4: Inner Right (+5.5deg) — Trust & Proof */}
+          <div className="pr-card-r1 relative z-20 -ml-5 hidden h-48 w-44 shrink-0 flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 text-left shadow-[0_16px_34px_-10px_rgba(15,23,42,0.16)] sm:flex dark:border-slate-700 dark:bg-slate-900">
+            <div className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+            </div>
+            <div>
+              <div className="text-xs font-extrabold text-slate-950 dark:text-white">
+                Trust and social proof
+              </div>
+              <div className="mt-1 flex items-center gap-1 font-mono text-[10px] font-bold text-[#059669] dark:text-[#34D399]">
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                Evidence verified
+              </div>
+            </div>
+          </div>
+
+          {/* Card 5: Far Right (+11deg) — What-If ROI */}
+          <div className="pr-card-r2 relative z-10 -ml-6 hidden h-44 w-40 shrink-0 flex-col justify-between rounded-2xl border border-slate-800 bg-gradient-to-br from-[#060B14] to-[#06281E] p-4 text-left text-white shadow-[0_16px_34px_-10px_rgba(6,11,20,0.45)] md:flex">
+            <div className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#10B981]/20 text-[#34D399]">
+              <TrendingUp className="h-4 w-4" aria-hidden="true" />
+            </div>
+            <div>
+              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#34D399]">
+                What-if ROI
+              </div>
+              <div className="mt-0.5 font-mono text-lg font-extrabold text-white">+$3,400</div>
+              <div className="text-[10px] font-medium text-slate-300">Monthly recovery</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Centered Subcopy */}
+      <p className="pr-cta-row mx-auto max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+        LeakCheck pairs deterministic Python funnel math with live visual landing-page inspection.
+        Pinpoint wasted ad spend and test what-if ROI scenarios in seconds.
+      </p>
+
+      {/* Centered Primary Pill CTA + Secondary Link (Pallet Ross bottom hero row) */}
+      <div className="pr-cta-row mt-5 flex flex-wrap items-center justify-center gap-4">
+        <Link
+          href="/audit"
+          className="lc-orange-glow inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#F97316] px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
+        >
+          Analyze my website
+        </Link>
+        <Link
+          href="/how-it-works"
+          className="group inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-slate-900 transition hover:text-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] dark:text-slate-100 dark:hover:text-[#34D399]"
+        >
+          See how it works
+          <ArrowRight
+            className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
+        </Link>
+      </div>
+    </section>
+  );
+}
