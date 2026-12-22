@@ -29,34 +29,34 @@ export function HeroFanOpening() {
       // Beat 1b: Center card pops in tilted clockwise (~14deg) then straightens to 0deg
       tl.fromTo(
         ".pr-card-center",
-        { opacity: 0, scale: 0.82, rotate: 14, y: 24 },
-        { opacity: 1, scale: 1, rotate: 0, y: 0, duration: 0.65, ease: "power3.out" },
+        { opacity: 0, scale: 0.78, rotate: 14, y: 28 },
+        { opacity: 1, scale: 1, rotate: 0, y: 0, duration: 0.65, ease: "back.out(1.45)" },
         0.2,
       );
 
-      // Beat 2: Other 4 cards fan horizontally outward from the center deck into a symmetrical arc
+      // Beat 2: Other 4 cards fan horizontally outward with a crisp pop-up overshoot
       tl.fromTo(
         ".pr-card-l2",
-        { opacity: 0, x: 180, y: 16, rotate: 0, scale: 0.88 },
-        { opacity: 1, x: 0, y: 22, rotate: -11, scale: 1, duration: 0.7, ease: "power3.out" },
+        { opacity: 0, x: 180, y: 22, rotate: 0, scale: 0.84 },
+        { opacity: 1, x: 0, y: 22, rotate: -11, scale: 1, duration: 0.7, ease: "back.out(1.35)" },
         0.72,
       );
       tl.fromTo(
         ".pr-card-l1",
-        { opacity: 0, x: 95, y: 12, rotate: 0, scale: 0.92 },
-        { opacity: 1, x: 0, y: 8, rotate: -5.5, scale: 1, duration: 0.68, ease: "power3.out" },
+        { opacity: 0, x: 95, y: 18, rotate: 0, scale: 0.88 },
+        { opacity: 1, x: 0, y: 8, rotate: -5.5, scale: 1, duration: 0.68, ease: "back.out(1.35)" },
         0.76,
       );
       tl.fromTo(
         ".pr-card-r1",
-        { opacity: 0, x: -95, y: 12, rotate: 0, scale: 0.92 },
-        { opacity: 1, x: 0, y: 8, rotate: 5.5, scale: 1, duration: 0.68, ease: "power3.out" },
+        { opacity: 0, x: -95, y: 18, rotate: 0, scale: 0.88 },
+        { opacity: 1, x: 0, y: 8, rotate: 5.5, scale: 1, duration: 0.68, ease: "back.out(1.35)" },
         0.76,
       );
       tl.fromTo(
         ".pr-card-r2",
-        { opacity: 0, x: -180, y: 16, rotate: 0, scale: 0.88 },
-        { opacity: 1, x: 0, y: 22, rotate: 11, scale: 1, duration: 0.7, ease: "power3.out" },
+        { opacity: 0, x: -180, y: 22, rotate: 0, scale: 0.84 },
+        { opacity: 1, x: 0, y: 22, rotate: 11, scale: 1, duration: 0.7, ease: "back.out(1.35)" },
         0.72,
       );
 
@@ -105,95 +105,105 @@ export function HeroFanOpening() {
         {/* 5-Card Arc Deck */}
         <div className="relative z-10 flex items-center justify-center py-2">
           {/* Card 1: Far Left (-11deg) — Funnel Math */}
-          <div className="pr-card-l2 relative z-10 -mr-6 hidden h-44 w-40 shrink-0 flex-col justify-between rounded-2xl border border-[#10B981]/30 bg-gradient-to-br from-[#ECFDF5] to-white p-4 text-left shadow-[0_14px_30px_-10px_rgba(15,23,42,0.16)] md:flex dark:border-[#10B981]/35 dark:from-[#06281E] dark:to-slate-900">
-            <div className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#059669] text-white">
-              <Calculator className="h-4 w-4" aria-hidden="true" />
-            </div>
-            <div>
-              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#059669] dark:text-[#34D399]">
-                Monthly leak
+          <div className="pr-card-l2 pr-card-slot relative z-10 -mr-6 hidden shrink-0 cursor-pointer md:block">
+            <div className="pr-card-pop flex h-44 w-40 flex-col justify-between rounded-2xl border border-[#10B981]/30 bg-gradient-to-br from-[#ECFDF5] to-white p-4 text-left shadow-[0_14px_30px_-10px_rgba(15,23,42,0.16)] dark:border-[#10B981]/35 dark:from-[#06281E] dark:to-slate-900">
+              <div className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#059669] text-white">
+                <Calculator className="h-4 w-4" aria-hidden="true" />
               </div>
-              <div className="mt-0.5 font-mono text-lg font-extrabold text-slate-950 dark:text-white">
-                -$3,400
-              </div>
-              <div className="text-[10px] font-medium text-slate-600 dark:text-slate-400">
-                1.2% vs 3.0% CVR
+              <div>
+                <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#059669] dark:text-[#34D399]">
+                  Monthly leak
+                </div>
+                <div className="mt-0.5 font-mono text-lg font-extrabold text-slate-950 dark:text-white">
+                  -$3,400
+                </div>
+                <div className="text-[10px] font-medium text-slate-600 dark:text-slate-400">
+                  1.2% vs 3.0% CVR
+                </div>
               </div>
             </div>
           </div>
 
           {/* Card 2: Inner Left (-5.5deg) — CTA & Copy */}
-          <div className="pr-card-l1 relative z-20 -mr-5 hidden h-48 w-44 shrink-0 flex-col justify-between rounded-2xl border border-[#F97316]/30 bg-gradient-to-br from-[#FFF7ED] to-white p-4 text-left shadow-[0_16px_34px_-10px_rgba(249,115,22,0.2)] sm:flex dark:border-[#F97316]/35 dark:from-[#2A1408] dark:to-slate-900">
-            <div className="flex items-center justify-between">
-              <div className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#F97316] text-white">
-                <Eye className="h-4 w-4" aria-hidden="true" />
+          <div className="pr-card-l1 pr-card-slot relative z-20 -mr-5 hidden shrink-0 cursor-pointer sm:block">
+            <div className="pr-card-pop flex h-48 w-44 flex-col justify-between rounded-2xl border border-[#F97316]/30 bg-gradient-to-br from-[#FFF7ED] to-white p-4 text-left shadow-[0_16px_34px_-10px_rgba(249,115,22,0.2)] dark:border-[#F97316]/35 dark:from-[#2A1408] dark:to-slate-900">
+              <div className="flex items-center justify-between">
+                <div className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#F97316] text-white">
+                  <Eye className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <span className="rounded-full bg-[#F97316]/15 px-2 py-0.5 font-mono text-[9px] font-bold text-[#EA580C] dark:text-[#FB923C]">
+                  HIGH
+                </span>
               </div>
-              <span className="rounded-full bg-[#F97316]/15 px-2 py-0.5 font-mono text-[9px] font-bold text-[#EA580C] dark:text-[#FB923C]">
-                HIGH
-              </span>
-            </div>
-            <div>
-              <div className="text-xs font-extrabold text-slate-950 dark:text-white">
-                Above-the-fold CTA friction
-              </div>
-              <div className="mt-1 text-[10px] leading-snug text-slate-600 dark:text-slate-400">
-                Quoted directly from live page copy.
+              <div>
+                <div className="text-xs font-extrabold text-slate-950 dark:text-white">
+                  Above-the-fold CTA friction
+                </div>
+                <div className="mt-1 text-[10px] leading-snug text-slate-600 dark:text-slate-400">
+                  Quoted directly from live page copy.
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Card 3: Center (0deg) — Real Desktop Capture with strong glow on white */}
-          <div className="pr-card-center relative z-30 flex h-52 w-56 shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-2.5 text-left shadow-[0_0_48px_rgba(249,115,22,0.42),0_0_84px_rgba(16,185,129,0.38),0_20px_42px_-12px_rgba(15,23,42,0.22)] sm:h-56 sm:w-60 dark:border-slate-700 dark:bg-slate-900 dark:shadow-[0_0_44px_rgba(249,115,22,0.32),0_0_72px_rgba(16,185,129,0.28)]">
-            <div className="flex items-center justify-between px-1 pb-1.5 font-mono text-[9px] font-bold text-slate-600 dark:text-slate-300">
-              <span>cal.com</span>
-              <span className="text-[#059669] dark:text-[#34D399]">LIVE CAPTURE</span>
-            </div>
-            <div className="flex-1 overflow-hidden rounded-xl border border-slate-100 dark:border-slate-800">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/demo-site.webp"
-                alt="Real desktop capture audited by LeakCheck"
-                width={800}
-                height={500}
-                className="h-full w-full object-cover object-top"
-              />
-            </div>
-            <div className="mt-2 flex items-center justify-between px-1 font-mono text-[9px] font-bold">
-              <span className="text-slate-600 dark:text-slate-400">5 checks · 4.2s</span>
-              <span className="text-[#F97316]">Score 48/100</span>
+          {/* Card 3: Center (0deg) — Real Desktop Capture with strong glow */}
+          <div className="pr-card-center pr-card-slot relative z-30 shrink-0 cursor-pointer">
+            <div className="pr-card-pop flex h-52 w-56 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-2.5 text-left shadow-[0_0_48px_rgba(249,115,22,0.42),0_0_84px_rgba(16,185,129,0.38),0_20px_42px_-12px_rgba(15,23,42,0.22)] sm:h-56 sm:w-60 dark:border-slate-700 dark:bg-slate-900 dark:shadow-[0_0_44px_rgba(249,115,22,0.32),0_0_72px_rgba(16,185,129,0.28)]">
+              <div className="flex items-center justify-between px-1 pb-1.5 font-mono text-[9px] font-bold text-slate-600 dark:text-slate-300">
+                <span>cal.com</span>
+                <span className="text-[#059669] dark:text-[#34D399]">LIVE CAPTURE</span>
+              </div>
+              <div className="flex-1 overflow-hidden rounded-xl border border-slate-100 dark:border-slate-800">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/demo-site.webp"
+                  alt="Real desktop capture audited by LeakCheck"
+                  width={800}
+                  height={500}
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+              <div className="mt-2 flex items-center justify-between px-1 font-mono text-[9px] font-bold">
+                <span className="text-slate-600 dark:text-slate-400">5 checks · 4.2s</span>
+                <span className="text-[#F97316]">Score 48/100</span>
+              </div>
             </div>
           </div>
 
           {/* Card 4: Inner Right (+5.5deg) — Trust & Proof */}
-          <div className="pr-card-r1 relative z-20 -ml-5 hidden h-48 w-44 shrink-0 flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 text-left shadow-[0_16px_34px_-10px_rgba(15,23,42,0.16)] sm:flex dark:border-slate-700 dark:bg-slate-900">
-            <div className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            </div>
-            <div>
-              <div className="text-xs font-extrabold text-slate-950 dark:text-white">
-                Trust and social proof
+          <div className="pr-card-r1 pr-card-slot relative z-20 -ml-5 hidden shrink-0 cursor-pointer sm:block">
+            <div className="pr-card-pop flex h-48 w-44 flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 text-left shadow-[0_16px_34px_-10px_rgba(15,23,42,0.16)] dark:border-slate-700 dark:bg-slate-900">
+              <div className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">
+                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               </div>
-              <div className="mt-1 flex items-center gap-1 font-mono text-[10px] font-bold text-[#059669] dark:text-[#34D399]">
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                Evidence verified
+              <div>
+                <div className="text-xs font-extrabold text-slate-950 dark:text-white">
+                  Trust and social proof
+                </div>
+                <div className="mt-1 flex items-center gap-1 font-mono text-[10px] font-bold text-[#059669] dark:text-[#34D399]">
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  Evidence verified
+                </div>
               </div>
             </div>
           </div>
 
           {/* Card 5: Far Right (+11deg) — What-If ROI */}
-          <div className="pr-card-r2 relative z-10 -ml-6 hidden h-44 w-40 shrink-0 flex-col justify-between rounded-2xl border border-[#10B981]/30 bg-gradient-to-br from-[#ECFDF5] to-white p-4 text-left shadow-[0_14px_30px_-10px_rgba(5,150,105,0.16)] md:flex dark:border-[#10B981]/35 dark:from-[#06281E] dark:to-slate-900">
-            <div className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#059669] text-white">
-              <TrendingUp className="h-4 w-4" aria-hidden="true" />
-            </div>
-            <div>
-              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#059669] dark:text-[#34D399]">
-                What-if ROI
+          <div className="pr-card-r2 pr-card-slot relative z-10 -ml-6 hidden shrink-0 cursor-pointer md:block">
+            <div className="pr-card-pop flex h-44 w-40 flex-col justify-between rounded-2xl border border-[#10B981]/30 bg-gradient-to-br from-[#ECFDF5] to-white p-4 text-left shadow-[0_14px_30px_-10px_rgba(5,150,105,0.16)] dark:border-[#10B981]/35 dark:from-[#06281E] dark:to-slate-900">
+              <div className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#059669] text-white">
+                <TrendingUp className="h-4 w-4" aria-hidden="true" />
               </div>
-              <div className="mt-0.5 font-mono text-lg font-extrabold text-slate-950 dark:text-white">
-                +$3,400
-              </div>
-              <div className="text-[10px] font-medium text-slate-600 dark:text-slate-400">
-                Monthly recovery
+              <div>
+                <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#059669] dark:text-[#34D399]">
+                  What-if ROI
+                </div>
+                <div className="mt-0.5 font-mono text-lg font-extrabold text-slate-950 dark:text-white">
+                  +$3,400
+                </div>
+                <div className="text-[10px] font-medium text-slate-600 dark:text-slate-400">
+                  Monthly recovery
+                </div>
               </div>
             </div>
           </div>

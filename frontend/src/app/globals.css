@@ -146,6 +146,16 @@
   .lc-browser-lift:hover {
     transform: translateY(-2px);
   }
+  .pr-card-pop {
+    transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
+    will-change: transform;
+  }
+  .pr-card-slot:hover {
+    z-index: 40;
+  }
+  .pr-card-slot:hover .pr-card-pop {
+    transform: translateY(-14px) scale(1.06);
+  }
 }
 
 html {
