@@ -44,7 +44,7 @@
 }
 
 .lc-orange-glow {
-  box-shadow: 0 8px 28px -8px rgba(249, 115, 22, 0.45);
+  box-shadow: 0 6px 20px -6px rgba(249, 115, 22, 0.28);
 }
 
 @keyframes lcFloatA {

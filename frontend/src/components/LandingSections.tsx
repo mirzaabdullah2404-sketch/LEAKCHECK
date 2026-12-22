@@ -31,7 +31,7 @@ const AUDIT_CHECKS = [
     edge: true,
     tint: "bg-[#ECFDF5] text-[#059669] dark:bg-emerald-950/70 dark:text-[#34D399]",
     hoverAccent:
-      "hover:border-[#10B981] hover:shadow-[0_20px_44px_-14px_rgba(16,185,129,0.28)]",
+      "hover:border-[#10B981] hover:shadow-[0_16px_36px_-12px_rgba(16,185,129,0.18)]",
   },
   {
     title: "Above the fold",
@@ -47,7 +47,7 @@ const AUDIT_CHECKS = [
     edge: false,
     tint: "bg-[#FFF7ED] text-[#EA580C] dark:bg-orange-950/60 dark:text-[#FB923C]",
     hoverAccent:
-      "hover:border-[#F97316] hover:shadow-[0_20px_44px_-14px_rgba(249,115,22,0.25)]",
+      "hover:border-[#F97316] hover:shadow-[0_16px_36px_-12px_rgba(249,115,22,0.16)]",
   },
   {
     title: "Visual hierarchy",
@@ -63,7 +63,7 @@ const AUDIT_CHECKS = [
     edge: false,
     tint: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200",
     hoverAccent:
-      "hover:border-[#10B981] hover:shadow-[0_20px_44px_-14px_rgba(15,23,42,0.18)]",
+      "hover:border-[#10B981] hover:shadow-[0_16px_36px_-12px_rgba(15,23,42,0.14)]",
   },
   {
     title: "Trust and proof",
@@ -79,7 +79,7 @@ const AUDIT_CHECKS = [
     edge: false,
     tint: "bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300",
     hoverAccent:
-      "hover:border-[#F59E0B] hover:shadow-[0_20px_44px_-14px_rgba(245,158,11,0.22)]",
+      "hover:border-[#F59E0B] hover:shadow-[0_16px_36px_-12px_rgba(245,158,11,0.15)]",
   },
   {
     title: "Speed and capture",
@@ -95,7 +95,7 @@ const AUDIT_CHECKS = [
     edge: false,
     tint: "bg-[#FFF7ED] text-[#EA580C] dark:bg-orange-950/60 dark:text-[#FB923C]",
     hoverAccent:
-      "hover:border-[#F97316] hover:shadow-[0_20px_44px_-14px_rgba(249,115,22,0.24)]",
+      "hover:border-[#F97316] hover:shadow-[0_16px_36px_-12px_rgba(249,115,22,0.15)]",
   },
   {
     title: "Closed-book Q&A",
@@ -111,7 +111,7 @@ const AUDIT_CHECKS = [
     edge: false,
     tint: "bg-[#ECFDF5] text-[#059669] dark:bg-emerald-950/70 dark:text-[#34D399]",
     hoverAccent:
-      "hover:border-[#10B981] hover:shadow-[0_20px_44px_-14px_rgba(16,185,129,0.26)]",
+      "hover:border-[#10B981] hover:shadow-[0_16px_36px_-12px_rgba(16,185,129,0.16)]",
   },
 ];
 
@@ -321,7 +321,7 @@ export function HomeSections() {
                 {/* Interactive emerald-to-orange gradient glow on hover/focus */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -inset-1.5 rounded-[22px] bg-gradient-to-br from-[#10B981]/55 via-[#F97316]/50 to-[#F59E0B]/45 opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100 dark:from-[#10B981]/45 dark:via-[#F97316]/45"
+                  className="pointer-events-none absolute -inset-1 rounded-[22px] bg-gradient-to-br from-[#10B981]/32 via-[#F97316]/28 to-[#F59E0B]/24 opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100 dark:from-[#10B981]/28 dark:via-[#F97316]/26"
                 />
 
                 <div
@@ -490,11 +490,11 @@ export function HomeSections() {
       <section className="gsap-scroll-section relative overflow-hidden rounded-[24px] border border-slate-800 bg-gradient-to-br from-[#060B14] via-[#0B1726] to-[#06281E] px-6 py-12 text-center text-white shadow-[0_20px_50px_-18px_rgba(6,11,20,0.65)] sm:px-12 sm:py-16">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 right-1/4 h-72 w-72 rounded-full bg-[#F97316]/15 blur-3xl"
+          className="pointer-events-none absolute -top-20 right-1/4 h-72 w-72 rounded-full bg-[#F97316]/10 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-[#10B981]/15 blur-3xl"
+          className="pointer-events-none absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-[#10B981]/10 blur-3xl"
         />
         <div className="relative mx-auto max-w-2xl space-y-4">
           <h2 className="text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">

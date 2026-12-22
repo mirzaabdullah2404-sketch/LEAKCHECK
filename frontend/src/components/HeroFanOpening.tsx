@@ -100,7 +100,7 @@ export function HeroFanOpening() {
         {/* Strong ambient glow halo directly behind the center picture and fan */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-[84%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-[#F97316]/55 via-[#10B981]/45 to-transparent blur-3xl dark:from-[#F97316]/32 dark:via-[#10B981]/26"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-60 w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-[#F97316]/32 via-[#10B981]/26 to-transparent blur-3xl dark:from-[#F97316]/22 dark:via-[#10B981]/18"
         />
         {/* 5-Card Arc Deck */}
         <div className="relative z-10 flex items-center justify-center py-2">
@@ -148,7 +148,7 @@ export function HeroFanOpening() {
 
           {/* Card 3: Center (0deg) — Real Desktop Capture with strong glow */}
           <div className="pr-card-center pr-card-slot relative z-30 shrink-0 cursor-pointer">
-            <div className="pr-card-pop flex h-52 w-56 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-2.5 text-left shadow-[0_0_48px_rgba(249,115,22,0.42),0_0_84px_rgba(16,185,129,0.38),0_20px_42px_-12px_rgba(15,23,42,0.22)] sm:h-56 sm:w-60 dark:border-slate-700 dark:bg-slate-900 dark:shadow-[0_0_44px_rgba(249,115,22,0.32),0_0_72px_rgba(16,185,129,0.28)]">
+            <div className="pr-card-pop flex h-52 w-56 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-2.5 text-left shadow-[0_0_32px_rgba(249,115,22,0.24),0_0_54px_rgba(16,185,129,0.22),0_18px_36px_-12px_rgba(15,23,42,0.18)] sm:h-56 sm:w-60 dark:border-slate-700 dark:bg-slate-900 dark:shadow-[0_0_30px_rgba(249,115,22,0.22),0_0_48px_rgba(16,185,129,0.18)]">
               <div className="flex items-center justify-between px-1 pb-1.5 font-mono text-[9px] font-bold text-slate-600 dark:text-slate-300">
                 <span>cal.com</span>
                 <span className="text-[#059669] dark:text-[#34D399]">LIVE CAPTURE</span>
