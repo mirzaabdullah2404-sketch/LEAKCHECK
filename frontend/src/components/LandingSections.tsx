@@ -313,20 +313,14 @@ export function HomeSections() {
           </p>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {AUDIT_CHECKS.map((item) => {
             const Icon = item.icon;
             return (
               <div key={item.title} className="gsap-scroll-item group relative">
-                {/* Interactive emerald-to-orange gradient glow on hover/focus */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-1 rounded-[22px] bg-gradient-to-br from-[#10B981]/32 via-[#F97316]/28 to-[#F59E0B]/24 opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100 dark:from-[#10B981]/28 dark:via-[#F97316]/26"
-                />
-
                 <div
                   tabIndex={0}
-                  className="relative z-10 flex h-full cursor-pointer flex-col justify-between rounded-2xl bg-transparent p-4 transition-transform duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-2 group-hover:scale-[1.03] focus-visible:-translate-y-2 focus-visible:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
+                  className="relative z-10 flex h-full cursor-pointer flex-col justify-between bg-transparent py-1 transition-transform duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-1.5 group-hover:scale-[1.02] focus-visible:-translate-y-1.5 focus-visible:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
