@@ -34,7 +34,7 @@ const STAGES: {
     id: 1,
     pill: "Audit",
     eyebrow: "Step 02 · Live capture",
-    brand: "linear.app",
+    brand: "cal.com",
     titleTop: "Inspect the",
     titleBottom: "live page",
     caption: "Desktop screenshot and copy checked side by side",
@@ -46,7 +46,7 @@ const STAGES: {
     id: 2,
     pill: "Report",
     eyebrow: "Step 03 · Action plan",
-    brand: "linear.app",
+    brand: "cal.com",
     titleTop: "Ship the",
     titleBottom: "top fixes",
     caption: "Prioritized flaws with deterministic what-if ROI",
@@ -148,7 +148,7 @@ export function HeroAuditScanner() {
                 {stage.id === 0 && (
                   <div className="w-full max-w-[260px] rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-[0_14px_28px_-10px_rgba(15,23,42,0.14)] dark:border-slate-700 dark:bg-slate-950">
                     <div className="rounded-lg border border-[#10B981]/50 bg-[#F8FAFC] px-2.5 py-1.5 font-mono text-[10px] font-semibold text-slate-900 dark:bg-slate-900 dark:text-white">
-                      https://linear.app
+                      https://cal.com
                     </div>
                     <div className="mt-2 grid grid-cols-2 gap-1.5 font-mono text-[9px]">
                       <div className="rounded-lg bg-slate-50 px-2 py-1.5 dark:bg-slate-900">
@@ -177,7 +177,7 @@ export function HeroAuditScanner() {
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src="/demo-site.webp"
-                        alt="Real desktop screenshot of linear.app"
+                        alt="Real desktop screenshot of cal.com"
                         width={800}
                         height={500}
                         className="aspect-[16/10] w-full rounded-2xl object-cover object-top"

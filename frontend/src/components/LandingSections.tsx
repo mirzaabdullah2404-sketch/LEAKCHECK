@@ -246,14 +246,9 @@ export function HomeSections() {
 
   return (
     <div ref={scopeRef} className="space-y-20 pb-16">
-      {/* 1. TAGLINE HERO + HEXAGONAL DIAGRAM + OVERLAPPING CARDS */}
+      {/* 1. TAGLINE HERO + CIRCULAR SCREEN SHOWCASE + 2-PILLAR CARDS */}
       <section className="pt-2">
-        <div className="lc-card-shadow relative overflow-hidden rounded-[24px] border border-[#059669]/15 bg-gradient-to-br from-[#ECFDF5]/95 via-white to-[#FFF7ED]/95 px-6 pt-8 pb-20 sm:px-10 sm:pt-12 sm:pb-24 lg:px-14 dark:border-slate-800/90 dark:from-[#06231B]/92 dark:via-[#0B1220]/95 dark:to-[#221107]/92">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 right-1/4 h-[140%] w-64 rotate-18 bg-gradient-to-b from-white/60 via-[#10B981]/10 to-transparent blur-2xl dark:from-[#10B981]/10 dark:via-[#F97316]/8"
-          />
-
+        <div className="relative px-2 pt-4 pb-10 sm:px-4 sm:pt-8 sm:pb-14">
           <div className="relative grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="space-y-5 lg:col-span-7">
               <div className="gsap-hero-pill inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/95 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-slate-700 shadow-xs dark:border-slate-700/80 dark:bg-slate-900/90 dark:text-slate-200">
@@ -304,8 +299,8 @@ export function HomeSections() {
           </div>
         </div>
 
-        {/* Overlapping 2-pillar cards */}
-        <div className="relative z-10 mx-auto -mt-12 grid max-w-4xl gap-4 px-2 sm:grid-cols-2 sm:px-6">
+        {/* 2-pillar summary cards */}
+        <div className="relative z-10 mx-auto mt-4 grid max-w-4xl gap-4 px-2 sm:grid-cols-2 sm:px-6">
           <Link
             href="/audit"
             className="gsap-hero-card lc-card-shadow group rounded-2xl border border-slate-200/90 bg-white p-5 transition duration-200 hover:-translate-y-0.5 hover:border-[#10B981] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-[#10B981]"
