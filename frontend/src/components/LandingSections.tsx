@@ -410,28 +410,13 @@ export function HomeSections() {
           })}
         </div>
 
-        <div className="gsap-scroll-item grid gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 sm:grid-cols-3 dark:border-slate-800 dark:bg-slate-900/70">
-          <div>
-            <div className="font-mono text-lg font-extrabold text-[#F97316]">Single-pass audit</div>
-            <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
-              Live capture, funnel math, and prioritized flaws in one run.
-            </p>
+        <div className="gsap-scroll-item grid gap-4 py-2 text-center sm:grid-cols-3">
+          <div className="font-mono text-lg font-extrabold text-[#F97316]">Single-pass audit</div>
+          <div className="font-mono text-lg font-extrabold text-[#059669] dark:text-[#34D399]">
+            100% Deterministic math
           </div>
-          <div>
-            <div className="font-mono text-lg font-extrabold text-[#059669] dark:text-[#34D399]">
-              100% Python math
-            </div>
-            <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
-              Every CPA, gap, leak, and ROI simulation runs in code.
-            </p>
-          </div>
-          <div>
-            <div className="font-mono text-lg font-extrabold text-slate-900 dark:text-white">
-              Zero site access
-            </div>
-            <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
-              No ad OAuth, tracking pixels, or CMS logins required.
-            </p>
+          <div className="font-mono text-lg font-extrabold text-slate-900 dark:text-white">
+            Zero site access
           </div>
         </div>
       </section>
