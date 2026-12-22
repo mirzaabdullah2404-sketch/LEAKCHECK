@@ -14,6 +14,7 @@ import {
   MessageSquareText,
   ShieldCheck,
 } from "lucide-react";
+import { BlurHighlight } from "@/components/BlurHighlight";
 import { HeroFanOpening } from "@/components/HeroFanOpening";
 
 const AUDIT_CHECKS = [
@@ -300,17 +301,27 @@ export function HomeSections() {
 
       {/* 2. SIX CHECKS */}
       <section aria-labelledby="five-checks-heading" className="gsap-scroll-section space-y-8">
-        <div className="gsap-scroll-item space-y-3">
-          <h2
+        <div className="space-y-3">
+          <BlurHighlight
+            as="h2"
             id="five-checks-heading"
             className="text-3xl font-extrabold tracking-[-0.03em] text-slate-950 dark:text-white sm:text-4xl"
-          >
-            6 checks. <span className="text-[#F97316]">One complete audit.</span>
-          </h2>
-          <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-            Python calculates every financial metric while multimodal vision inspects your live
-            page—tying each flaw to real on-page evidence.
-          </p>
+            segments={[
+              { text: "6 checks. " },
+              { text: "One complete audit.", highlight: "orange" },
+            ]}
+          />
+          <BlurHighlight
+            as="p"
+            baseDelay={0.18}
+            className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base"
+            segments={[
+              { text: "Python calculates " },
+              { text: "every financial metric", highlight: "emerald" },
+              { text: " while multimodal vision inspects your live page—tying each flaw to " },
+              { text: "real on-page evidence.", highlight: "orange" },
+            ]}
+          />
         </div>
 
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
