@@ -14,8 +14,8 @@ import {
   LayoutTemplate,
   MessageSquareText,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
+import { HeroAuditScanner } from "@/components/HeroAuditScanner";
 
 const FIVE_CHECKS = [
   {
@@ -188,15 +188,6 @@ const TECH_STACK = [
   { label: "Deployment", value: "Vercel (Frontend and Serverless API)" },
 ];
 
-const DIAGRAM_NODES = [
-  { label: "Live Screenshot", pos: "top-2 left-1/2 -translate-x-1/2", dot: "bg-[#10B981]", float: "lc-float-a" },
-  { label: "Funnel Math", pos: "top-[24%] right-1 sm:right-2", dot: "bg-[#F97316]", float: "lc-float-b" },
-  { label: "Social Proof", pos: "bottom-[24%] right-0 sm:right-1", dot: "bg-[#F59E0B]", float: "lc-float-a" },
-  { label: "What-If AI", pos: "bottom-2 left-1/2 -translate-x-1/2", dot: "bg-[#F97316]", float: "lc-float-b" },
-  { label: "Load Speed", pos: "bottom-[24%] left-0 sm:left-1", dot: "bg-[#10B981]", float: "lc-float-a" },
-  { label: "Copy and CTA", pos: "top-[24%] left-1 sm:left-2", dot: "bg-[#059669]", float: "lc-float-b" },
-];
-
 export function HomeSections() {
   const scopeRef = useRef<HTMLDivElement | null>(null);
 
@@ -307,49 +298,8 @@ export function HomeSections() {
               </p>
             </div>
 
-            <div className="gsap-hero-diagram relative mx-auto flex h-[280px] w-full max-w-[380px] items-center justify-center sm:h-[320px] lg:col-span-5">
-              <svg
-                viewBox="0 0 320 320"
-                aria-hidden="true"
-                className="h-[240px] w-[240px] text-slate-300/80 dark:text-slate-700/80 sm:h-[270px] sm:w-[270px]"
-              >
-                <polygon
-                  points="160,24 278,92 278,228 160,296 42,228 42,92"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.25"
-                />
-                <polygon
-                  points="160,68 240,114 240,206 160,252 80,206 80,114"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1"
-                  strokeDasharray="3 3"
-                />
-                <polygon
-                  points="160,112 202,136 202,184 160,208 118,184 118,136"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1"
-                />
-                <line x1="160" y1="24" x2="160" y2="296" stroke="currentColor" strokeWidth="1" />
-                <line x1="42" y1="92" x2="278" y2="228" stroke="currentColor" strokeWidth="1" />
-                <line x1="278" y1="92" x2="42" y2="228" stroke="currentColor" strokeWidth="1" />
-              </svg>
-
-              <div className="absolute flex h-14 w-14 items-center justify-center rounded-full border border-[#10B981]/30 bg-white shadow-[0_8px_30px_rgba(16,185,129,0.28)] dark:border-[#10B981]/40 dark:bg-slate-900">
-                <Sparkles className="h-6 w-6 text-[#F97316]" aria-hidden="true" />
-              </div>
-
-              {DIAGRAM_NODES.map((node) => (
-                <div
-                  key={node.label}
-                  className={`absolute ${node.pos} ${node.float} inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/95 px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-[0_6px_20px_-6px_rgba(15,23,42,0.18)] dark:border-slate-700/90 dark:bg-slate-900/95 dark:text-slate-100`}
-                >
-                  <span className={`h-2 w-2 rounded-full ${node.dot}`} aria-hidden="true" />
-                  {node.label}
-                </div>
-              ))}
+            <div className="gsap-hero-diagram w-full lg:col-span-5">
+              <HeroAuditScanner />
             </div>
           </div>
         </div>

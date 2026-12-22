@@ -19,6 +19,8 @@
   --border-strong: #cbd5e1;
   --ink: #0f172a;
   --ink-muted: #64748b;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 .dark {
@@ -61,6 +63,65 @@
 
 .lc-float-b {
   animation: lcFloatB 6.1s ease-in-out infinite;
+}
+
+/* Cortality-inspired Hero Audit Scanner keyframes (compositor-only: transform & opacity) */
+@keyframes lcScanSweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(460%);
+    opacity: 0;
+  }
+}
+
+@keyframes lcBoxReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes lcLiveBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.lc-scan-beam {
+  animation: lcScanSweep 2.1s var(--ease-in-out) 0.35s 1 both;
+}
+
+.lc-bbox-reveal {
+  animation: lcBoxReveal 320ms var(--ease-out) both;
+}
+
+.lc-live-dot {
+  animation: lcLiveBlink 2.2s ease-in-out infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lc-browser-lift {
+    transition: transform 220ms var(--ease-out);
+  }
+  .lc-browser-lift:hover {
+    transform: translateY(-2px);
+  }
 }
 
 html {
@@ -136,10 +197,25 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .pop-in,
   .lc-float-a,
-  .lc-float-b {
+  .lc-float-b,
+  .lc-scan-beam,
+  .lc-live-dot {
     animation: none;
   }
-  .pop-hover:hover {
+  .lc-bbox-reveal {
+    animation-name: lcFadeOnly;
+  }
+  .pop-hover:hover,
+  .lc-browser-lift:hover {
     transform: none;
+  }
+}
+
+@keyframes lcFadeOnly {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
