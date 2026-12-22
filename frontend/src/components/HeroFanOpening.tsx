@@ -212,8 +212,9 @@ export function HeroFanOpening() {
 
       {/* Centered Subcopy */}
       <p className="pr-cta-row mx-auto max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-        LeakCheck pairs deterministic Python funnel math with live visual landing-page inspection.
-        Pinpoint wasted ad spend and test what-if ROI scenarios in seconds.
+        LeakCheck combines exact funnel math with live page inspection. Spot where your ad spend
+        leaks, isolate the friction costing you conversions, and model what-if ROI scenarios in
+        seconds.
       </p>
 
       {/* Centered Primary Pill CTA + Secondary Link (Pallet Ross bottom hero row) */}
