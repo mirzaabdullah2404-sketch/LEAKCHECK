@@ -115,7 +115,7 @@ export function HeroAuditScanner() {
                 transition:
                   "transform 620ms var(--ease-out), opacity 420ms var(--ease-out)",
               }}
-              className={`lc-slide-track absolute inset-x-1 top-2 bottom-2 flex flex-col justify-between overflow-hidden rounded-[26px] border border-slate-200/90 bg-white px-5 py-4 shadow-[0_20px_50px_-18px_rgba(15,23,42,0.16)] will-change-transform dark:border-slate-700/80 dark:bg-slate-900 dark:shadow-[0_24px_54px_-16px_rgba(0,0,0,0.65)] ${getCircularCardClass(stage.id, slide)}`}
+              className={`lc-slide-track absolute inset-x-1 top-2 bottom-2 flex flex-col justify-between overflow-hidden bg-transparent px-4 py-3 will-change-transform ${getCircularCardClass(stage.id, slide)}`}
             >
               {/* Top Chrome Bar */}
               <div className="relative z-10 flex items-center justify-between text-[11px] font-medium text-slate-600 dark:text-slate-300">
