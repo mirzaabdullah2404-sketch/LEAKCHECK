@@ -261,6 +261,7 @@ export function HomeSections() {
           duration: 0.55,
           stagger: 0.065,
           ease: "back.out(1.35)",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: sec,
             start: "top 88%",
@@ -312,23 +313,23 @@ export function HomeSections() {
           </p>
         </div>
 
-        <div className="relative">
-          {/* Soft emerald-to-orange gradient glow behind the 6 check cards */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-6 top-1/2 h-[82%] -translate-y-1/2 rounded-full bg-radial from-[#10B981]/32 via-[#F97316]/24 to-transparent blur-3xl dark:from-[#10B981]/24 dark:via-[#F97316]/18"
-          />
-
-          <div className="relative z-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {AUDIT_CHECKS.map((item) => {
-              const Icon = item.icon;
-              return (
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {AUDIT_CHECKS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.title} className="gsap-scroll-item group relative">
+                {/* Interactive emerald-to-orange gradient glow on hover/focus */}
                 <div
-                  key={item.title}
-                  className={`gsap-scroll-item lc-card-shadow group flex flex-col justify-between rounded-2xl border p-5 transition-[transform,border-color,box-shadow] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-2 hover:scale-[1.025] ${item.hoverAccent} ${
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-1.5 rounded-[22px] bg-gradient-to-br from-[#10B981]/55 via-[#F97316]/50 to-[#F59E0B]/45 opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100 dark:from-[#10B981]/45 dark:via-[#F97316]/45"
+                />
+
+                <div
+                  tabIndex={0}
+                  className={`lc-card-shadow relative z-10 flex h-full cursor-pointer flex-col justify-between rounded-2xl border p-5 transition-[transform,border-color,box-shadow] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-2 group-hover:scale-[1.03] focus-visible:-translate-y-2 focus-visible:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${item.hoverAccent} ${
                     item.edge
-                      ? "border-[#10B981]/60 bg-white/95 dark:border-[#10B981]/50 dark:bg-slate-900/95"
-                      : "border-slate-200/90 bg-white/95 dark:border-slate-800 dark:bg-slate-900/95"
+                      ? "border-[#10B981]/60 bg-white dark:border-[#10B981]/50 dark:bg-slate-900"
+                      : "border-slate-200/90 bg-white dark:border-slate-800 dark:bg-slate-900"
                   }`}
                 >
                   <div>
@@ -367,9 +368,9 @@ export function HomeSections() {
                     {item.output}
                   </div>
                 </div>
-              );
-            })}
-          </div>
+              </div>
+            );
+          })}
         </div>
 
         <div className="gsap-scroll-item grid gap-4 py-2 text-center sm:grid-cols-3">
@@ -549,6 +550,7 @@ export function HowItWorksSections() {
           duration: 0.55,
           stagger: 0.065,
           ease: "back.out(1.35)",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: sec,
             start: "top 88%",
