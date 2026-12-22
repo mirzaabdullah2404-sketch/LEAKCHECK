@@ -296,51 +296,19 @@ export function HomeSections() {
       {/* 1. PALLET ROSS-STYLE OPENING HERO (WORD REVEAL + 5-CARD FAN ARC) */}
       <HeroFanOpening />
 
-      {/* 2-pillar summary cards */}
+      {/* 2-pillar summary cards (headings only, no links) */}
       <div className="relative z-10 mx-auto -mt-10 grid max-w-4xl gap-4 px-2 sm:grid-cols-2 sm:px-6">
-          <Link
-            href="/audit"
-            className="lc-card-shadow group rounded-2xl border border-slate-200/90 bg-white p-5 transition duration-200 hover:-translate-y-0.5 hover:border-[#10B981] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-[#10B981]"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#059669] dark:text-[#34D399]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
-                Deterministic Math
-              </span>
-              <span className="rounded-full bg-[#ECFDF5] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#059669] dark:bg-emerald-950/80 dark:text-[#34D399]">
-                Python Engine
-              </span>
-            </div>
-            <h2 className="mt-2 text-base font-bold tracking-tight text-slate-900 group-hover:text-[#059669] dark:text-white dark:group-hover:text-[#34D399]">
-              Exact ad-spend leak
-            </h2>
-            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-              Calculates CPA, conversion rate, industry benchmark gap, and monthly wasted spend in
-              Python. The AI never estimates your numbers.
-            </p>
-          </Link>
+        <div className="lc-card-shadow rounded-2xl border border-slate-200/90 bg-white px-6 py-5 text-center dark:border-slate-800 dark:bg-slate-900">
+          <h2 className="text-base font-bold tracking-tight text-slate-900 dark:text-white">
+            Exact ad-spend leak
+          </h2>
+        </div>
 
-          <Link
-            href="/audit"
-            className="lc-card-shadow group rounded-2xl border border-slate-200/90 bg-white p-5 transition duration-200 hover:-translate-y-0.5 hover:border-[#F97316] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-[#F97316]"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#EA580C] dark:text-[#FB923C]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" aria-hidden="true" />
-                What Buyers See
-              </span>
-              <span className="rounded-full bg-[#FFF7ED] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#EA580C] dark:bg-orange-950/70 dark:text-[#FB923C]">
-                Free Report
-              </span>
-            </div>
-            <h2 className="mt-2 text-base font-bold tracking-tight text-slate-900 group-hover:text-[#EA580C] dark:text-white dark:group-hover:text-[#FB923C]">
-              Live visual and copy audit
-            </h2>
-            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-              Inspects your live screenshot and page copy side by side. Every finding cites visible
-              page evidence and includes a specific fix.
-            </p>
-          </Link>
+        <div className="lc-card-shadow rounded-2xl border border-slate-200/90 bg-white px-6 py-5 text-center dark:border-slate-800 dark:bg-slate-900">
+          <h2 className="text-base font-bold tracking-tight text-slate-900 dark:text-white">
+            Live visual and copy audit
+          </h2>
+        </div>
       </div>
 
       {/* 2. SIX CHECKS */}
