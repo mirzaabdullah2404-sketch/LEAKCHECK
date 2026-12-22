@@ -92,20 +92,10 @@ export function HeroAuditScanner() {
   return (
     <div
       ref={rootRef}
-      className="relative mx-auto flex w-full max-w-[380px] items-center justify-center overflow-hidden rounded-[28px] bg-gradient-to-br from-[#FDE7D6]/85 via-[#F1F5F9]/90 to-[#D1FAE5]/80 p-4 sm:p-5 dark:from-[#26160D] dark:via-[#0F172A] dark:to-[#07261D]"
+      className="relative mx-auto flex w-full max-w-[360px] items-center justify-center"
     >
-      {/* Ambient soft-focus depth shapes drifting behind the frosted card (Nixtio depth layer) */}
-      <div
-        aria-hidden="true"
-        className="lc-float-a pointer-events-none absolute -top-8 -left-6 h-32 w-32 rounded-full bg-[#F97316]/25 blur-2xl dark:bg-[#F97316]/20"
-      />
-      <div
-        aria-hidden="true"
-        className="lc-float-b pointer-events-none absolute -right-8 -bottom-10 h-36 w-36 rounded-full bg-[#10B981]/28 blur-2xl dark:bg-[#10B981]/22"
-      />
-
-      {/* Frameless Frosted Floating Editorial Card */}
-      <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-[26px] border border-white/80 bg-white/82 px-5 py-4 shadow-[0_20px_50px_-18px_rgba(15,23,42,0.22)] backdrop-blur-xl dark:border-slate-700/70 dark:bg-slate-900/82 dark:shadow-[0_24px_54px_-16px_rgba(0,0,0,0.65)]">
+      {/* Frameless Floating Editorial Card */}
+      <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-[26px] border border-slate-200/90 bg-white px-5 py-4 shadow-[0_20px_50px_-18px_rgba(15,23,42,0.16)] dark:border-slate-700/80 dark:bg-slate-900 dark:shadow-[0_24px_54px_-16px_rgba(0,0,0,0.65)]">
         {/* Soft central radial spotlight */}
         <div
           aria-hidden="true"
