@@ -427,71 +427,7 @@ export function HomeSections() {
         </div>
       </section>
 
-      {/* 4. SAMPLE AUDIT OUTCOMES */}
-      <section aria-labelledby="outcomes-heading" className="gsap-scroll-section space-y-8">
-        <div className="gsap-scroll-item space-y-3">
-          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#059669] shadow-xs dark:border-slate-800 dark:bg-slate-900 dark:text-[#34D399]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
-            Sample outcomes
-          </span>
-          <h2
-            id="outcomes-heading"
-            className="text-3xl font-extrabold tracking-[-0.03em] text-slate-950 dark:text-white sm:text-4xl"
-          >
-            Clear fixes, <span className="text-[#F97316]">not vague advice.</span>
-          </h2>
-        </div>
-
-        <div className="grid gap-4 lg:grid-cols-3">
-          {CASE_STUDIES.map((cs) => (
-            <article
-              key={cs.client}
-              className="gsap-scroll-item lc-card-shadow flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
-            >
-              <div className="space-y-4">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <h3 className="text-sm font-bold text-slate-950 dark:text-white">
-                      {cs.client}
-                    </h3>
-                    <p className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                      {cs.industry}
-                    </p>
-                  </div>
-                  <span className="rounded-full bg-[#ECFDF5] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#059669] dark:bg-emerald-950 dark:text-[#34D399]">
-                    {cs.beforeCvr} to {cs.afterCvr}
-                  </span>
-                </div>
-
-                <div className="space-y-2.5 text-xs">
-                  <div className="flex items-start gap-2 rounded-xl bg-red-50/70 px-3 py-2 text-slate-600 line-through dark:bg-red-950/25 dark:text-slate-400">
-                    <span className="font-mono font-bold text-red-500 no-underline">×</span>
-                    <span>{cs.vague}</span>
-                  </div>
-                  <div className="flex items-start gap-2 rounded-xl bg-[#ECFDF5]/80 px-3 py-2.5 font-medium text-slate-800 dark:bg-emerald-950/40 dark:text-slate-100">
-                    <span className="font-mono font-bold text-[#059669] dark:text-[#34D399]">✓</span>
-                    <span>{cs.fix}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3 dark:border-slate-800">
-                <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
-                  Projected recovery
-                </span>
-                <span
-                  data-target={cs.savedValue}
-                  className="gsap-savings-counter font-mono text-sm font-extrabold tabular-nums text-[#F97316]"
-                >
-                  ${cs.savedValue.toLocaleString("en-US")}/mo saved
-                </span>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* 5. FINAL DARK CTA BANNER */}
+      {/* 4. FINAL DARK CTA BANNER */}
       <section className="gsap-scroll-section relative overflow-hidden rounded-[24px] border border-slate-800 bg-gradient-to-br from-[#060B14] via-[#0B1726] to-[#06281E] px-6 py-12 text-center text-white shadow-[0_20px_50px_-18px_rgba(6,11,20,0.65)] sm:px-12 sm:py-16">
         <div
           aria-hidden="true"
