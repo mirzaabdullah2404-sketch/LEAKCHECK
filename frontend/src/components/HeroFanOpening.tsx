@@ -60,20 +60,12 @@ export function HeroFanOpening() {
         0.72,
       );
 
-      // Beat 3: Floating shoulder pills pop in above the fanned arc
-      tl.fromTo(
-        ".pr-pill-badge",
-        { opacity: 0, scale: 0.82, y: 10 },
-        { opacity: 1, scale: 1, y: 0, duration: 0.45, stagger: 0.1, ease: "back.out(1.7)" },
-        1.25,
-      );
-
-      // Beat 4: Subcopy and centered CTA row rise in cleanly
+      // Beat 3: Subcopy and centered CTA row rise in cleanly
       tl.fromTo(
         ".pr-cta-row",
         { opacity: 0, y: 14 },
         { opacity: 1, y: 0, duration: 0.45, stagger: 0.08 },
-        1.15,
+        1.1,
       );
     }, scopeRef);
 
@@ -103,20 +95,10 @@ export function HeroFanOpening() {
         </span>
       </h1>
 
-      {/* 5-Card Fanned Horizontal Arc with Floating Shoulder Pills */}
-      <div className="relative mx-auto mt-10 mb-8 w-full max-w-4xl px-2 sm:mt-12 sm:mb-10">
-        {/* Left Floating Pill (Pallet Ross @cooplin position) */}
-        <div className="pr-pill-badge pointer-events-none absolute -top-5 left-[10%] z-30 hidden rounded-full bg-[#059669] px-3 py-1 font-mono text-[11px] font-bold text-white shadow-[0_8px_20px_rgba(5,150,105,0.35)] sm:inline-flex">
-          Python Math
-        </div>
-
-        {/* Right Floating Pill (Pallet Ross @andrea position) */}
-        <div className="pr-pill-badge pointer-events-none absolute -top-4 right-[10%] z-30 hidden rounded-full bg-[#F97316] px-3 py-1 font-mono text-[11px] font-bold text-white shadow-[0_8px_20px_rgba(249,115,22,0.35)] sm:inline-flex">
-          Live Visual Audit
-        </div>
-
+      {/* 5-Card Fanned Horizontal Arc with Soft Light Backdrop */}
+      <div className="relative mx-auto mt-8 mb-8 w-full max-w-4xl rounded-[28px] bg-gradient-to-br from-[#F8FAFC] via-[#ECFDF5]/55 to-[#FFF7ED]/65 px-4 py-8 sm:mt-10 sm:mb-10 sm:py-10 dark:from-slate-900/75 dark:via-emerald-950/35 dark:to-orange-950/30">
         {/* 5-Card Arc Deck */}
-        <div className="flex items-center justify-center py-4">
+        <div className="flex items-center justify-center py-2">
           {/* Card 1: Far Left (-11deg) — Funnel Math */}
           <div className="pr-card-l2 relative z-10 -mr-6 hidden h-44 w-40 shrink-0 flex-col justify-between rounded-2xl border border-[#10B981]/30 bg-gradient-to-br from-[#ECFDF5] to-white p-4 text-left shadow-[0_14px_30px_-10px_rgba(15,23,42,0.16)] md:flex dark:border-[#10B981]/35 dark:from-[#06281E] dark:to-slate-900">
             <div className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#059669] text-white">
@@ -194,16 +176,20 @@ export function HeroFanOpening() {
           </div>
 
           {/* Card 5: Far Right (+11deg) — What-If ROI */}
-          <div className="pr-card-r2 relative z-10 -ml-6 hidden h-44 w-40 shrink-0 flex-col justify-between rounded-2xl border border-slate-800 bg-gradient-to-br from-[#060B14] to-[#06281E] p-4 text-left text-white shadow-[0_16px_34px_-10px_rgba(6,11,20,0.45)] md:flex">
-            <div className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#10B981]/20 text-[#34D399]">
+          <div className="pr-card-r2 relative z-10 -ml-6 hidden h-44 w-40 shrink-0 flex-col justify-between rounded-2xl border border-[#10B981]/30 bg-gradient-to-br from-[#ECFDF5] to-white p-4 text-left shadow-[0_14px_30px_-10px_rgba(5,150,105,0.16)] md:flex dark:border-[#10B981]/35 dark:from-[#06281E] dark:to-slate-900">
+            <div className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#059669] text-white">
               <TrendingUp className="h-4 w-4" aria-hidden="true" />
             </div>
             <div>
-              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#34D399]">
+              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#059669] dark:text-[#34D399]">
                 What-if ROI
               </div>
-              <div className="mt-0.5 font-mono text-lg font-extrabold text-white">+$3,400</div>
-              <div className="text-[10px] font-medium text-slate-300">Monthly recovery</div>
+              <div className="mt-0.5 font-mono text-lg font-extrabold text-slate-950 dark:text-white">
+                +$3,400
+              </div>
+              <div className="text-[10px] font-medium text-slate-600 dark:text-slate-400">
+                Monthly recovery
+              </div>
             </div>
           </div>
         </div>
