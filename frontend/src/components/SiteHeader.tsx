@@ -109,7 +109,7 @@ export function SiteHeader({ showNewAudit = false, onNewAudit }: SiteHeaderProps
               href="/audit"
               className="lc-orange-glow hidden min-h-[38px] items-center rounded-full bg-[#F97316] px-4 text-sm font-semibold text-white transition hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2 sm:inline-flex"
             >
-              Start free
+              Run audit
             </Link>
           )}
         </div>

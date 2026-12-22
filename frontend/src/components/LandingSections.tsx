@@ -20,11 +20,11 @@ const AUDIT_CHECKS = [
   {
     title: "Funnel math",
     description:
-      "Runs deterministic Python math on your real numbers before the AI writes a single word.",
+      "Deterministic Python math on your real numbers—zero AI guesswork.",
     checks: [
-      "Actual CPA vs. industry benchmark",
-      "Conversion rate gap percentage",
-      "Monthly wasted ad spend in USD",
+      "CPA vs. industry benchmark",
+      "Conversion rate gap",
+      "Monthly USD ad-spend leak",
     ],
     output: "Output: exact USD leak",
     icon: Calculator,
@@ -36,13 +36,13 @@ const AUDIT_CHECKS = [
   {
     title: "Above the fold",
     description:
-      "Audits what paid visitors see in the first 3 seconds before scrolling down the page.",
+      "Audits what paid traffic sees in the first 3 seconds.",
     checks: [
-      "Headline clarity and value prop",
-      "Primary CTA contrast and placement",
+      "Headline & value clarity",
+      "CTA contrast & placement",
       "Immediate offer specificity",
     ],
-    output: "Output: hero copy fixes",
+    output: "Output: hero audit",
     icon: LayoutTemplate,
     edge: false,
     tint: "bg-[#FFF7ED] text-[#EA580C] dark:bg-orange-950/60 dark:text-[#FB923C]",
@@ -52,11 +52,11 @@ const AUDIT_CHECKS = [
   {
     title: "Visual hierarchy",
     description:
-      "Reviews layout scanability and conversion friction directly from your desktop screenshot.",
+      "Spots layout clutter and form friction from your live screenshot.",
     checks: [
-      "Form length and field friction",
-      "Visual clutter and competing CTAs",
-      "Readable spacing and typography",
+      "Form length & friction",
+      "Competing CTAs & clutter",
+      "Typography & spacing",
     ],
     output: "Output: layout priorities",
     icon: Eye,
@@ -68,13 +68,13 @@ const AUDIT_CHECKS = [
   {
     title: "Trust and proof",
     description:
-      "Scans your full page inventory so existing testimonials and proof are never misreported.",
+      "Checks full-page social proof for missing or buried credibility signals.",
     checks: [
-      "Client quotes and star ratings",
-      "Partner logos and real metrics",
-      "Guarantees near conversion buttons",
+      "Reviews & star ratings",
+      "Partner logos & metrics",
+      "Guarantees near CTAs",
     ],
-    output: "Output: proof gap check",
+    output: "Output: proof audit",
     icon: ShieldCheck,
     edge: false,
     tint: "bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300",
@@ -82,15 +82,15 @@ const AUDIT_CHECKS = [
       "hover:border-[#F59E0B] hover:shadow-[0_20px_44px_-14px_rgba(245,158,11,0.22)]",
   },
   {
-    title: "Page speed and capture",
+    title: "Speed and capture",
     description:
-      "Measures live load latency and handles cookie banners or anti-bot walls automatically.",
+      "Measures live load time while bypassing popups and bot walls.",
     checks: [
-      "Live load time measured in ms",
-      "3-tier fallback scraping pipeline",
-      "Manual screenshot upload option",
+      "Load latency in ms",
+      "3-tier fallback scraper",
+      "Auto popup dismissal",
     ],
-    output: "Output: verified live capture",
+    output: "Output: live page capture",
     icon: Gauge,
     edge: false,
     tint: "bg-[#FFF7ED] text-[#EA580C] dark:bg-orange-950/60 dark:text-[#FB923C]",
@@ -100,13 +100,13 @@ const AUDIT_CHECKS = [
   {
     title: "Closed-book Q&A",
     description:
-      "Interrogate your active audit report and model conversion lifts or budget changes in chat.",
+      "Interrogate your report and model ROI lifts in grounded chat.",
     checks: [
-      "Grounded strictly in your report",
-      "Python tool for what-if ROI math",
-      "Refuses off-topic questions cleanly",
+      "Strictly report-grounded",
+      "Python what-if ROI tool",
+      "Refuses off-topic guesses",
     ],
-    output: "Output: what-if ROI math",
+    output: "Output: grounded ROI chat",
     icon: MessageSquareText,
     edge: false,
     tint: "bg-[#ECFDF5] text-[#059669] dark:bg-emerald-950/70 dark:text-[#34D399]",
@@ -353,9 +353,8 @@ export function HomeSections() {
             6 checks. <span className="text-[#F97316]">One complete audit.</span>
           </h2>
           <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-            LeakCheck inspects the 6 areas that decide whether paid traffic converts or bounces.
-            Python handles every financial metric while multimodal vision reviews your live desktop
-            page, tying each finding to quoted copy or visible layout elements.
+            Python calculates every financial metric while multimodal vision inspects your live
+            page—tying each flaw to real on-page evidence.
           </p>
         </div>
 
@@ -413,9 +412,9 @@ export function HomeSections() {
 
         <div className="gsap-scroll-item grid gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 sm:grid-cols-3 dark:border-slate-800 dark:bg-slate-900/70">
           <div>
-            <div className="font-mono text-lg font-extrabold text-[#F97316]">Under 10s</div>
+            <div className="font-mono text-lg font-extrabold text-[#F97316]">Single-pass audit</div>
             <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
-              Full live page capture, funnel math, and prioritized issue list in one pass.
+              Live capture, funnel math, and prioritized flaws in one run.
             </p>
           </div>
           <div>
@@ -423,7 +422,7 @@ export function HomeSections() {
               100% Python math
             </div>
             <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
-              Every CPA, conversion gap, and monthly savings estimate runs in deterministic code.
+              Every CPA, gap, leak, and ROI simulation runs in code.
             </p>
           </div>
           <div>
@@ -431,7 +430,7 @@ export function HomeSections() {
               Zero site access
             </div>
             <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
-              No ad-account OAuth, tracking pixels, or CMS logins required to run an audit.
+              No ad OAuth, tracking pixels, or CMS logins required.
             </p>
           </div>
         </div>
