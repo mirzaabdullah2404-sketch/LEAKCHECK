@@ -117,12 +117,6 @@ export function HeroAuditScanner() {
               }}
               className={`lc-slide-track absolute inset-x-1 top-2 bottom-2 flex flex-col justify-between overflow-hidden rounded-[26px] border border-slate-200/90 bg-white px-5 py-4 shadow-[0_20px_50px_-18px_rgba(15,23,42,0.16)] will-change-transform dark:border-slate-700/80 dark:bg-slate-900 dark:shadow-[0_24px_54px_-16px_rgba(0,0,0,0.65)] ${getCircularCardClass(stage.id, slide)}`}
             >
-              {/* Soft central radial spotlight */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-4 top-14 h-40 rounded-full bg-radial from-slate-50 via-white/70 to-transparent dark:from-slate-800/60 dark:via-slate-900/20"
-              />
-
               {/* Top Chrome Bar */}
               <div className="relative z-10 flex items-center justify-between text-[11px] font-medium text-slate-600 dark:text-slate-300">
                 <span className="font-mono tabular-nums">0{stage.id + 1} / 03</span>
@@ -179,14 +173,14 @@ export function HeroAuditScanner() {
                       <span className="text-[#34D399]">HEADLINE · 96%</span>
                       <span className="text-[#FB923C]">PROOF GAP</span>
                     </div>
-                    <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-950 shadow-[0_16px_30px_-10px_rgba(15,23,42,0.24)] dark:border-slate-700">
+                    <div className="overflow-hidden rounded-2xl">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src="/demo-site.webp"
                         alt="Real desktop screenshot of linear.app"
                         width={800}
                         height={500}
-                        className="aspect-[16/10] w-full object-cover object-top"
+                        className="aspect-[16/10] w-full rounded-2xl object-cover object-top"
                       />
                     </div>
                   </div>
