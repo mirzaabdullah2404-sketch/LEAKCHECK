@@ -95,9 +95,9 @@ export function HeroFanOpening() {
         </span>
       </h1>
 
-      {/* 5-Card Fanned Horizontal Arc — Stronger glow on white, no box in dark mode */}
-      <div className="relative mx-auto mt-8 mb-8 w-full max-w-4xl rounded-[28px] border border-[#10B981]/25 bg-gradient-to-br from-[#ECFDF5]/90 via-white to-[#FFF7ED]/95 px-4 py-8 shadow-[0_24px_75px_-8px_rgba(249,115,22,0.34),0_18px_55px_-8px_rgba(16,185,129,0.32)] sm:mt-10 sm:mb-10 sm:py-10 dark:border-transparent dark:bg-none dark:bg-transparent dark:shadow-none">
-        {/* Stronger ambient glow halo directly behind the center picture and fan on white */}
+      {/* 5-Card Fanned Horizontal Arc — No outer box, pure radial glow behind cards */}
+      <div className="relative mx-auto mt-8 mb-8 w-full max-w-4xl px-4 py-8 sm:mt-10 sm:mb-10 sm:py-10">
+        {/* Strong ambient glow halo directly behind the center picture and fan */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-[84%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-[#F97316]/55 via-[#10B981]/45 to-transparent blur-3xl dark:from-[#F97316]/32 dark:via-[#10B981]/26"
