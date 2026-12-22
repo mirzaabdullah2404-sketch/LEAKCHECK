@@ -292,68 +292,9 @@ export function HomeSections() {
   }, []);
 
   return (
-    <div ref={scopeRef} className="space-y-20 pb-16">
+    <div ref={scopeRef} className="space-y-12 pb-16 sm:space-y-14">
       {/* 1. PALLET ROSS-STYLE OPENING HERO (WORD REVEAL + 5-CARD FAN ARC) */}
       <HeroFanOpening />
-
-      {/* 2-pillar Mini Output Preview cards */}
-      <div className="relative z-10 mx-auto -mt-10 grid max-w-4xl gap-4 px-2 sm:grid-cols-2 sm:px-6">
-        {/* Left Card — Exact ad-spend leak */}
-        <div className="lc-card-shadow flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 text-left transition-[transform,border-color,box-shadow] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1 hover:border-[#10B981]/60 dark:border-slate-800 dark:bg-slate-900">
-          <div>
-            <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#059669]/90 dark:text-[#34D399]/90">
-              <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
-              Python Engine
-            </div>
-            <h2 className="mt-2 text-base font-bold tracking-tight text-slate-950 dark:text-white">
-              Exact ad-spend leak
-            </h2>
-            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-              CPA, benchmark gap, and monthly wasted spend calculated in code.
-            </p>
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5">
-            <span className="font-mono text-xs font-extrabold tabular-nums text-[#FB923C]">
-              $1,840/mo leak
-            </span>
-            <span className="rounded-full bg-slate-800/90 px-2.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-slate-200">
-              1.1% vs 2.5% CVR
-            </span>
-          </div>
-        </div>
-
-        {/* Right Card — Live visual & copy audit */}
-        <div className="lc-card-shadow flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 text-left transition-[transform,border-color,box-shadow] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1 hover:border-[#F97316]/60 dark:border-slate-800 dark:bg-slate-900">
-          <div>
-            <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#EA580C]/90 dark:text-[#FB923C]/90">
-              <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-              Multimodal Vision
-            </div>
-            <h2 className="mt-2 text-base font-bold tracking-tight text-slate-950 dark:text-white">
-              Live visual &amp; copy audit
-            </h2>
-            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-              Prioritized conversion killers tied to quoted text and layout proof.
-            </p>
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5">
-            <div className="flex min-w-0 items-center gap-2">
-              <span className="shrink-0 rounded bg-[#F97316]/20 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-[#FB923C] ring-1 ring-[#F97316]/40">
-                HIGH
-              </span>
-              <span className="truncate text-[11px] font-semibold text-slate-100">
-                Primary CTA buried below fold
-              </span>
-            </div>
-            <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] font-semibold text-[#34D399]">
-              <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-              Evidence verified
-            </span>
-          </div>
-        </div>
-      </div>
 
       {/* 2. SIX CHECKS */}
       <section aria-labelledby="five-checks-heading" className="gsap-scroll-section space-y-8">
