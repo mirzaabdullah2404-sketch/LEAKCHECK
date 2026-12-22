@@ -56,7 +56,7 @@ const STAGES: {
   },
 ];
 
-const SLIDE_DURATION_MS = 2800;
+const SLIDE_DURATION_MS = 3000;
 
 export function HeroAuditScanner() {
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -137,90 +137,97 @@ export function HeroAuditScanner() {
             0{slide === 0 ? 3 : slide}
           </span>
 
-          <div className="mx-auto w-full max-w-[260px] overflow-hidden py-2">
-            <div
-              style={{
-                transform: `translate3d(-${slide * 100}%, 0, 0)`,
-                transition: "transform 440ms var(--ease-out)",
-              }}
-              className="lc-slide-track flex w-full will-change-transform"
-            >
-              {/* SLIDE 1: CALCULATOR CARD */}
-              <div className="w-full shrink-0 px-1">
-                <div className="rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-[0_14px_28px_-10px_rgba(15,23,42,0.16)] dark:border-slate-700 dark:bg-slate-950">
-                  <div className="rounded-lg border border-[#10B981]/50 bg-[#F8FAFC] px-2.5 py-1.5 font-mono text-[10px] font-semibold text-slate-900 dark:bg-slate-900 dark:text-white">
-                    https://linear.app
-                  </div>
-                  <div className="mt-2 grid grid-cols-2 gap-1.5 font-mono text-[9px]">
-                    <div className="rounded-lg bg-slate-50 px-2 py-1.5 dark:bg-slate-900">
-                      <span className="text-slate-500">SPEND</span>
-                      <div className="font-bold text-slate-900 dark:text-white">$12,000</div>
-                    </div>
-                    <div className="rounded-lg bg-[#FFF7ED] px-2 py-1.5 dark:bg-orange-950/60">
-                      <span className="text-[#EA580C] dark:text-[#FB923C]">CVR</span>
-                      <div className="font-bold text-[#EA580C] dark:text-[#FB923C]">1.2%</div>
-                    </div>
-                  </div>
-                  <div className="mt-2 flex items-center justify-center gap-1 rounded-full bg-[#F97316] py-1.5 text-[10px] font-bold text-white">
-                    <Sparkles className="h-3 w-3" aria-hidden="true" />
-                    Analyze page
-                  </div>
-                </div>
-              </div>
+          <div className="relative mx-auto h-[156px] w-full max-w-[260px] overflow-hidden">
+            {[0, 1, 2].map((idx) => {
+              const rel = (idx - slide + 3) % 3; // 0 = active center, 1 = waiting on right arc, 2 = exiting on left arc
+              const isActive = rel === 0;
+              const isWaiting = rel === 1;
 
-              {/* SLIDE 2: REAL SCREENSHOT WITH EDITORIAL TILT & FLOATING LIFTED BADGE */}
-              <div className="w-full shrink-0 px-1">
-                <div className="relative pt-2">
-                  {/* Floating lifted diagnostic layer (echoing Nixtio lid-lift) */}
-                  <div
-                    className={`relative z-10 mx-auto -mb-2.5 flex w-[86%] items-center justify-between rounded-full border border-[#F97316]/40 bg-slate-950/95 px-2.5 py-1 font-mono text-[8px] font-bold text-white shadow-md transition-transform duration-500 ${
-                      slide === 1 ? "-translate-y-1 -rotate-2" : "translate-y-0 rotate-0"
-                    }`}
-                  >
-                    <span className="text-[#34D399]">HEADLINE · 96%</span>
-                    <span className="text-[#FB923C]">PROOF GAP</span>
-                  </div>
+              const transform = isActive
+                ? "translate3d(0%, 0%, 0) rotate(0deg) scale(1)"
+                : isWaiting
+                  ? "translate3d(82%, 28%, 0) rotate(14deg) scale(0.84)"
+                  : "translate3d(-82%, 28%, 0) rotate(-14deg) scale(0.84)";
 
-                  <div
-                    className={`overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-950 shadow-[0_16px_30px_-10px_rgba(15,23,42,0.28)] transition-transform duration-500 dark:border-slate-700 ${
-                      slide === 1 ? "-rotate-2 scale-[1.01]" : "rotate-0 scale-100"
-                    }`}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/demo-site.webp"
-                      alt="Real desktop screenshot of linear.app"
-                      width={800}
-                      height={500}
-                      className="aspect-[16/10] w-full object-cover object-top"
-                    />
-                  </div>
-                </div>
-              </div>
+              return (
+                <div
+                  key={idx}
+                  aria-hidden={!isActive}
+                  style={{
+                    transform,
+                    opacity: isActive ? 1 : 0,
+                    transition: isWaiting
+                      ? "none"
+                      : "transform 560ms var(--ease-out), opacity 420ms var(--ease-out)",
+                    zIndex: isActive ? 20 : 10,
+                  }}
+                  className="lc-slide-track absolute inset-0 flex items-center justify-center px-1 will-change-transform"
+                >
+                  {idx === 0 && (
+                    <div className="w-full rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-[0_14px_28px_-10px_rgba(15,23,42,0.16)] dark:border-slate-700 dark:bg-slate-950">
+                      <div className="rounded-lg border border-[#10B981]/50 bg-[#F8FAFC] px-2.5 py-1.5 font-mono text-[10px] font-semibold text-slate-900 dark:bg-slate-900 dark:text-white">
+                        https://linear.app
+                      </div>
+                      <div className="mt-2 grid grid-cols-2 gap-1.5 font-mono text-[9px]">
+                        <div className="rounded-lg bg-slate-50 px-2 py-1.5 dark:bg-slate-900">
+                          <span className="text-slate-500">SPEND</span>
+                          <div className="font-bold text-slate-900 dark:text-white">$12,000</div>
+                        </div>
+                        <div className="rounded-lg bg-[#FFF7ED] px-2 py-1.5 dark:bg-orange-950/60">
+                          <span className="text-[#EA580C] dark:text-[#FB923C]">CVR</span>
+                          <div className="font-bold text-[#EA580C] dark:text-[#FB923C]">1.2%</div>
+                        </div>
+                      </div>
+                      <div className="mt-2 flex items-center justify-center gap-1 rounded-full bg-[#F97316] py-1.5 text-[10px] font-bold text-white">
+                        <Sparkles className="h-3 w-3" aria-hidden="true" />
+                        Analyze page
+                      </div>
+                    </div>
+                  )}
 
-              {/* SLIDE 3: AUDIT REPORT CARD */}
-              <div className="w-full shrink-0 px-1">
-                <div className="rounded-2xl border border-[#10B981]/40 bg-white p-3.5 shadow-[0_14px_28px_-10px_rgba(5,150,105,0.2)] dark:border-[#10B981]/40 dark:bg-slate-950">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-[#059669] dark:text-[#34D399]">
-                      Monthly leak
-                    </span>
-                    <span className="rounded-full bg-[#FFF7ED] px-2 py-0.5 font-mono text-[10px] font-extrabold text-[#EA580C] dark:bg-orange-950 dark:text-[#FB923C]">
-                      -$3,400/mo
-                    </span>
-                  </div>
-                  <div className="mt-2 space-y-1.5 text-[10px]">
-                    <div className="rounded-lg border-l-2 border-l-[#F97316] bg-slate-50 px-2 py-1 font-semibold text-slate-800 dark:bg-slate-900 dark:text-slate-200">
-                      Add social proof above the fold
+                  {idx === 1 && (
+                    <div className="relative w-full pt-2">
+                      <div className="relative z-10 mx-auto -mb-2.5 flex w-[86%] items-center justify-between rounded-full border border-[#F97316]/40 bg-slate-950/95 px-2.5 py-1 font-mono text-[8px] font-bold text-white shadow-md">
+                        <span className="text-[#34D399]">HEADLINE · 96%</span>
+                        <span className="text-[#FB923C]">PROOF GAP</span>
+                      </div>
+                      <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-950 shadow-[0_16px_30px_-10px_rgba(15,23,42,0.28)] dark:border-slate-700">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src="/demo-site.webp"
+                          alt="Real desktop screenshot of linear.app"
+                          width={800}
+                          height={500}
+                          className="aspect-[16/10] w-full object-cover object-top"
+                        />
+                      </div>
                     </div>
-                    <div className="flex items-center gap-1.5 rounded-lg bg-[#ECFDF5] px-2 py-1 font-semibold text-[#059669] dark:bg-emerald-950/60 dark:text-[#34D399]">
-                      <Check className="h-3 w-3 shrink-0" aria-hidden="true" />
-                      3.0% CVR recovers +$3,400/mo
+                  )}
+
+                  {idx === 2 && (
+                    <div className="w-full rounded-2xl border border-[#10B981]/40 bg-white p-3.5 shadow-[0_14px_28px_-10px_rgba(5,150,105,0.2)] dark:border-[#10B981]/40 dark:bg-slate-950">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-[#059669] dark:text-[#34D399]">
+                          Monthly leak
+                        </span>
+                        <span className="rounded-full bg-[#FFF7ED] px-2 py-0.5 font-mono text-[10px] font-extrabold text-[#EA580C] dark:bg-orange-950 dark:text-[#FB923C]">
+                          -$3,400/mo
+                        </span>
+                      </div>
+                      <div className="mt-2 space-y-1.5 text-[10px]">
+                        <div className="rounded-lg border-l-2 border-l-[#F97316] bg-slate-50 px-2 py-1 font-semibold text-slate-800 dark:bg-slate-900 dark:text-slate-200">
+                          Add social proof above the fold
+                        </div>
+                        <div className="flex items-center gap-1.5 rounded-lg bg-[#ECFDF5] px-2 py-1 font-semibold text-[#059669] dark:bg-emerald-950/60 dark:text-[#34D399]">
+                          <Check className="h-3 w-3 shrink-0" aria-hidden="true" />
+                          3.0% CVR recovers +$3,400/mo
+                        </div>
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
-              </div>
-            </div>
+              );
+            })}
           </div>
 
           <span
