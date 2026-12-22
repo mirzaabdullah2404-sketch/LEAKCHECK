@@ -320,10 +320,10 @@ export function HomeSections() {
               <div key={item.title} className="gsap-scroll-item group relative">
                 <div
                   tabIndex={0}
-                  className="relative z-10 flex h-full cursor-pointer flex-col justify-between bg-transparent py-1 transition-transform duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-1.5 group-hover:scale-[1.02] focus-visible:-translate-y-1.5 focus-visible:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
+                  className="relative z-10 flex h-full cursor-pointer flex-col items-center justify-between bg-transparent py-1 text-center transition-transform duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-1.5 group-hover:scale-[1.02] focus-visible:-translate-y-1.5 focus-visible:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
                 >
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
+                  <div className="flex flex-col items-center">
+                    <div className="flex items-center justify-center gap-2">
                       <div
                         className={`inline-flex h-10 w-10 items-center justify-center rounded-xl transition-transform duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 ${item.tint}`}
                       >
@@ -338,15 +338,15 @@ export function HomeSections() {
                     <h3 className="mt-4 text-sm font-bold tracking-tight text-slate-950 transition-colors group-hover:text-[#059669] dark:text-white dark:group-hover:text-[#34D399]">
                       {item.title}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                       {item.description}
                     </p>
                     <ul className="mt-3 space-y-1.5 text-[11px] text-slate-700 dark:text-slate-300">
                       {item.checks.map((chk) => (
-                        <li key={chk} className="flex items-start gap-1.5">
+                        <li key={chk} className="flex items-center justify-center gap-1.5">
                           <span
                             aria-hidden="true"
-                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#10B981]"
+                            className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#10B981]"
                           />
                           <span>{chk}</span>
                         </li>
@@ -354,7 +354,7 @@ export function HomeSections() {
                     </ul>
                   </div>
 
-                  <div className="mt-4 border-t border-slate-100 pt-2.5 font-mono text-[10px] font-semibold text-[#059669] dark:border-slate-800 dark:text-[#34D399]">
+                  <div className="mt-4 w-full border-t border-slate-100 pt-2.5 text-center font-mono text-[10px] font-semibold text-[#059669] dark:border-slate-800 dark:text-[#34D399]">
                     {item.output}
                   </div>
                 </div>
