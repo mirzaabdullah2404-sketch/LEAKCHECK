@@ -95,10 +95,15 @@ export function HeroFanOpening() {
         </span>
       </h1>
 
-      {/* 5-Card Fanned Horizontal Arc with Soft Light Backdrop */}
-      <div className="relative mx-auto mt-8 mb-8 w-full max-w-4xl rounded-[28px] bg-gradient-to-br from-[#F8FAFC] via-[#ECFDF5]/55 to-[#FFF7ED]/65 px-4 py-8 sm:mt-10 sm:mb-10 sm:py-10 dark:from-slate-900/75 dark:via-emerald-950/35 dark:to-orange-950/30">
+      {/* 5-Card Fanned Horizontal Arc with Soft Light Glow Backdrop */}
+      <div className="relative mx-auto mt-8 mb-8 w-full max-w-4xl overflow-hidden rounded-[28px] border border-[#10B981]/20 bg-gradient-to-br from-[#ECFDF5]/90 via-white to-[#FFF7ED]/95 px-4 py-8 shadow-[0_20px_60px_-14px_rgba(16,185,129,0.24),0_12px_36px_-10px_rgba(249,115,22,0.18)] sm:mt-10 sm:mb-10 sm:py-10 dark:border-[#10B981]/25 dark:from-slate-900/90 dark:via-emerald-950/45 dark:to-orange-950/35 dark:shadow-[0_24px_60px_-14px_rgba(16,185,129,0.22)]">
+        {/* Soft ambient inner glow halo behind the 5 cards */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-10 top-1/2 h-44 -translate-y-1/2 rounded-full bg-radial from-[#10B981]/20 via-[#F97316]/14 to-transparent blur-2xl dark:from-[#10B981]/22 dark:via-[#F97316]/16"
+        />
         {/* 5-Card Arc Deck */}
-        <div className="flex items-center justify-center py-2">
+        <div className="relative z-10 flex items-center justify-center py-2">
           {/* Card 1: Far Left (-11deg) — Funnel Math */}
           <div className="pr-card-l2 relative z-10 -mr-6 hidden h-44 w-40 shrink-0 flex-col justify-between rounded-2xl border border-[#10B981]/30 bg-gradient-to-br from-[#ECFDF5] to-white p-4 text-left shadow-[0_14px_30px_-10px_rgba(15,23,42,0.16)] md:flex dark:border-[#10B981]/35 dark:from-[#06281E] dark:to-slate-900">
             <div className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#059669] text-white">
