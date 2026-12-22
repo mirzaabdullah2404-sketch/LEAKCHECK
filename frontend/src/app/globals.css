@@ -115,6 +115,30 @@
   animation: lcLiveBlink 2.2s ease-in-out infinite;
 }
 
+/* 3D Turning Card utilities (compositor-only rotateY) */
+.lc-perspective {
+  perspective: 1200px;
+}
+
+.lc-flip-inner {
+  transform-style: preserve-3d;
+  transition: transform 680ms var(--ease-in-out);
+  will-change: transform;
+}
+
+.lc-flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.lc-flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.lc-flip-back {
+  transform: rotateY(180deg);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .lc-browser-lift {
     transition: transform 220ms var(--ease-out);
@@ -201,6 +225,9 @@ body {
   .lc-scan-beam,
   .lc-live-dot {
     animation: none;
+  }
+  .lc-flip-inner {
+    transition: none;
   }
   .lc-bbox-reveal {
     animation-name: lcFadeOnly;
