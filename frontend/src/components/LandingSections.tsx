@@ -326,7 +326,7 @@ export function HomeSections() {
 
                 <div
                   tabIndex={0}
-                  className={`relative z-10 flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 transition-[transform,border-color,box-shadow] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-2 group-hover:scale-[1.03] focus-visible:-translate-y-2 focus-visible:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] dark:border-slate-800 dark:bg-slate-900 ${item.hoverAccent}`}
+                  className="relative z-10 flex h-full cursor-pointer flex-col justify-between rounded-2xl bg-transparent p-4 transition-transform duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-2 group-hover:scale-[1.03] focus-visible:-translate-y-2 focus-visible:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
