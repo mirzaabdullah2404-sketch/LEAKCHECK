@@ -20,7 +20,12 @@ const FIVE_CHECKS = [
   {
     title: "Funnel math",
     description:
-      "Computes exact CPA, conversion rate, industry benchmark gap, and monthly wasted ad spend in Python.",
+      "Runs deterministic Python math on your real numbers before the AI writes a single word.",
+    checks: [
+      "Actual CPA vs. industry benchmark",
+      "Conversion rate gap percentage",
+      "Monthly wasted ad spend in USD",
+    ],
     output: "Output: exact USD leak",
     icon: Calculator,
     edge: true,
@@ -29,7 +34,12 @@ const FIVE_CHECKS = [
   {
     title: "Above the fold",
     description:
-      "Audits headline clarity, value proposition specificity, and primary CTA visibility before the first scroll.",
+      "Audits what paid visitors see in the first 3 seconds before scrolling down the page.",
+    checks: [
+      "Headline clarity and value prop",
+      "Primary CTA contrast and placement",
+      "Immediate offer specificity",
+    ],
     output: "Output: hero copy fixes",
     icon: LayoutTemplate,
     edge: false,
@@ -38,7 +48,12 @@ const FIVE_CHECKS = [
   {
     title: "Visual hierarchy",
     description:
-      "Reviews layout scanability, button contrast, form length, and visual clutter from your live desktop screenshot.",
+      "Reviews layout scanability and conversion friction directly from your desktop screenshot.",
+    checks: [
+      "Form length and field friction",
+      "Visual clutter and competing CTAs",
+      "Page load time and hero media weight",
+    ],
     output: "Output: layout priorities",
     icon: Eye,
     edge: false,
@@ -47,7 +62,12 @@ const FIVE_CHECKS = [
   {
     title: "Trust and proof",
     description:
-      "Inventories testimonials, client logos, star ratings, and guarantees across the entire page so nothing is missed.",
+      "Scans your full page inventory so existing testimonials and proof are never misreported.",
+    checks: [
+      "Client quotes and star ratings",
+      "Partner logos and real metrics",
+      "Guarantees near conversion buttons",
+    ],
     output: "Output: proof gap check",
     icon: ShieldCheck,
     edge: false,
@@ -56,7 +76,12 @@ const FIVE_CHECKS = [
   {
     title: "Closed-book Q&A",
     description:
-      "Lets you interrogate your active audit report and simulate what-if conversion lifts or budget cuts in chat.",
+      "Interrogate your active audit report and model conversion lifts or budget changes in chat.",
+    checks: [
+      "Grounded strictly in your report",
+      "Python tool for what-if ROI math",
+      "Refuses off-topic questions cleanly",
+    ],
     output: "Output: what-if ROI math",
     icon: MessageSquareText,
     edge: false,
@@ -339,6 +364,17 @@ export function HomeSections() {
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                     {item.description}
                   </p>
+                  <ul className="mt-3 space-y-1.5 text-[11px] text-slate-700 dark:text-slate-300">
+                    {item.checks.map((chk) => (
+                      <li key={chk} className="flex items-start gap-1.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#10B981]"
+                        />
+                        <span>{chk}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
                 <div className="mt-4 border-t border-slate-100 pt-2.5 font-mono text-[10px] font-semibold text-[#059669] dark:border-slate-800 dark:text-[#34D399]">
@@ -347,6 +383,31 @@ export function HomeSections() {
               </div>
             );
           })}
+        </div>
+
+        <div className="gsap-scroll-item grid gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 sm:grid-cols-3 dark:border-slate-800 dark:bg-slate-900/70">
+          <div>
+            <div className="font-mono text-lg font-extrabold text-[#F97316]">Under 10s</div>
+            <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+              Full live page capture, funnel math, and prioritized issue list in one pass.
+            </p>
+          </div>
+          <div>
+            <div className="font-mono text-lg font-extrabold text-[#059669] dark:text-[#34D399]">
+              100% Python math
+            </div>
+            <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+              Every CPA, conversion gap, and monthly savings estimate runs in deterministic code.
+            </p>
+          </div>
+          <div>
+            <div className="font-mono text-lg font-extrabold text-slate-900 dark:text-white">
+              Zero site access
+            </div>
+            <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+              No ad-account OAuth, tracking pixels, or CMS logins required to run an audit.
+            </p>
+          </div>
         </div>
       </section>
 
