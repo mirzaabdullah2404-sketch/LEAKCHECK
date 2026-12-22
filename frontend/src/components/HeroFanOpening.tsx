@@ -95,12 +95,12 @@ export function HeroFanOpening() {
         </span>
       </h1>
 
-      {/* 5-Card Fanned Horizontal Arc — Light glow on white, no box in dark mode */}
-      <div className="relative mx-auto mt-8 mb-8 w-full max-w-4xl rounded-[28px] border border-[#10B981]/20 bg-gradient-to-br from-[#ECFDF5]/85 via-white to-[#FFF7ED]/90 px-4 py-8 shadow-[0_20px_60px_-14px_rgba(16,185,129,0.24),0_12px_36px_-10px_rgba(249,115,22,0.18)] sm:mt-10 sm:mb-10 sm:py-10 dark:border-transparent dark:bg-none dark:bg-transparent dark:shadow-none">
-        {/* Visible ambient glow halo directly behind the center picture and fan */}
+      {/* 5-Card Fanned Horizontal Arc — Stronger glow on white, no box in dark mode */}
+      <div className="relative mx-auto mt-8 mb-8 w-full max-w-4xl rounded-[28px] border border-[#10B981]/25 bg-gradient-to-br from-[#ECFDF5]/90 via-white to-[#FFF7ED]/95 px-4 py-8 shadow-[0_24px_75px_-8px_rgba(249,115,22,0.34),0_18px_55px_-8px_rgba(16,185,129,0.32)] sm:mt-10 sm:mb-10 sm:py-10 dark:border-transparent dark:bg-none dark:bg-transparent dark:shadow-none">
+        {/* Stronger ambient glow halo directly behind the center picture and fan on white */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 h-56 w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-[#F97316]/35 via-[#10B981]/28 to-transparent blur-3xl dark:from-[#F97316]/32 dark:via-[#10B981]/26"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-[84%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-[#F97316]/55 via-[#10B981]/45 to-transparent blur-3xl dark:from-[#F97316]/32 dark:via-[#10B981]/26"
         />
         {/* 5-Card Arc Deck */}
         <div className="relative z-10 flex items-center justify-center py-2">
@@ -142,8 +142,8 @@ export function HeroFanOpening() {
             </div>
           </div>
 
-          {/* Card 3: Center (0deg) — Real Desktop Capture with soft glow */}
-          <div className="pr-card-center relative z-30 flex h-52 w-56 shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-2.5 text-left shadow-[0_0_38px_rgba(249,115,22,0.26),0_0_64px_rgba(16,185,129,0.24),0_20px_42px_-12px_rgba(15,23,42,0.22)] sm:h-56 sm:w-60 dark:border-slate-700 dark:bg-slate-900 dark:shadow-[0_0_44px_rgba(249,115,22,0.32),0_0_72px_rgba(16,185,129,0.28)]">
+          {/* Card 3: Center (0deg) — Real Desktop Capture with strong glow on white */}
+          <div className="pr-card-center relative z-30 flex h-52 w-56 shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-2.5 text-left shadow-[0_0_48px_rgba(249,115,22,0.42),0_0_84px_rgba(16,185,129,0.38),0_20px_42px_-12px_rgba(15,23,42,0.22)] sm:h-56 sm:w-60 dark:border-slate-700 dark:bg-slate-900 dark:shadow-[0_0_44px_rgba(249,115,22,0.32),0_0_72px_rgba(16,185,129,0.28)]">
             <div className="flex items-center justify-between px-1 pb-1.5 font-mono text-[9px] font-bold text-slate-600 dark:text-slate-300">
               <span>cal.com</span>
               <span className="text-[#059669] dark:text-[#34D399]">LIVE CAPTURE</span>
