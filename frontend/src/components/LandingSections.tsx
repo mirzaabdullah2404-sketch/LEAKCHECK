@@ -442,10 +442,6 @@ export function HomeSections() {
         className="gsap-scroll-section rounded-[24px] border border-[#059669]/15 bg-gradient-to-br from-[#ECFDF5]/70 via-white to-[#FFF7ED]/70 p-6 sm:p-10 dark:border-slate-800 dark:from-[#062119]/80 dark:via-[#0B1220] dark:to-[#211007]/80"
       >
         <div className="gsap-scroll-item space-y-3">
-          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#EA580C] shadow-xs dark:border-slate-800 dark:bg-slate-900 dark:text-[#FB923C]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" aria-hidden="true" />
-            What it provides
-          </span>
           <h2
             id="what-it-provides-heading"
             className="text-3xl font-extrabold tracking-[-0.03em] text-slate-950 dark:text-white sm:text-4xl"
