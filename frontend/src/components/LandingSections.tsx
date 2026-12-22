@@ -20,7 +20,8 @@ const FIVE_CHECKS = [
   {
     title: "Funnel math",
     description:
-      "Exact CPA, conversion rate, industry benchmark gap, and monthly wasted ad spend computed in Python.",
+      "Computes exact CPA, conversion rate, industry benchmark gap, and monthly wasted ad spend in Python.",
+    output: "Output: exact USD leak",
     icon: Calculator,
     edge: true,
     tint: "bg-[#ECFDF5] text-[#059669] dark:bg-emerald-950/70 dark:text-[#34D399]",
@@ -28,7 +29,8 @@ const FIVE_CHECKS = [
   {
     title: "Above the fold",
     description:
-      "Headline clarity, value proposition specificity, and primary CTA visibility before the first scroll.",
+      "Audits headline clarity, value proposition specificity, and primary CTA visibility before the first scroll.",
+    output: "Output: hero copy fixes",
     icon: LayoutTemplate,
     edge: false,
     tint: "bg-[#FFF7ED] text-[#EA580C] dark:bg-orange-950/60 dark:text-[#FB923C]",
@@ -36,7 +38,8 @@ const FIVE_CHECKS = [
   {
     title: "Visual hierarchy",
     description:
-      "Layout scanability, contrast, form friction, and visual focus inspected directly from your live screenshot.",
+      "Reviews layout scanability, button contrast, form length, and visual clutter from your live desktop screenshot.",
+    output: "Output: layout priorities",
     icon: Eye,
     edge: false,
     tint: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200",
@@ -44,7 +47,8 @@ const FIVE_CHECKS = [
   {
     title: "Trust and proof",
     description:
-      "Testimonials, client logos, ratings, and risk-reversal placement audited across the entire page.",
+      "Inventories testimonials, client logos, star ratings, and guarantees across the entire page so nothing is missed.",
+    output: "Output: proof gap check",
     icon: ShieldCheck,
     edge: false,
     tint: "bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300",
@@ -52,7 +56,8 @@ const FIVE_CHECKS = [
   {
     title: "Closed-book Q&A",
     description:
-      "Interrogate your active audit report and simulate deterministic what-if ROI scenarios without invented numbers.",
+      "Lets you interrogate your active audit report and simulate what-if conversion lifts or budget cuts in chat.",
+    output: "Output: what-if ROI math",
     icon: MessageSquareText,
     edge: false,
     tint: "bg-[#ECFDF5] text-[#059669] dark:bg-emerald-950/70 dark:text-[#34D399]",
@@ -287,22 +292,19 @@ export function HomeSections() {
           </Link>
       </div>
 
-      {/* 2. WHAT IT DOES (5 CHECKS) */}
+      {/* 2. FIVE CHECKS */}
       <section aria-labelledby="five-checks-heading" className="gsap-scroll-section space-y-8">
         <div className="gsap-scroll-item space-y-3">
-          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#059669] shadow-xs dark:border-slate-800 dark:bg-slate-900 dark:text-[#34D399]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
-            What it does
-          </span>
           <h2
             id="five-checks-heading"
             className="text-3xl font-extrabold tracking-[-0.03em] text-slate-950 dark:text-white sm:text-4xl"
           >
             5 checks. <span className="text-[#F97316]">One complete audit.</span>
           </h2>
-          <p className="max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-            LeakCheck inspects the 5 areas that decide whether paid visitors trust your offer and
-            convert. Every finding arrives with visible page evidence.
+          <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+            LeakCheck inspects the 5 areas that decide whether paid traffic converts or bounces.
+            Python handles every financial metric while multimodal vision reviews your live desktop
+            page, tying each finding to quoted copy or visible layout elements.
           </p>
         </div>
 
@@ -337,6 +339,10 @@ export function HomeSections() {
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                     {item.description}
                   </p>
+                </div>
+
+                <div className="mt-4 border-t border-slate-100 pt-2.5 font-mono text-[10px] font-semibold text-[#059669] dark:border-slate-800 dark:text-[#34D399]">
+                  {item.output}
                 </div>
               </div>
             );
