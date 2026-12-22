@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { HeroFanOpening } from "@/components/HeroFanOpening";
 
-const FIVE_CHECKS = [
+const AUDIT_CHECKS = [
   {
     title: "Funnel math",
     description:
@@ -30,6 +30,8 @@ const FIVE_CHECKS = [
     icon: Calculator,
     edge: true,
     tint: "bg-[#ECFDF5] text-[#059669] dark:bg-emerald-950/70 dark:text-[#34D399]",
+    hoverAccent:
+      "hover:border-[#10B981] hover:shadow-[0_20px_44px_-14px_rgba(16,185,129,0.28)]",
   },
   {
     title: "Above the fold",
@@ -44,6 +46,8 @@ const FIVE_CHECKS = [
     icon: LayoutTemplate,
     edge: false,
     tint: "bg-[#FFF7ED] text-[#EA580C] dark:bg-orange-950/60 dark:text-[#FB923C]",
+    hoverAccent:
+      "hover:border-[#F97316] hover:shadow-[0_20px_44px_-14px_rgba(249,115,22,0.25)]",
   },
   {
     title: "Visual hierarchy",
@@ -52,12 +56,14 @@ const FIVE_CHECKS = [
     checks: [
       "Form length and field friction",
       "Visual clutter and competing CTAs",
-      "Page load time and hero media weight",
+      "Readable spacing and typography",
     ],
     output: "Output: layout priorities",
     icon: Eye,
     edge: false,
     tint: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200",
+    hoverAccent:
+      "hover:border-[#10B981] hover:shadow-[0_20px_44px_-14px_rgba(15,23,42,0.18)]",
   },
   {
     title: "Trust and proof",
@@ -72,6 +78,24 @@ const FIVE_CHECKS = [
     icon: ShieldCheck,
     edge: false,
     tint: "bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300",
+    hoverAccent:
+      "hover:border-[#F59E0B] hover:shadow-[0_20px_44px_-14px_rgba(245,158,11,0.22)]",
+  },
+  {
+    title: "Page speed and capture",
+    description:
+      "Measures live load latency and handles cookie banners or anti-bot walls automatically.",
+    checks: [
+      "Live load time measured in ms",
+      "3-tier fallback scraping pipeline",
+      "Manual screenshot upload option",
+    ],
+    output: "Output: verified live capture",
+    icon: Gauge,
+    edge: false,
+    tint: "bg-[#FFF7ED] text-[#EA580C] dark:bg-orange-950/60 dark:text-[#FB923C]",
+    hoverAccent:
+      "hover:border-[#F97316] hover:shadow-[0_20px_44px_-14px_rgba(249,115,22,0.24)]",
   },
   {
     title: "Closed-book Q&A",
@@ -86,6 +110,8 @@ const FIVE_CHECKS = [
     icon: MessageSquareText,
     edge: false,
     tint: "bg-[#ECFDF5] text-[#059669] dark:bg-emerald-950/70 dark:text-[#34D399]",
+    hoverAccent:
+      "hover:border-[#10B981] hover:shadow-[0_20px_44px_-14px_rgba(16,185,129,0.26)]",
   },
 ];
 
@@ -317,29 +343,29 @@ export function HomeSections() {
           </Link>
       </div>
 
-      {/* 2. FIVE CHECKS */}
+      {/* 2. SIX CHECKS */}
       <section aria-labelledby="five-checks-heading" className="gsap-scroll-section space-y-8">
         <div className="gsap-scroll-item space-y-3">
           <h2
             id="five-checks-heading"
             className="text-3xl font-extrabold tracking-[-0.03em] text-slate-950 dark:text-white sm:text-4xl"
           >
-            5 checks. <span className="text-[#F97316]">One complete audit.</span>
+            6 checks. <span className="text-[#F97316]">One complete audit.</span>
           </h2>
           <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-            LeakCheck inspects the 5 areas that decide whether paid traffic converts or bounces.
+            LeakCheck inspects the 6 areas that decide whether paid traffic converts or bounces.
             Python handles every financial metric while multimodal vision reviews your live desktop
             page, tying each finding to quoted copy or visible layout elements.
           </p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {FIVE_CHECKS.map((item) => {
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {AUDIT_CHECKS.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title}
-                className={`gsap-scroll-item lc-card-shadow flex flex-col justify-between rounded-2xl border p-5 transition duration-200 hover:-translate-y-0.5 ${
+                className={`gsap-scroll-item lc-card-shadow group flex flex-col justify-between rounded-2xl border p-5 transition-[transform,border-color,box-shadow] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1.5 hover:scale-[1.015] ${item.hoverAccent} ${
                   item.edge
                     ? "border-[#10B981]/60 bg-white dark:border-[#10B981]/50 dark:bg-slate-900"
                     : "border-slate-200/90 bg-white dark:border-slate-800 dark:bg-slate-900"
@@ -348,7 +374,7 @@ export function HomeSections() {
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <div
-                      className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${item.tint}`}
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-xl transition-transform duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 ${item.tint}`}
                     >
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
@@ -358,7 +384,7 @@ export function HomeSections() {
                       </span>
                     )}
                   </div>
-                  <h3 className="mt-4 text-sm font-bold tracking-tight text-slate-950 dark:text-white">
+                  <h3 className="mt-4 text-sm font-bold tracking-tight text-slate-950 transition-colors group-hover:text-[#059669] dark:text-white dark:group-hover:text-[#34D399]">
                     {item.title}
                   </h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
