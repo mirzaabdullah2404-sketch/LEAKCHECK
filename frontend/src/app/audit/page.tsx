@@ -243,7 +243,7 @@ export default function AuditPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-slate-900 dark:bg-[#060B14] dark:text-slate-100">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-white text-slate-900 dark:bg-[#060B14] dark:text-slate-100">
       <SiteHeader showNewAudit={Boolean(activeAudit)} onNewAudit={handleReset} />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 sm:py-12">

@@ -47,15 +47,15 @@ export function SiteHeader({ showNewAudit = false, onNewAudit }: SiteHeaderProps
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/92 backdrop-blur-md transition-colors dark:border-slate-800/80 dark:bg-[#060B14]/92">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
         <Link
           href="/"
-          className="text-lg font-extrabold tracking-[-0.03em] text-slate-950 transition hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2 dark:text-white"
+          className="shrink-0 text-base font-extrabold tracking-[-0.03em] text-slate-950 transition hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2 dark:text-white sm:text-lg"
         >
           Leak<span className="text-[#F97316]">Check</span>
         </Link>
 
-        <nav aria-label="Primary" className="flex items-center gap-1 sm:gap-2">
+        <nav aria-label="Primary" className="flex items-center gap-0.5 sm:gap-2">
           {NAV_LINKS.map((link) => {
             const active = pathname === link.href;
             return (
@@ -63,7 +63,7 @@ export function SiteHeader({ showNewAudit = false, onNewAudit }: SiteHeaderProps
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`inline-flex min-h-[38px] items-center rounded-full px-3.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] sm:text-sm ${
+                className={`inline-flex min-h-[38px] items-center whitespace-nowrap rounded-full px-2.5 text-[11px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] sm:px-3.5 sm:text-sm ${
                   active
                     ? "bg-[#ECFDF5] text-[#059669] dark:bg-emerald-950/80 dark:text-[#34D399]"
                     : "text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white"
