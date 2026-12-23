@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion, type PanInfo } from "framer-motion";
 import gsap from "gsap";
 import { ArrowRight, Calculator, CheckCircle2, Eye, ShieldCheck, TrendingUp } from "lucide-react";
 
@@ -9,23 +10,28 @@ const LINE_1_WORDS = ["Stop", "guessing", "why", "traffic", "leaks."];
 const LINE_2_WORDS = ["Know", "what", "to", "fix", "first."];
 
 const MOBILE_CARD_COUNT = 5;
-const MOBILE_HOLD_MS = 2600;
+const MOBILE_HOLD_MS = 2800;
 
-function getMobileArcClass(idx: number, active: number): string {
-  if (idx === active) {
-    return "z-20 opacity-100 pointer-events-auto [transform:rotate(0deg)_scale(1)]";
-  }
-  const prev = (active + MOBILE_CARD_COUNT - 1) % MOBILE_CARD_COUNT;
-  if (idx === prev) {
-    return "z-10 opacity-0 pointer-events-none [transform:rotate(-24deg)_scale(0.9)]";
-  }
-  return "z-0 opacity-0 pointer-events-none [transform:rotate(24deg)_scale(0.9)]";
+function getCircularOffset(idx: number, active: number, total: number): number {
+  let diff = idx - active;
+  if (diff > total / 2) diff -= total;
+  if (diff < -total / 2) diff += total;
+  return diff;
 }
 
 export function HeroFanOpening() {
   const scopeRef = useRef<HTMLElement | null>(null);
   const [mobileIdx, setMobileIdx] = useState(2); // Start on real desktop capture card
   const [inView, setInView] = useState(true);
+  const reducedMotion = useReducedMotion();
+
+  function handleMobileDragEnd(_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) {
+    if (info.offset.x < -35 || info.velocity.x < -300) {
+      setMobileIdx((prev) => (prev + 1) % MOBILE_CARD_COUNT);
+    } else if (info.offset.x > 35 || info.velocity.x > 300) {
+      setMobileIdx((prev) => (prev + MOBILE_CARD_COUNT - 1) % MOBILE_CARD_COUNT);
+    }
+  }
 
   useEffect(() => {
     const el = scopeRef.current;
@@ -247,30 +253,60 @@ export function HeroFanOpening() {
         </span>
       </h1>
 
-      {/* MOBILE ONLY (< sm): Circular-Arc Revealing Card Carousel */}
-      <div className="relative mx-auto mt-6 mb-5 w-full max-w-[300px] sm:hidden">
+      {/* MOBILE ONLY (< sm): Clean 3D Coverflow Carousel (Prism Carousel motion without prism effect) */}
+      <div className="relative mx-auto mt-6 mb-5 w-full max-w-[340px] sm:hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 h-48 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-[#F97316]/30 via-[#10B981]/24 to-transparent blur-3xl dark:from-[#F97316]/22 dark:via-[#10B981]/18"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-48 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-[#F97316]/28 via-[#10B981]/22 to-transparent blur-3xl dark:from-[#F97316]/20 dark:via-[#10B981]/16"
         />
 
-        <div className="relative h-[232px] w-full overflow-hidden">
-          {mobileCards.map((card, idx) => (
-            <div
-              key={idx}
-              aria-hidden={mobileIdx !== idx}
-              style={{
-                transformOrigin: "50% 210%",
-                transition: "transform 560ms var(--ease-out), opacity 380ms var(--ease-out)",
-              }}
-              className={`lc-slide-track absolute inset-0 flex items-center justify-center will-change-transform ${getMobileArcClass(idx, mobileIdx)}`}
-            >
-              {card}
-            </div>
-          ))}
-        </div>
+        <motion.div
+          drag="x"
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.18}
+          onDragEnd={handleMobileDragEnd}
+          style={{ perspective: 1000 }}
+          className="relative h-[236px] w-full cursor-grab touch-pan-y active:cursor-grabbing"
+        >
+          {mobileCards.map((card, idx) => {
+            const offset = getCircularOffset(idx, mobileIdx, MOBILE_CARD_COUNT);
+            const abs = Math.abs(offset);
+            const isActive = offset === 0;
+            const targetX = offset * 108;
+            const targetScale = isActive ? 1 : abs === 1 ? 0.82 : 0.68;
+            const targetRotateY = offset * -24;
+            const targetOpacity = isActive ? 1 : abs === 1 ? 0.62 : 0;
+            const zIndex = isActive ? 30 : abs === 1 ? 20 : 10;
 
-        {/* Tap-friendly circular progress dots */}
+            return (
+              <motion.div
+                key={idx}
+                aria-hidden={!isActive}
+                onClick={() => !isActive && setMobileIdx(idx)}
+                initial={false}
+                animate={{
+                  x: reducedMotion ? 0 : targetX,
+                  scale: reducedMotion ? (isActive ? 1 : 0.95) : targetScale,
+                  rotateY: reducedMotion ? 0 : targetRotateY,
+                  opacity: reducedMotion ? (isActive ? 1 : 0) : targetOpacity,
+                }}
+                transition={
+                  reducedMotion
+                    ? { duration: 0.2 }
+                    : { type: "spring", stiffness: 260, damping: 28, mass: 0.9 }
+                }
+                style={{ zIndex }}
+                className={`absolute inset-0 flex items-center justify-center will-change-transform ${
+                  isActive ? "pointer-events-auto" : abs === 1 ? "cursor-pointer" : "pointer-events-none"
+                }`}
+              >
+                {card}
+              </motion.div>
+            );
+          })}
+        </motion.div>
+
+        {/* Tap-friendly progress dots */}
         <div className="mt-2 flex items-center justify-center gap-2">
           {mobileCards.map((_, idx) => (
             <button
