@@ -95,11 +95,25 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         await scraper.stop()
 
 
+def _env_int(name: str, default: int) -> int:
+    raw = os.getenv(name, "").strip()
+    if not raw:
+        return default
+    try:
+        return max(1, int(raw))
+    except ValueError:
+        return default
+
+
 def create_app() -> FastAPI:
+    is_prod = bool(os.getenv("VERCEL"))
     application = FastAPI(
         title="Agentic Website Conversion & Ad-Spend Auditor",
         version="1.0.0",
         lifespan=lifespan,
+        docs_url=None if is_prod else "/docs",
+        redoc_url=None if is_prod else "/redoc",
+        openapi_url=None if is_prod else "/openapi.json",
     )
     application.add_middleware(
         CORSMiddleware,
@@ -113,10 +127,10 @@ def create_app() -> FastAPI:
     )
 
     audit_limiter = _SlidingWindowLimiter(
-        max_requests=int(os.getenv("AUDIT_RATE_LIMIT_PER_MIN", str(DEFAULT_AUDIT_RATE_LIMIT))),
+        max_requests=_env_int("AUDIT_RATE_LIMIT_PER_MIN", DEFAULT_AUDIT_RATE_LIMIT),
     )
     chat_limiter = _SlidingWindowLimiter(
-        max_requests=int(os.getenv("CHAT_RATE_LIMIT_PER_MIN", str(DEFAULT_CHAT_RATE_LIMIT))),
+        max_requests=_env_int("CHAT_RATE_LIMIT_PER_MIN", DEFAULT_CHAT_RATE_LIMIT),
     )
 
     @application.middleware("http")
@@ -125,6 +139,12 @@ def create_app() -> FastAPI:
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("X-Frame-Options", "DENY")
         response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        response.headers.setdefault(
+            "Strict-Transport-Security", "max-age=63072000; includeSubDomains"
+        )
+        if request.method == "POST":
+            response.headers.setdefault("Cache-Control", "no-store")
         return response
 
     init_lock = threading.Lock()
@@ -166,7 +186,7 @@ def create_app() -> FastAPI:
 
     @application.get("/")
     def root() -> dict[str, str]:
-        return {"service": "LeakCheck API", "status": "ok", "health": "/health", "docs": "/docs"}
+        return {"service": "LeakCheck API", "status": "ok", "health": "/health"}
 
     @application.get("/health")
     def health(store: StoreDep, scraper: ScraperDep) -> dict[str, Any]:
