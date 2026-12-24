@@ -7,6 +7,10 @@ venv/
 *.db-wal
 *.db-shm
 .pytest_cache/
+.coverage
+htmlcov/
+brag-output/
+brag-output-*/
 frontend/node_modules/
 frontend/.next/
 frontend/.env.local
